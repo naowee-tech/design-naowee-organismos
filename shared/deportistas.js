@@ -35,6 +35,8 @@ import {
   personaPorDocumento, cargarDeportistas, recordCargue, allCargues, deportesDe, subtreeOf, allOrganismos, allDeportistas, edadDe, esDeportista
 } from './organismos-data.js';
 import { can, scopeFor, territorioDe } from './permissions.js';
+import { dateFieldHtml, openDatePicker, closeDatePicker } from './datepicker.js';
+import { MUNICIPIOS, DEPTOS } from './geo-co.js';
 import { buildDeportistaDetalle } from './deportista-detalle.js';
 import { ROLES, getDemoMode } from './sidebar.js';
 import { mountDevnotes } from './devnotes.js';
@@ -459,6 +461,7 @@ if (root) {
       ov.__closing = true;
       ov.classList.remove('is-open');
       setTimeout(() => ov.remove(), 340);
+      closeDatePicker();
       document.removeEventListener('keydown', onKey);
     };
     const onKey = (e) => { if (e.key === 'Escape') cerrar(); };
@@ -522,6 +525,8 @@ if (root) {
      crea otra persona: conserva sus datos y su correo y solo se le propone el club. */
   const DEPORTES = ['Patinaje', 'Natación', 'Fútbol', 'Ciclismo'];
   const NIVELES_ABAJO = { comite: ['federacion', 'liga', 'club'], federacion: ['liga', 'club'], liga: ['club'], club: [], territorio: ['club'] };
+  const REG_TIPOS_DOC = [['CC', 'Cédula de ciudadanía'], ['CE', 'Cédula de extranjería'], ['PPT', 'Permiso por protección temporal'], ['PA', 'Pasaporte']];
+  const REG_SEXOS = [['Mujer', 'Mujer'], ['Hombre', 'Hombre'], ['Intersexual', 'Intersexual']];
   const TIPO_LBL = { comite: 'Comité', federacion: 'Federación', liga: 'Liga', club: 'Club' };
 
   function openRegistro(depId) {
@@ -535,7 +540,8 @@ if (root) {
     const st = {
       step: depId ? 2 : 1, err: '', sinClub: false, soloProponer: !!depId,
       existente: depId ? getDeportista(depId) : null,
-      d: { nombre: '', tipoDoc: 'CC', numDoc: '', deporte: deportesActor[0], correo: '' },
+      /* Territorio: el formulario es el de la plataforma publicada (datos completos, sin deporte). */
+      d: { nombre: '', tipoDoc: 'CC', numDoc: '', deporte: terr ? '' : deportesActor[0], correo: '', pn: '', sn: '', pa: '', sa: '', fechaNac: '', sexo: '', depto: '', ciudad: '' },
       sel: {}
     };
     const ov = document.createElement('div');
@@ -573,9 +579,16 @@ if (root) {
           </div>
         </div></div>`;
     };
-    const campo = (id, label, val, type) => `<div class="dp-desv__field">
-      <label class="bj-filter__lbl" for="${id}">${label} <span aria-hidden="true">*</span></label>
-      <div class="naowee-textfield"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || 'text'}" value="${esc(val)}"></div></div></div>`;
+    const campo = (id, label, val, type, o = {}) => `<div class="dp-desv__field">
+      <label class="bj-filter__lbl" for="${id}">${label}${o.opt ? '' : ' <span aria-hidden="true">*</span>'}</label>
+      <div class="naowee-textfield"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || 'text'}" value="${esc(val)}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}></div></div></div>`;
+    /* Dropdown genérico: ops = [[valor, texto]]; el valor vacío es una opción más (p. ej. «Sin club»). */
+    const ddG = (key, label, ops, val, o = {}) => {
+      const cur = ops.find((x) => x[0] === val);
+      return `<div class="dp-desv__field"><span class="bj-filter__lbl">${label}${o.opt ? '' : ' <span aria-hidden="true">*</span>'}</span>
+        <div class="naowee-dropdown dp-desv__dd" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? ' disabled' : ''}><span class="naowee-dropdown__value${cur ? '' : ' is-placeholder'}">${esc(cur ? cur[1] : '')}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? ' is-selected' : ''}" role="option" data-value="${esc(x[0])}">${esc(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join('')}</div></div></div>`;
+    };
     const avisoExistente = (dep) => msg('caution', I.info, `<strong>${esc(dep.nombre)}</strong> (${esc(dep.tipoDoc)} ${esc(dep.numDoc)}) ya está registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? 'Solo le propones el club.' : 'Puedes asociarlo a tu club.'}`);
 
     function draw() {
@@ -586,9 +599,9 @@ if (root) {
       const nombre = st.existente ? st.existente.nombre : st.d.nombre;
       const okLbl = st.step === 1
         ? (abajo.length ? 'Continuar' : (st.existente ? 'Asociar a mi club' : 'Registrar'))
-        : (st.sinClub ? 'Registrar sin club' : (st.existente ? 'Proponer club' : 'Registrar y proponer club'));
+        : (terr && !st.existente ? 'Registrar' : (st.sinClub ? 'Registrar sin club' : (st.existente ? 'Proponer club' : 'Registrar y proponer club')));
       ov.innerHTML = `
-      <div class="reg-modal bj-modal bj-modal--overflow dp-desv">
+      <div class="reg-modal bj-modal bj-modal--overflow dp-desv${terr && !st.soloProponer ? ' dp-desv--wide' : ''}">
         <div class="reg-modal__head">
           <h3 class="reg-modal__title">${st.soloProponer ? 'Proponer club' : 'Registrar deportista'}</h3>
           <button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button>
@@ -597,24 +610,39 @@ if (root) {
           ${st.soloProponer ? '' : `<ol class="dp-steps">${pasos}</ol>`}
           ${st.step === 1 ? `
             ${st.existente ? avisoExistente(st.existente) : ''}
+            ${terr ? `<p class="bj-detail__note">Si el documento ya está en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil.</p>
+            <div class="dp-grid2">
+              ${ddG('tipoDoc', 'Tipo de documento', REG_TIPOS_DOC, st.d.tipoDoc)}
+              ${campo('rdDoc', 'Número de documento', st.d.numDoc, 'text', { ph: 'Sin puntos ni espacios' })}
+              ${campo('rdPn', 'Primer nombre', st.d.pn)}${campo('rdSn', 'Segundo nombre', st.d.sn, 'text', { opt: 1 })}
+              ${campo('rdPa', 'Primer apellido', st.d.pa)}${campo('rdSa', 'Segundo apellido', st.d.sa, 'text', { opt: 1 })}
+              <div class="dp-span2">${campo('rdCorreo', 'Correo electrónico', st.d.correo, 'email', { ph: 'nombre@dominio.co' })}</div>
+              ${dateFieldHtml({ id: 'rdNac', label: 'Fecha de nacimiento', value: st.d.fechaNac, required: true })}
+              ${ddG('sexo', 'Sexo', REG_SEXOS, st.d.sexo)}
+              ${ddG('depto', 'Departamento', DEPTOS.map((x) => [x, x]), st.d.depto)}
+              ${ddG('ciudad', 'Municipio', (MUNICIPIOS[st.d.depto] || []).map((x) => [x, x]), st.d.ciudad, { off: !st.d.depto })}
+            </div>` : `
             ${campo('rdDoc', 'Número de documento', st.d.numDoc)}
             ${campo('rdNombre', 'Nombre completo', st.d.nombre)}
             ${campo('rdCorreo', 'Correo electrónico', st.d.correo, 'email')}
             <div class="dp-desv__field"><span class="bj-filter__lbl">Deporte</span>
               <div class="naowee-dropdown dp-desv__dd" data-dd="deporte"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"><span class="naowee-dropdown__value">${esc(st.d.deporte)}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
               <div class="naowee-dropdown__menu" role="listbox">${deportesActor.map((x) => `<div class="naowee-dropdown__opt${x === st.d.deporte ? ' is-selected' : ''}" role="option" data-value="${esc(x)}">${esc(x)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join('')}</div></div></div>
-            <p class="bj-detail__note">${abajo.length ? 'Paso 1 de 2. Si el documento ya está en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil.' : 'El deportista queda vinculado a tu club. Al deportista nuevo le llega un correo para completar su perfil.'}</p>`
+            <p class="bj-detail__note">${abajo.length ? 'Paso 1 de 2. Si el documento ya está en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil.' : 'El deportista queda vinculado a tu club. Al deportista nuevo le llega un correo para completar su perfil.'}</p>`}`
           : `
+            ${terr ? `${st.existente && !st.soloProponer ? avisoExistente(st.existente) : ''}
+            <p class="bj-detail__note">Puedes proponerle un club de tu territorio a <strong>${esc(nombre)}</strong>; el club lo confirma. Si no eliges uno, queda autodeclarado.</p>
+            ${ddG('clubOpc', 'Club (opcional)', [['', 'Sin club: queda autodeclarado'], ...opciones('club').map((o) => [o.id, o.nombre])], st.sel.clubId || '', { opt: 1 })}` : `
             ${st.existente && !st.soloProponer ? avisoExistente(st.existente) : ''}
             ${msg('informative', I.info, `Indica el club de <strong>${esc(nombre)}</strong>${actor.tipo === 'federacion' ? ' (primero su liga)' : actor.tipo === 'comite' ? ' (primero su federación y su liga)' : ''}. El club recibe la propuesta en su bandeja y es quien la confirma; mientras tanto sigue autodeclarado.`)}
             ${fijos.length ? `<div class="dp-chain">${fijos.map((o) => `<span class="dp-chain__chip" title="Fijo: según tu organismo">${esc(TIPO_LBL[o.tipo])} · ${esc(o.nombre)}</span>`).join('')}</div>` : ''}
             ${abajo.map((t) => dd(t)).join('')}
-            ${st.soloProponer ? '' : `<label class="naowee-checkbox dp-sinclub"><input type="checkbox" id="rdSinClub"${st.sinClub ? ' checked' : ''}${st.existente ? ' disabled' : ''}><span class="naowee-checkbox__box" aria-hidden="true">${I.check}</span><span class="naowee-checkbox__label">El club todavía no está en el SUID: registrarlo sin club por ahora. Queda autodeclarado y le propones el club cuando se cree.</span></label>`}`}
+            ${st.soloProponer ? '' : `<label class="naowee-checkbox dp-sinclub"><input type="checkbox" id="rdSinClub"${st.sinClub ? ' checked' : ''}${st.existente ? ' disabled' : ''}><span class="naowee-checkbox__box" aria-hidden="true">${I.check}</span><span class="naowee-checkbox__label">El club todavía no está en el SUID: registrarlo sin club por ahora. Queda autodeclarado y le propones el club cuando se cree.</span></label>`}`}`}
           ${st.err ? `<p class="naowee-helper dp-desv__err">${esc(st.err)}</p>` : ''}
         </div>
         <div class="reg-modal__foot bj-modal__foot">
-          <button type="button" class="naowee-btn naowee-btn--mute" ${st.step === 2 && !st.soloProponer ? 'id="rdBack"' : 'data-close'}>${st.step === 2 && !st.soloProponer ? 'Atrás' : 'Cancelar'}</button>
-          <button type="button" class="naowee-btn" id="rdOk">${okLbl}</button>
+          <button type="button" class="naowee-btn naowee-btn--mute" ${st.step === 2 && !st.soloProponer ? 'id="rdBack"' : 'data-close'}>${st.step === 2 && !st.soloProponer ? (terr ? 'Volver' : 'Atrás') : 'Cancelar'}</button>
+          <button type="button" class="naowee-btn${terr ? ' naowee-btn--loud' : ''}" id="rdOk">${okLbl}</button>
         </div>
       </div>`;
     }
@@ -623,11 +651,15 @@ if (root) {
       if (e.target === ov || e.target.closest('[data-close]')) { cerrar(); return; }
       if (e.target.closest('#rdBack')) { st.step = 1; st.err = ''; draw(); return; }
       if (e.target.closest('#rdSinClub')) { st.sinClub = e.target.closest('#rdSinClub').checked; st.err = ''; draw(); return; }
+      const df = e.target.closest('[data-datefield]');
+      if (df) { leer(); ov.querySelectorAll('.naowee-dropdown--open').forEach((d) => d.classList.remove('naowee-dropdown--open')); openDatePicker(df, { value: st.d.fechaNac, onPick: (iso) => { st.d.fechaNac = iso; st.err = ''; draw(); } }); return; }
       const opt = e.target.closest('.naowee-dropdown__opt');
       const trg = e.target.closest('.naowee-dropdown__trigger');
       if (opt) {
         const key = opt.closest('[data-dd]').getAttribute('data-dd'); const v = opt.getAttribute('data-value');
         if (key === 'deporte') st.d.deporte = v;
+        else if (key === 'clubOpc') { if (v) st.sel.clubId = v; else delete st.sel.clubId; }
+        else if (['tipoDoc', 'sexo', 'depto', 'ciudad'].includes(key)) { leer(); st.d[key] = v; if (key === 'depto') st.d.ciudad = ''; }
         else { st.sel[`${key}Id`] = v; if (key === 'federacion') { delete st.sel.ligaId; delete st.sel.clubId; } if (key === 'liga') delete st.sel.clubId; }
         leer(); draw(); return;
       }
@@ -642,6 +674,10 @@ if (root) {
       st.d.nombre = ov.querySelector('#rdNombre')?.value.trim() ?? st.d.nombre;
       st.d.numDoc = ov.querySelector('#rdDoc')?.value.trim() ?? st.d.numDoc;
       st.d.correo = ov.querySelector('#rdCorreo')?.value.trim() ?? st.d.correo;
+      if (terr) {
+        ['Pn', 'Sn', 'Pa', 'Sa'].forEach((k) => { st.d[k.toLowerCase()] = ov.querySelector('#rd' + k)?.value.trim() ?? st.d[k.toLowerCase()]; });
+        st.d.nombre = [st.d.pn, st.d.sn, st.d.pa, st.d.sa].filter(Boolean).join(' ');
+      }
     };
     function avanzar() {
       leer(); st.err = '';
@@ -661,6 +697,7 @@ if (root) {
           }
           st.step = 2; st.sinClub = false; draw(); return;
         }
+        if (terr && (!st.d.pn || !st.d.pa || !st.d.numDoc || !st.d.fechaNac || !st.d.sexo || !st.d.depto || !st.d.ciudad || !/.+@.+\..+/.test(st.d.correo))) { st.err = 'Completa los campos obligatorios (*) y un correo válido.'; draw(); return; }
         if (!st.d.nombre || !st.d.numDoc || !/.+@.+\..+/.test(st.d.correo)) { st.err = 'Completa documento, nombre y un correo válido.'; draw(); return; }
         if (!abajo.length) {
           const dep = registrarDeportista(st.d, actor.id);
@@ -668,6 +705,7 @@ if (root) {
         }
         st.step = 2; draw(); return;
       }
+      if (terr && !st.existente) st.sinClub = !st.sel.clubId;   // territorio: el club es opcional; sin club queda autodeclarado
       if (st.sinClub) {
         const dep = registrarDeportista(st.d, actor.id);
         render(); cerrar(); toast(`${dep.nombre} quedó registrado sin club (autodeclarado). Le llega un correo para completar su perfil.`); return;

@@ -165,3 +165,13 @@
 .dp-cg-res li { font-size: 14px; color: var(--text-secondary); line-height: 1.5; padding-left: 18px; position: relative; }
 .dp-cg-res li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .dp-cg-res strong { color: var(--text-primary); }
+
+/* Registrar deportista (territorio): formulario completo a dos columnas, como en la plataforma publicada. */
+.dp-desv--wide { width: min(640px, calc(100vw - 32px)); }
+.dp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.dp-grid2 .dp-span2 { grid-column: 1 / -1; }
+.dp-grid2 .naowee-datepicker-field { width: 100%; }
+@media (max-width: 560px) { .dp-grid2 { grid-template-columns: 1fr; } }
+.dp-grid2 .naowee-datepicker-field { gap: 7px; }
+.dp-grid2 .naowee-datepicker-field__label { font-size: 12px; line-height: normal; color: var(--text-secondary); padding-bottom: 0; }
+.dp-grid2 .naowee-datepicker-field__input { height: 48px; box-sizing: border-box; }
