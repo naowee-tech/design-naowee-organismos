@@ -663,3 +663,17 @@
 .mp button.mp-addrole { height: 40px; padding: 0 18px; gap: 10px; font-size: 15px; border-width: 1.5px; }
 .mp .mp-addrole svg.i { width: 20px; height: 20px; stroke-width: 2; }
 .mp-dlg--rol::backdrop { background: rgba(40, 58, 130, .32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* «Agregar rol»: tamaño más compacto. */
+.mp-dlg--rol { width: min(540px, calc(100vw - 32px)); border-radius: 24px; }
+.mp-dlg--rol .mp-dlg__h { padding: 24px 28px 4px; }
+.mp-dlg--rol .mp-dlg__h h2 { font-size: 22px; line-height: 28px; }
+.mp-dlg--rol .mp-dlg__h p { font-size: 14px; margin-top: 2px; }
+.mp-dlg--rol .mp-opts { padding: 16px 28px 4px; gap: 10px; }
+.mp-dlg--rol .mp-opt { padding: 12px 16px; gap: 14px; border-radius: 16px; }
+.mp-dlg--rol .mp-opt .mp-tile { width: 42px; height: 42px; border-radius: 12px; }
+.mp-dlg--rol .mp-opt .mp-tile svg.i { width: 20px; height: 20px; }
+.mp-dlg--rol .mp-opt strong { font-size: 16px; line-height: 22px; }
+.mp-dlg--rol .mp-opt span.mp-opt__d { font-size: 13px; line-height: 18px; }
+.mp-dlg--rol p.mp-dlg__rule { margin: 12px 28px 0; font-size: 12px; line-height: 17px; }
+.mp-dlg--rol .mp-dlg__f { padding: 12px 28px 20px; }
+.mp-dlg--rol .mp-btn--text { font-size: 15px; }
