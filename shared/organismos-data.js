@@ -143,7 +143,7 @@ const CLUBES = [
   /* Bandeja de la segunda liga de Sandra Mejía (selector de contexto, P-15). */
   { id: 'CLU-011', tipo: 'club', nombre: 'Club Delfines de Buga', nit: '805020011-1', sector: 'Olímpico', deporte: 'Natación', tipoClub: 'promotor', parentId: 'LIG-006', estado: 'En revisión', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000411', nombre: 'Lorena', apellido: 'Gil Ocampo', correo: 'admin@delfinesbuga.demo.co' }, ubicacion: { depto: 'Valle del Cauca', ciudad: 'Buga', zona: 'Urbana', direccion: 'Calle 4 # 14-30' }, contacto: { telefono: '6022360011', correo: 'contacto@delfinesbuga.demo.co' }, fechaRegistro: '2026-09-28' },
   /* v1.11.0 · el club del territorio del encargado municipal (Arauca). */
-  { id: 'CLU-013', tipo: 'club', nombre: 'Club Uno', nit: '437343434', sector: 'Olímpico', deporte: 'Voleibol', modalidad: 'Mini Voleibol', tipoClub: 'promotor', parentId: 'LIG-009', estado: 'Activo', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000413', nombre: 'Heriberto', apellido: 'Sandoval Pérez', correo: 'admin@cluburno.demo.co' }, ubicacion: { depto: 'Arauca', ciudad: 'Arauca', zona: 'Urbana', direccion: 'Carrera 22 # 19-15' }, contacto: { telefono: '6078852013', correo: 'contacto@cluburno.demo.co' }, fechaRegistro: '2026-03-02' }
+  { id: 'CLU-013', tipo: 'club', nombre: 'Club Uno', nit: '805020013-4', sector: 'Olímpico', deporte: 'Voleibol', modalidad: 'Mini Voleibol', tipoClub: 'promotor', parentId: 'LIG-009', estado: 'Activo', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000413', nombre: 'Heriberto', apellido: 'Sandoval Pérez', correo: 'admin@cluburno.demo.co' }, ubicacion: { depto: 'Arauca', ciudad: 'Arauca', zona: 'Urbana', direccion: 'Carrera 22 # 19-15' }, contacto: { telefono: '6078852013', correo: 'contacto@cluburno.demo.co' }, fechaRegistro: '2026-03-02' }
 ];
 
 /* ─── 6) Deportistas FICTICIOS (vinculados + autodeclarados) ───
@@ -194,13 +194,13 @@ const DEPORTISTAS = [
 
 /* v1.11.0 · encargado municipal de Arauca: él (persona sin rol de deportista) y los deportistas autodeclarados que registró.
    Se generan con nombres y documentos determinísticos para tener un listado realista (100). */
-DEPORTISTAS.push({ id: 'DEP-032', nombre: 'Jose María Suarez Arias', tipoDoc: 'CC', numDoc: '7541284', deporte: 'Voleibol', modalidad: '', correo: 'cpabuena+mun1@naowee.com', esDeportista: false, rolInterno: 'Encargado municipal', clubId: null, estado: 'autodeclarado' });
+DEPORTISTAS.push({ id: 'DEP-032', nombre: 'Jose María Suarez Arias', tipoDoc: 'CC', numDoc: '7541284', deporte: 'Voleibol', modalidad: '', correo: 'jsuarez@arauca.demo.gov.co', esDeportista: false, rolInterno: 'Encargado municipal', clubId: null, estado: 'autodeclarado' });
 (function sembrarArauca() {
   const NOM = ['adrian', 'alvaro', 'anderson', 'andrea', 'angie', 'brayan', 'camila', 'daniela', 'david', 'diego', 'dilan', 'duvan', 'edison', 'erika', 'fabian', 'gisela', 'hector', 'ingrid', 'jhon', 'karen', 'laura', 'luis', 'maria', 'nicolas', 'paola'];
   const NOM2 = ['ariel', 'francisco', 'rosbiro', 'santiago', 'nayaraxi', 'jose', 'camilo', 'andres', 'yuliana', 'stiven'];
   const AP = ['farfan', 'martinez', 'gaviria', 'hidalgo', 'nieves', 'dajil', 'rodriguez', 'sanchez', 'torres', 'vargas', 'rincon', 'ochoa'];
   const AP2 = ['filomena', 'medina', 'riaño', 'hernandez', 'villafañez', 'villegas', 'perez', 'castro', 'mejia', 'bonilla'];
-  const out = [{ id: 'DEP-R000', nombre: 'aaas asas', tipoDoc: 'TI', numDoc: '1116700001', fechaNac: '2010-03-12', sexo: 'Mujer' }];
+  const out = [{ id: 'DEP-R000', nombre: 'Laura Sofía Pérez', tipoDoc: 'TI', numDoc: '1116700001', fechaNac: '2010-03-12', sexo: 'Mujer' }];
   for (let i = 1; i < 100; i++) {
     const nombre = [NOM[(i * 7) % NOM.length], NOM2[(i * 3) % NOM2.length], AP[(i * 5) % AP.length], AP2[(i * 11) % AP2.length]].join(' ');
     const menor = i % 9 === 0, anio = menor ? 2010 + (i % 2) : 2008 - (i % 3 === 0 ? 1 : 0);
@@ -1292,7 +1292,7 @@ const USUARIOS_SEED = [
   { id: 'US-010', orgId: 'MIN', rol: 'ADMIN_MIN', nombre: 'Jorge Iván Peña', doc: 'CC 79.553.120', correo: 'jorge.pena@mindeporte.demo.co', estado: 'Activo', creadoPor: 'Naowee', fecha: '2025-10-20' },
   { id: 'US-011', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Ana Lucía Valencia', doc: 'CC 66.912.345', correo: 'avalencia@valledelcauca.demo.gov.co', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-08-01', ancla: { depto: 'Valle del Cauca' } },
   { id: 'US-012', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Carlos Mario Ríos', doc: 'CC 16.743.002', correo: 'cmrios@cali.demo.gov.co', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-08-04', ancla: { depto: 'Valle del Cauca', municipio: 'Cali' } },
-  { id: 'US-016', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Jose María Suarez Arias', doc: 'CC 7.541.284', correo: 'cpabuena+mun1@naowee.com', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-10-22', ancla: { depto: 'Arauca', municipio: 'Arauca' } },
+  { id: 'US-016', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Jose María Suarez Arias', doc: 'CC 7.541.284', correo: 'jsuarez@arauca.demo.gov.co', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-10-22', ancla: { depto: 'Arauca', municipio: 'Arauca' } },
   { id: 'US-013', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Diana Castaño Gil', doc: 'CC 43.210.889', correo: 'dcastano@antioquia.demo.gov.co', estado: 'Invitado', creadoPor: 'Jorge Iván Peña', fecha: '2026-10-10', ancla: { depto: 'Antioquia' } }
 ];
 export function usuariosDe(orgId) {

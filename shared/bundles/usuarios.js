@@ -1,8 +1,13 @@
 (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __esm = (fn, res) => function __init() {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  var __esm = (fn, res, err) => function __init() {
+    if (err) throw err[0];
+    try {
+      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+    } catch (e) {
+      throw err = [e], e;
+    }
   };
   var __export = (target, all2) => {
     for (var name in all2)
@@ -68,13 +73,13 @@
     }
   }
   function seedDemoData() {
-    const seeded = function() {
+    const seeded = (function() {
       try {
         return localStorage.getItem(SEED_FLAG);
       } catch (_) {
         return null;
       }
-    }();
+    })();
     seedTrazabilidadDemo();
     if (seeded === SEED_VERSION) {
       return { seeded: false, version: SEED_VERSION };
@@ -146,13 +151,13 @@
     return orgId2 ? list.filter((a) => a.orgId === orgId2) : list;
   }
   function seedTrazabilidadDemo() {
-    const mode = function() {
+    const mode = (function() {
       try {
         return localStorage.getItem("naowee-organismos-demo-mode");
       } catch (_) {
         return null;
       }
-    }();
+    })();
     if (mode === "blank") return;
     seedCicloDemo();
     if (allAudit("FED-040").length) return;
@@ -344,7 +349,7 @@
         /* Bandeja de la segunda liga de Sandra Mejía (selector de contexto, P-15). */
         { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" },
         /* v1.11.0 · el club del territorio del encargado municipal (Arauca). */
-        { id: "CLU-013", tipo: "club", nombre: "Club Uno", nit: "437343434", sector: "Ol\xEDmpico", deporte: "Voleibol", modalidad: "Mini Voleibol", tipoClub: "promotor", parentId: "LIG-009", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000413", nombre: "Heriberto", apellido: "Sandoval P\xE9rez", correo: "admin@cluburno.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Carrera 22 # 19-15" }, contacto: { telefono: "6078852013", correo: "contacto@cluburno.demo.co" }, fechaRegistro: "2026-03-02" }
+        { id: "CLU-013", tipo: "club", nombre: "Club Uno", nit: "805020013-4", sector: "Ol\xEDmpico", deporte: "Voleibol", modalidad: "Mini Voleibol", tipoClub: "promotor", parentId: "LIG-009", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000413", nombre: "Heriberto", apellido: "Sandoval P\xE9rez", correo: "admin@cluburno.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Carrera 22 # 19-15" }, contacto: { telefono: "6078852013", correo: "contacto@cluburno.demo.co" }, fechaRegistro: "2026-03-02" }
       ];
       DEPORTISTAS = [
         { id: "DEP-001", nombre: "Valentina Ortiz", tipoDoc: "CC", numDoc: "1144556778", deporte: "Patinaje", modalidad: "Carreras", correo: "valentina.ortiz@correo.demo.co", clubId: "CLU-001", estado: "vinculado" },
@@ -385,13 +390,13 @@
         /* v1.10.0 · menor cuyo documento de parentesco espera al club (lo siembra seedAfiliacionesDemo). */
         { id: "DEP-025", nombre: "Mateo G\xF3mez", tipoDoc: "TI", numDoc: "1098765003", deporte: "Patinaje", modalidad: "Carreras", correo: "", fechaNac: "2015-09-04", sexo: "Hombre", tutorId: "DEP-022", parentesco: "Padre/Madre", clubId: null, estado: "autodeclarado" }
       ];
-      DEPORTISTAS.push({ id: "DEP-032", nombre: "Jose Mar\xEDa Suarez Arias", tipoDoc: "CC", numDoc: "7541284", deporte: "Voleibol", modalidad: "", correo: "cpabuena+mun1@naowee.com", esDeportista: false, rolInterno: "Encargado municipal", clubId: null, estado: "autodeclarado" });
+      DEPORTISTAS.push({ id: "DEP-032", nombre: "Jose Mar\xEDa Suarez Arias", tipoDoc: "CC", numDoc: "7541284", deporte: "Voleibol", modalidad: "", correo: "jsuarez@arauca.demo.gov.co", esDeportista: false, rolInterno: "Encargado municipal", clubId: null, estado: "autodeclarado" });
       (function sembrarArauca() {
         const NOM = ["adrian", "alvaro", "anderson", "andrea", "angie", "brayan", "camila", "daniela", "david", "diego", "dilan", "duvan", "edison", "erika", "fabian", "gisela", "hector", "ingrid", "jhon", "karen", "laura", "luis", "maria", "nicolas", "paola"];
         const NOM2 = ["ariel", "francisco", "rosbiro", "santiago", "nayaraxi", "jose", "camilo", "andres", "yuliana", "stiven"];
         const AP = ["farfan", "martinez", "gaviria", "hidalgo", "nieves", "dajil", "rodriguez", "sanchez", "torres", "vargas", "rincon", "ochoa"];
         const AP2 = ["filomena", "medina", "ria\xF1o", "hernandez", "villafa\xF1ez", "villegas", "perez", "castro", "mejia", "bonilla"];
-        const out = [{ id: "DEP-R000", nombre: "aaas asas", tipoDoc: "TI", numDoc: "1116700001", fechaNac: "2010-03-12", sexo: "Mujer" }];
+        const out = [{ id: "DEP-R000", nombre: "Laura Sof\xEDa P\xE9rez", tipoDoc: "TI", numDoc: "1116700001", fechaNac: "2010-03-12", sexo: "Mujer" }];
         for (let i = 1; i < 100; i++) {
           const nombre = [NOM[i * 7 % NOM.length], NOM2[i * 3 % NOM2.length], AP[i * 5 % AP.length], AP2[i * 11 % AP2.length]].join(" ");
           const menor = i % 9 === 0, anio = menor ? 2010 + i % 2 : 2008 - (i % 3 === 0 ? 1 : 0);
@@ -464,7 +469,7 @@
         { id: "US-010", orgId: "MIN", rol: "ADMIN_MIN", nombre: "Jorge Iv\xE1n Pe\xF1a", doc: "CC 79.553.120", correo: "jorge.pena@mindeporte.demo.co", estado: "Activo", creadoPor: "Naowee", fecha: "2025-10-20" },
         { id: "US-011", orgId: "MIN", rol: "TERRITORIAL", nombre: "Ana Luc\xEDa Valencia", doc: "CC 66.912.345", correo: "avalencia@valledelcauca.demo.gov.co", estado: "Activo", creadoPor: "Mar\xEDa F. Rojas", fecha: "2026-08-01", ancla: { depto: "Valle del Cauca" } },
         { id: "US-012", orgId: "MIN", rol: "TERRITORIAL", nombre: "Carlos Mario R\xEDos", doc: "CC 16.743.002", correo: "cmrios@cali.demo.gov.co", estado: "Activo", creadoPor: "Mar\xEDa F. Rojas", fecha: "2026-08-04", ancla: { depto: "Valle del Cauca", municipio: "Cali" } },
-        { id: "US-016", orgId: "MIN", rol: "TERRITORIAL", nombre: "Jose Mar\xEDa Suarez Arias", doc: "CC 7.541.284", correo: "cpabuena+mun1@naowee.com", estado: "Activo", creadoPor: "Mar\xEDa F. Rojas", fecha: "2026-10-22", ancla: { depto: "Arauca", municipio: "Arauca" } },
+        { id: "US-016", orgId: "MIN", rol: "TERRITORIAL", nombre: "Jose Mar\xEDa Suarez Arias", doc: "CC 7.541.284", correo: "jsuarez@arauca.demo.gov.co", estado: "Activo", creadoPor: "Mar\xEDa F. Rojas", fecha: "2026-10-22", ancla: { depto: "Arauca", municipio: "Arauca" } },
         { id: "US-013", orgId: "MIN", rol: "TERRITORIAL", nombre: "Diana Casta\xF1o Gil", doc: "CC 43.210.889", correo: "dcastano@antioquia.demo.gov.co", estado: "Invitado", creadoPor: "Jorge Iv\xE1n Pe\xF1a", fecha: "2026-10-10", ancla: { depto: "Antioquia" } }
       ];
     }
@@ -1307,7 +1312,7 @@
           code: "MUNICIPAL",
           label: "Encargado municipal",
           userName: "Jose Mar\xEDa Suarez Arias",
-          userEmail: "cpabuena+mun1@naowee.com",
+          userEmail: "jsuarez@arauca.demo.gov.co",
           userDoc: "CC 7.541.284",
           org: "Arauca (Arauca)",
           avatar: "JS",

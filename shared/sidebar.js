@@ -121,7 +121,7 @@ export const ROLES = {
      Tiene «Mi perfil»; el departamento de su formulario de registro viene asignado y bloqueado. */
   MUNICIPAL: {
     code: 'MUNICIPAL', label: 'Encargado municipal',
-    userName: 'Jose María Suarez Arias', userEmail: 'cpabuena+mun1@naowee.com',
+    userName: 'Jose María Suarez Arias', userEmail: 'jsuarez@arauca.demo.gov.co',
     userDoc: 'CC 7.541.284', org: 'Arauca (Arauca)', avatar: 'JS',
     color: '#b45309', short: 'Consulta los clubes y deportistas de su municipio y registra deportistas autodeclarados',
     group: 'Territorio'
