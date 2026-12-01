@@ -39,3 +39,11 @@
 .mn-pg__b button { width: 44px; height: 44px; border-radius: 12px; border: 0; background: #c9cbe6; color: #fff; display: grid; place-items: center; cursor: pointer; }
 .mn-pg__b button:disabled { background: #d9dbee; cursor: not-allowed; opacity: .8; } .mn-pg__b button svg { width: 18px; height: 18px; }
 @media (max-width: 700px) { .mn-stats { grid-template-columns: 1fr; } .mn-t th:nth-child(3), .mn-t td:nth-child(3) { display: none; } }
+/* Paginador como en la plataforma publicada: controles de 32 px, campo gris azulado y flechas grises. */
+.mn-pg { gap: 8px; padding-top: 18px; font-size: 14px; }
+.mn-pg input { width: 48px; height: 32px; border-radius: 8px; border: 1px solid #b4b8d8; background: #e5e8f4; color: #6b6b8f; font-size: 14px; }
+.mn-pg__b { gap: 8px; margin-left: 12px; }
+.mn-pg__b button { width: 32px; height: 32px; border-radius: 8px; background: #d0d3e6; color: #8a8eb0; }
+.mn-pg__b button svg { width: 16px; height: 16px; }
+.mn-pg__b button:disabled { background: #d0d3e6; opacity: 1; }
+.mn-pg__b button:not(:disabled):hover { background: #c3c7e0; }
