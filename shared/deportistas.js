@@ -542,7 +542,7 @@ if (root) {
       existente: depId ? getDeportista(depId) : null,
       /* Territorio: el formulario es el de la plataforma publicada (datos completos, sin deporte). */
       d: { nombre: '', tipoDoc: 'CC', numDoc: '', deporte: terr ? '' : deportesActor[0], correo: '', pn: '', sn: '', pa: '', sa: '', fechaNac: '', sexo: '', depto: '', ciudad: '' },
-      sel: {}
+      sel: {}, errs: {}
     };
     const ov = document.createElement('div');
     ov.className = 'reg-modal-overlay dp-modal-ov';
@@ -579,15 +579,17 @@ if (root) {
           </div>
         </div></div>`;
     };
+    const BANG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 6v7M12 17.5h.01"/></svg>';
+    const errHtml = (k) => (st.errs[k] ? `<div class="naowee-helper naowee-helper--negative" data-err="${k}"><span class="naowee-helper__text"><span class="naowee-helper__badge">${BANG}</span><span>${esc(st.errs[k])}</span></span></div>` : '');
     const campo = (id, label, val, type, o = {}) => `<div class="dp-desv__field">
       <label class="bj-filter__lbl" for="${id}">${label}${o.opt ? '' : ' <span aria-hidden="true">*</span>'}</label>
-      <div class="naowee-textfield"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || 'text'}" value="${esc(val)}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}></div></div></div>`;
+      <div class="naowee-textfield${st.errs[id] ? ' naowee-textfield--error' : ''}"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || 'text'}" value="${esc(val)}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}></div></div>${errHtml(id)}</div>`;
     /* Dropdown genérico: ops = [[valor, texto]]; el valor vacío es una opción más (p. ej. «Sin club»). */
     const ddG = (key, label, ops, val, o = {}) => {
       const cur = ops.find((x) => x[0] === val);
       return `<div class="dp-desv__field"><span class="bj-filter__lbl">${label}${o.opt ? '' : ' <span aria-hidden="true">*</span>'}</span>
-        <div class="naowee-dropdown dp-desv__dd" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? ' disabled' : ''}><span class="naowee-dropdown__value${cur ? '' : ' is-placeholder'}">${esc(cur ? cur[1] : '')}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
-        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? ' is-selected' : ''}" role="option" data-value="${esc(x[0])}">${esc(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join('')}</div></div></div>`;
+        <div class="naowee-dropdown dp-desv__dd${st.errs[key] ? ' naowee-dropdown--error' : ''}" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? ' disabled' : ''}><span class="naowee-dropdown__value${cur ? '' : ' is-placeholder'}">${esc(cur ? cur[1] : '')}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? ' is-selected' : ''}" role="option" data-value="${esc(x[0])}">${esc(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join('')}</div></div>${errHtml(key)}</div>`;
     };
     const avisoExistente = (dep) => msg('caution', I.info, `<strong>${esc(dep.nombre)}</strong> (${esc(dep.tipoDoc)} ${esc(dep.numDoc)}) ya está registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? 'Solo le propones el club.' : 'Puedes asociarlo a tu club.'}`);
 
@@ -617,7 +619,7 @@ if (root) {
               ${campo('rdPn', 'Primer nombre', st.d.pn)}${campo('rdSn', 'Segundo nombre', st.d.sn, 'text', { opt: 1 })}
               ${campo('rdPa', 'Primer apellido', st.d.pa)}${campo('rdSa', 'Segundo apellido', st.d.sa, 'text', { opt: 1 })}
               <div class="dp-span2">${campo('rdCorreo', 'Correo electrónico', st.d.correo, 'email', { ph: 'nombre@dominio.co' })}</div>
-              ${dateFieldHtml({ id: 'rdNac', label: 'Fecha de nacimiento', value: st.d.fechaNac, required: true })}
+              ${dateFieldHtml({ id: 'rdNac', label: 'Fecha de nacimiento', value: st.d.fechaNac, required: true, error: st.errs.rdNac ? errHtml('rdNac') : '' })}
               ${ddG('sexo', 'Sexo', REG_SEXOS, st.d.sexo)}
               ${ddG('depto', 'Departamento', DEPTOS.map((x) => [x, x]), st.d.depto)}
               ${ddG('ciudad', 'Municipio', (MUNICIPIOS[st.d.depto] || []).map((x) => [x, x]), st.d.ciudad, { off: !st.d.depto })}
@@ -652,14 +654,14 @@ if (root) {
       if (e.target.closest('#rdBack')) { st.step = 1; st.err = ''; draw(); return; }
       if (e.target.closest('#rdSinClub')) { st.sinClub = e.target.closest('#rdSinClub').checked; st.err = ''; draw(); return; }
       const df = e.target.closest('[data-datefield]');
-      if (df) { leer(); ov.querySelectorAll('.naowee-dropdown--open').forEach((d) => d.classList.remove('naowee-dropdown--open')); openDatePicker(df, { value: st.d.fechaNac, onPick: (iso) => { st.d.fechaNac = iso; st.err = ''; draw(); } }); return; }
+      if (df) { leer(); ov.querySelectorAll('.naowee-dropdown--open').forEach((d) => d.classList.remove('naowee-dropdown--open')); openDatePicker(df, { value: st.d.fechaNac, onPick: (iso) => { st.d.fechaNac = iso; st.err = ''; delete st.errs.rdNac; draw(); } }); return; }
       const opt = e.target.closest('.naowee-dropdown__opt');
       const trg = e.target.closest('.naowee-dropdown__trigger');
       if (opt) {
         const key = opt.closest('[data-dd]').getAttribute('data-dd'); const v = opt.getAttribute('data-value');
         if (key === 'deporte') st.d.deporte = v;
         else if (key === 'clubOpc') { if (v) st.sel.clubId = v; else delete st.sel.clubId; }
-        else if (['tipoDoc', 'sexo', 'depto', 'ciudad'].includes(key)) { leer(); st.d[key] = v; if (key === 'depto') st.d.ciudad = ''; }
+        else if (['tipoDoc', 'sexo', 'depto', 'ciudad'].includes(key)) { leer(); st.d[key] = v; delete st.errs[key]; if (key === 'depto') { st.d.ciudad = ''; delete st.errs.depto; } }
         else { st.sel[`${key}Id`] = v; if (key === 'federacion') { delete st.sel.ligaId; delete st.sel.clubId; } if (key === 'liga') delete st.sel.clubId; }
         leer(); draw(); return;
       }
@@ -668,6 +670,14 @@ if (root) {
         d.classList.toggle('naowee-dropdown--open', !!abre);
       });
       if (e.target.closest('#rdOk')) avanzar();
+    });
+    ov.addEventListener('input', (e) => {
+      const id = e.target && e.target.id;
+      if (!id || !st.errs[id]) return;
+      delete st.errs[id];
+      const f = e.target.closest('.dp-desv__field'); if (!f) return;
+      f.querySelector('.naowee-textfield')?.classList.remove('naowee-textfield--error');
+      f.querySelector('[data-err]')?.remove();
     });
     const leer = () => {
       if (st.step !== 1) return;
@@ -697,7 +707,19 @@ if (root) {
           }
           st.step = 2; st.sinClub = false; draw(); return;
         }
-        if (terr && (!st.d.pn || !st.d.pa || !st.d.numDoc || !st.d.fechaNac || !st.d.sexo || !st.d.depto || !st.d.ciudad || !/.+@.+\..+/.test(st.d.correo))) { st.err = 'Completa los campos obligatorios (*) y un correo válido.'; draw(); return; }
+        if (terr) {
+          const M = 'Campo con errores', O = 'Debe seleccionar una opción', e = {};
+          if (!st.d.numDoc) e.rdDoc = M;
+          if (!st.d.pn) e.rdPn = M;
+          if (!st.d.pa) e.rdPa = M;
+          if (!/.+@.+\..+/.test(st.d.correo)) e.rdCorreo = M;
+          if (!st.d.fechaNac) e.rdNac = 'Debe seleccionar una fecha';
+          if (!st.d.sexo) e.sexo = O;
+          if (!st.d.depto) e.depto = O;
+          if (!st.d.ciudad) e.ciudad = O;
+          if (Object.keys(e).length) { st.errs = e; st.err = ''; draw(); return; }
+          st.errs = {};
+        }
         if (!st.d.nombre || !st.d.numDoc || !/.+@.+\..+/.test(st.d.correo)) { st.err = 'Completa documento, nombre y un correo válido.'; draw(); return; }
         if (!abajo.length) {
           const dep = registrarDeportista(st.d, actor.id);

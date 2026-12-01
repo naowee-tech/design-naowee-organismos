@@ -13,14 +13,14 @@ export const isoFecha = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1)
 const parse = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
 const fmt = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
 
-export function dateFieldHtml({ id, label, value, required }) {
-  return `<div class="naowee-datepicker-field" data-datefield="${esc(id)}" id="${esc(id)}">
+export function dateFieldHtml({ id, label, value, required, error }) {
+  return `<div class="naowee-datepicker-field${error ? ' naowee-textfield--error' : ''}" data-datefield="${esc(id)}" id="${esc(id)}">
     <label class="naowee-datepicker-field__label${required ? ' naowee-datepicker-field__label--required' : ''}">${esc(label)}</label>
     <div class="naowee-datepicker-field__input" role="button" tabindex="0" aria-haspopup="dialog">
       <span class="naowee-datepicker-field__icon">${IC.cal}</span>
       <span class="naowee-datepicker-field__value${value ? '' : ' is-placeholder'}">${value ? esc(fmt(value)) : 'DD/MM/AAAA'}</span>
       <span class="naowee-datepicker-field__chevron">${IC.chev}</span>
-    </div></div>`;
+    </div>${error || ''}</div>`;
 }
 
 let cleanup = null;

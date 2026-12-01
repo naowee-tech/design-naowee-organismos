@@ -1796,14 +1796,14 @@
   });
 
   // shared/datepicker.js
-  function dateFieldHtml({ id, label, value, required }) {
-    return `<div class="naowee-datepicker-field" data-datefield="${esc(id)}" id="${esc(id)}">
+  function dateFieldHtml({ id, label, value, required, error }) {
+    return `<div class="naowee-datepicker-field${error ? " naowee-textfield--error" : ""}" data-datefield="${esc(id)}" id="${esc(id)}">
     <label class="naowee-datepicker-field__label${required ? " naowee-datepicker-field__label--required" : ""}">${esc(label)}</label>
     <div class="naowee-datepicker-field__input" role="button" tabindex="0" aria-haspopup="dialog">
       <span class="naowee-datepicker-field__icon">${IC.cal}</span>
       <span class="naowee-datepicker-field__value${value ? "" : " is-placeholder"}">${value ? esc(fmt(value)) : "DD/MM/AAAA"}</span>
       <span class="naowee-datepicker-field__chevron">${IC.chev}</span>
-    </div></div>`;
+    </div>${error || ""}</div>`;
   }
   function closeDatePicker() {
     var _a;
@@ -2622,7 +2622,8 @@
             existente: depId ? getDeportista(depId) : null,
             /* Territorio: el formulario es el de la plataforma publicada (datos completos, sin deporte). */
             d: { nombre: "", tipoDoc: "CC", numDoc: "", deporte: terr ? "" : deportesActor[0], correo: "", pn: "", sn: "", pa: "", sa: "", fechaNac: "", sexo: "", depto: "", ciudad: "" },
-            sel: {}
+            sel: {},
+            errs: {}
           };
           const ov = document.createElement("div");
           ov.className = "reg-modal-overlay dp-modal-ov";
@@ -2660,14 +2661,16 @@
           </div>
         </div></div>`;
           };
+          const BANG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 6v7M12 17.5h.01"/></svg>';
+          const errHtml = (k) => st.errs[k] ? `<div class="naowee-helper naowee-helper--negative" data-err="${k}"><span class="naowee-helper__text"><span class="naowee-helper__badge">${BANG}</span><span>${esc2(st.errs[k])}</span></span></div>` : "";
           const campo = (id, label, val, type, o = {}) => `<div class="dp-desv__field">
       <label class="bj-filter__lbl" for="${id}">${label}${o.opt ? "" : ' <span aria-hidden="true">*</span>'}</label>
-      <div class="naowee-textfield"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || "text"}" value="${esc2(val)}"${o.ph ? ` placeholder="${esc2(o.ph)}"` : ""}></div></div></div>`;
+      <div class="naowee-textfield${st.errs[id] ? " naowee-textfield--error" : ""}"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || "text"}" value="${esc2(val)}"${o.ph ? ` placeholder="${esc2(o.ph)}"` : ""}></div></div>${errHtml(id)}</div>`;
           const ddG = (key, label, ops, val, o = {}) => {
             const cur = ops.find((x) => x[0] === val);
             return `<div class="dp-desv__field"><span class="bj-filter__lbl">${label}${o.opt ? "" : ' <span aria-hidden="true">*</span>'}</span>
-        <div class="naowee-dropdown dp-desv__dd" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? " disabled" : ""}><span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc2(cur ? cur[1] : "")}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
-        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? " is-selected" : ""}" role="option" data-value="${esc2(x[0])}">${esc2(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div></div>`;
+        <div class="naowee-dropdown dp-desv__dd${st.errs[key] ? " naowee-dropdown--error" : ""}" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? " disabled" : ""}><span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc2(cur ? cur[1] : "")}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? " is-selected" : ""}" role="option" data-value="${esc2(x[0])}">${esc2(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div>${errHtml(key)}</div>`;
           };
           const avisoExistente = (dep) => msg("caution", I.info, `<strong>${esc2(dep.nombre)}</strong> (${esc2(dep.tipoDoc)} ${esc2(dep.numDoc)}) ya est\xE1 registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? "Solo le propones el club." : "Puedes asociarlo a tu club."}`);
           function draw() {
@@ -2695,7 +2698,7 @@
               ${campo("rdPn", "Primer nombre", st.d.pn)}${campo("rdSn", "Segundo nombre", st.d.sn, "text", { opt: 1 })}
               ${campo("rdPa", "Primer apellido", st.d.pa)}${campo("rdSa", "Segundo apellido", st.d.sa, "text", { opt: 1 })}
               <div class="dp-span2">${campo("rdCorreo", "Correo electr\xF3nico", st.d.correo, "email", { ph: "nombre@dominio.co" })}</div>
-              ${dateFieldHtml({ id: "rdNac", label: "Fecha de nacimiento", value: st.d.fechaNac, required: true })}
+              ${dateFieldHtml({ id: "rdNac", label: "Fecha de nacimiento", value: st.d.fechaNac, required: true, error: st.errs.rdNac ? errHtml("rdNac") : "" })}
               ${ddG("sexo", "Sexo", REG_SEXOS, st.d.sexo)}
               ${ddG("depto", "Departamento", DEPTOS.map((x) => [x, x]), st.d.depto)}
               ${ddG("ciudad", "Municipio", (MUNICIPIOS[st.d.depto] || []).map((x) => [x, x]), st.d.ciudad, { off: !st.d.depto })}
@@ -2747,6 +2750,7 @@
               openDatePicker(df, { value: st.d.fechaNac, onPick: (iso) => {
                 st.d.fechaNac = iso;
                 st.err = "";
+                delete st.errs.rdNac;
                 draw();
               } });
               return;
@@ -2763,7 +2767,11 @@
               } else if (["tipoDoc", "sexo", "depto", "ciudad"].includes(key)) {
                 leer();
                 st.d[key] = v;
-                if (key === "depto") st.d.ciudad = "";
+                delete st.errs[key];
+                if (key === "depto") {
+                  st.d.ciudad = "";
+                  delete st.errs.depto;
+                }
               } else {
                 st.sel[`${key}Id`] = v;
                 if (key === "federacion") {
@@ -2781,6 +2789,16 @@
               d.classList.toggle("naowee-dropdown--open", !!abre);
             });
             if (e.target.closest("#rdOk")) avanzar();
+          });
+          ov.addEventListener("input", (e) => {
+            var _a, _b;
+            const id = e.target && e.target.id;
+            if (!id || !st.errs[id]) return;
+            delete st.errs[id];
+            const f = e.target.closest(".dp-desv__field");
+            if (!f) return;
+            (_a = f.querySelector(".naowee-textfield")) == null ? void 0 : _a.classList.remove("naowee-textfield--error");
+            (_b = f.querySelector("[data-err]")) == null ? void 0 : _b.remove();
           });
           const leer = () => {
             var _a, _b, _c, _d, _e, _f;
@@ -2830,10 +2848,23 @@
                 draw();
                 return;
               }
-              if (terr && (!st.d.pn || !st.d.pa || !st.d.numDoc || !st.d.fechaNac || !st.d.sexo || !st.d.depto || !st.d.ciudad || !/.+@.+\..+/.test(st.d.correo))) {
-                st.err = "Completa los campos obligatorios (*) y un correo v\xE1lido.";
-                draw();
-                return;
+              if (terr) {
+                const M = "Campo con errores", O = "Debe seleccionar una opci\xF3n", e = {};
+                if (!st.d.numDoc) e.rdDoc = M;
+                if (!st.d.pn) e.rdPn = M;
+                if (!st.d.pa) e.rdPa = M;
+                if (!/.+@.+\..+/.test(st.d.correo)) e.rdCorreo = M;
+                if (!st.d.fechaNac) e.rdNac = "Debe seleccionar una fecha";
+                if (!st.d.sexo) e.sexo = O;
+                if (!st.d.depto) e.depto = O;
+                if (!st.d.ciudad) e.ciudad = O;
+                if (Object.keys(e).length) {
+                  st.errs = e;
+                  st.err = "";
+                  draw();
+                  return;
+                }
+                st.errs = {};
               }
               if (!st.d.nombre || !st.d.numDoc || !/.+@.+\..+/.test(st.d.correo)) {
                 st.err = "Completa documento, nombre y un correo v\xE1lido.";

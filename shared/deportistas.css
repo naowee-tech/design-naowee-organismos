@@ -178,3 +178,9 @@
 /* Asterisco de obligatorio en rojo en todas las etiquetas del formulario (el del datepicker ya lo trae). */
 .dp-desv .bj-filter__lbl > span[aria-hidden="true"] { color: var(--naowee-color-feedback-fill-negative-loud, #da1630); font-weight: 700; }
 .dp-desv .naowee-datepicker-field__label--required::after { color: var(--naowee-color-feedback-fill-negative-loud, #da1630); }
+
+/* Etiquetas del formulario de territorio como en la plataforma publicada: más grandes y oscuras, asterisco pegado. */
+.dp-desv--wide .bj-filter__lbl, .dp-desv--wide .naowee-datepicker-field__label { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.dp-desv--wide .bj-filter__lbl > span[aria-hidden="true"] { margin-left: -3px; }
+.dp-desv--wide .naowee-datepicker-field__label--required::after { margin-left: 0; }
+.dp-desv--wide .naowee-helper { padding-top: 0; }
