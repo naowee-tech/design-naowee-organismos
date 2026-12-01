@@ -175,3 +175,6 @@
 .dp-grid2 .naowee-datepicker-field { gap: 7px; }
 .dp-grid2 .naowee-datepicker-field__label { font-size: 12px; line-height: normal; color: var(--text-secondary); padding-bottom: 0; }
 .dp-grid2 .naowee-datepicker-field__input { height: 48px; box-sizing: border-box; }
+/* Asterisco de obligatorio en rojo en todas las etiquetas del formulario (el del datepicker ya lo trae). */
+.dp-desv .bj-filter__lbl > span[aria-hidden="true"] { color: var(--naowee-color-feedback-fill-negative-loud, #da1630); font-weight: 700; }
+.dp-desv .naowee-datepicker-field__label--required::after { color: var(--naowee-color-feedback-fill-negative-loud, #da1630); }
