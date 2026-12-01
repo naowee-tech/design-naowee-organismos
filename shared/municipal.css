@@ -47,3 +47,9 @@
 .mn-pg__b button svg { width: 16px; height: 16px; }
 .mn-pg__b button:disabled { background: #d0d3e6; opacity: 1; }
 .mn-pg__b button:not(:disabled):hover { background: #c3c7e0; }
+/* Paginador más compacto. */
+.mn-pg { gap: 6px; padding-top: 14px; font-size: 13px; }
+.mn-pg input { width: 40px; height: 28px; border-radius: 7px; font-size: 13px; }
+.mn-pg__b { gap: 6px; margin-left: 8px; }
+.mn-pg__b button { width: 28px; height: 28px; border-radius: 7px; }
+.mn-pg__b button svg { width: 14px; height: 14px; }

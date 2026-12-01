@@ -659,3 +659,7 @@
 .mp .mp-addrole svg.i { width: 26px; height: 26px; stroke-width: 1.8; }
 .mp-addrole:hover { background: #fdf3ea; }
 @media (max-width: 480px) { .mp-addrole { height: auto; font-size: 14px; } }
+/* Ajuste de tamaño: botón «Agregar rol» más contenido y fondo azul en el popup. */
+.mp button.mp-addrole { height: 40px; padding: 0 18px; gap: 10px; font-size: 15px; border-width: 1.5px; }
+.mp .mp-addrole svg.i { width: 20px; height: 20px; stroke-width: 2; }
+.mp-dlg--rol::backdrop { background: rgba(40, 58, 130, .32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
