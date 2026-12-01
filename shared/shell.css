@@ -621,3 +621,7 @@ body > .demo-role-switcher--inline { display: none; }
 .hdr-bell__empty { margin: 0; padding: 24px 18px; font-size: 12.5px; text-align: center; color: var(--text-secondary); }
 @media (prefers-reduced-motion: reduce) { .hdr-bell__panel { transition: none; } }
 .hdr-bell + .profile-switcher { margin-left: 0; }
+
+/* Encargado municipal: el subnivel activo («Clubes») se marca con la barra naranja y texto/ícono oscuros, como en la plataforma publicada. */
+.nav-row.nav-row--bar .lbl, .nav-row.nav-row--bar .icon { color: var(--text-primary); }
+.sidebar:not(.collapsed) .nav-row--bar .active-bar { left: -6px; top: 3px; height: 28px; }

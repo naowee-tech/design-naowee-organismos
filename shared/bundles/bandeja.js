@@ -1159,8 +1159,8 @@
       item = { ...item, badge: n || "" };
     }
     return `
-    <${tag} class="nav-row ${item.child ? "nav-row--child" : ""} ${isActive ? "active" : ""}" data-id="${item.id}"${hrefAttr}>
-      ${isActive && !item.child ? '<span class="active-bar" aria-hidden="true"></span>' : ""}
+    <${tag} class="nav-row ${item.child ? "nav-row--child" : ""} ${isActive ? "active" : ""} ${isActive && item.child && roleCode3 === "MUNICIPAL" ? "nav-row--bar" : ""}" data-id="${item.id}"${hrefAttr}>
+      ${isActive && (!item.child || roleCode3 === "MUNICIPAL") ? '<span class="active-bar" aria-hidden="true"></span>' : ""}
       <span class="icon">${getIcon(item.icon)}</span>
       <span class="lbl">${item.label}</span>
       ${item.badge ? `<span class="nav-badge${item.id === "documentos" ? " nav-badge--count" : ""}">${item.badge}</span>` : ""}
