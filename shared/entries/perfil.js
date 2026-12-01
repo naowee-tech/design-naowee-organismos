@@ -11,7 +11,7 @@ import { resolveViewer, mountPerfil } from '../perfil.js';
   /* En escritorio el sidebar del shell arranca en riel de íconos: así la
      navegación agrupada del perfil es la única vertical expandida. No se
      escribe la preferencia guardada; si la persona lo expande, sí queda. */
-  if (window.matchMedia('(min-width: 1024px)').matches) document.getElementById('naoweeSidebar')?.classList.add('collapsed');
+  if (roleCode !== 'MUNICIPAL' && window.matchMedia('(min-width: 1024px)').matches) document.getElementById('naoweeSidebar')?.classList.add('collapsed');
   mountHeader({ headerEl: document.getElementById('topHeader'), role: ROLES[roleCode] });
   if (roleCode === 'MUNICIPAL') document.querySelector('.page-inner')?.style.setProperty('max-width', 'none');
   mountBackdrop();

@@ -3765,7 +3765,7 @@
   var activeId = ["PERSONA", "DEPORTISTA", "REVISOR_DOC", "MUNICIPAL"].includes(roleCode) ? "perfil" : roleCode === "CLUB" ? "deportistas" : null;
   mountSidebar({ rootEl: document.getElementById("sidebarRoot"), roleCode, activeId });
   var _a3;
-  if (window.matchMedia("(min-width: 1024px)").matches) (_a3 = document.getElementById("naoweeSidebar")) == null ? void 0 : _a3.classList.add("collapsed");
+  if (roleCode !== "MUNICIPAL" && window.matchMedia("(min-width: 1024px)").matches) (_a3 = document.getElementById("naoweeSidebar")) == null ? void 0 : _a3.classList.add("collapsed");
   mountHeader({ headerEl: document.getElementById("topHeader"), role: ROLES[roleCode] });
   var _a4;
   if (roleCode === "MUNICIPAL") (_a4 = document.querySelector(".page-inner")) == null ? void 0 : _a4.style.setProperty("max-width", "none");
