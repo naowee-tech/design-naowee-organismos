@@ -212,3 +212,10 @@
 .dp-desv--wide.is-anim-err [data-err] { animation: dp-err .22s ease both; }
 .dp-desv--wide .dp-step__n { transition: background .3s, border-color .3s; }
 @media (prefers-reduced-motion: reduce) { .dp-desv--wide.is-anim-step .reg-modal__body > :not(.dp-steps), .dp-desv--wide.is-anim-step .dp-step__sep::after, .dp-desv--wide.is-anim-step .dp-step__n, .dp-desv--wide.is-anim-err [data-err] { animation: none; } }
+
+/* Pantallas bajas: el modal no se sale; scroll interno solo en el cuerpo (encabezado y botones quedan fijos). */
+.dp-desv--wide.bj-modal--overflow { overflow: hidden; max-height: calc(100vh - 32px); }
+.dp-desv--wide.bj-modal--overflow .reg-modal__body { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-bottom: 20px; }
+
+.dp-desv__dd.dp-dd--up .naowee-dropdown__menu { top: auto; bottom: calc(100% + 6px); transform: translateY(6px); }
+.dp-desv__dd.dp-dd--up.naowee-dropdown--open .naowee-dropdown__menu { transform: none; }

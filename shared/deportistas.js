@@ -673,6 +673,12 @@ if (root) {
       ov.querySelectorAll('.naowee-dropdown').forEach((d) => {
         const abre = trg && d.contains(trg) && !d.classList.contains('naowee-dropdown--open');
         d.classList.toggle('naowee-dropdown--open', !!abre);
+        /* Si abajo no cabe la lista dentro del cuerpo del modal (que tiene scroll), se abre hacia arriba. */
+        if (abre) {
+          const bd = ov.querySelector('.reg-modal__body').getBoundingClientRect(), tr = trg.getBoundingClientRect();
+          const need = Math.min(320, d.querySelectorAll('.naowee-dropdown__opt').length * 38 + 14);
+          d.classList.toggle('dp-dd--up', bd.bottom - tr.bottom < need && tr.top - bd.top > bd.bottom - tr.bottom);
+        }
       });
       if (e.target.closest('#rdOk')) avanzar();
     });
