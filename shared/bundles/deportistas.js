@@ -940,7 +940,7 @@
   `;
   }
   function renderRow(item, activeId, roleCode2) {
-    const isActive = item.id === activeId || item.id === "jerarquia" && String(activeId).startsWith("jerarquia-");
+    const isActive = item.id === activeId || item.id === "jerarquia" && roleCode2 !== "MUNICIPAL" && String(activeId).startsWith("jerarquia-");
     const href = hrefForItem(item, roleCode2);
     const tag = href ? "a" : "div";
     const hrefAttr = href ? ` href="${href}"` : "";
@@ -1844,6 +1844,8 @@
     <span class="mn-pg__b"><button type="button" data-pg="-1" aria-label="Anterior"${page <= 1 ? " disabled" : ""}>${IC.chl}</button><button type="button" data-pg="1" aria-label="Siguiente"${page >= total ? " disabled" : ""}>${IC.chr}</button></span></div>`;
   }
   function montarDeportistasMunicipal({ root: root2, info }) {
+    const inner = root2.closest(".page-inner");
+    if (inner) inner.style.maxWidth = "none";
     const PAGE = 10;
     let q = "", page = 1;
     const rows = deportistasDeTerritorio(TER_MUNICIPAL).map((d) => {

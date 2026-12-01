@@ -1471,7 +1471,7 @@
   `;
   }
   function renderRow(item, activeId2, roleCode2) {
-    const isActive = item.id === activeId2 || item.id === "jerarquia" && String(activeId2).startsWith("jerarquia-");
+    const isActive = item.id === activeId2 || item.id === "jerarquia" && roleCode2 !== "MUNICIPAL" && String(activeId2).startsWith("jerarquia-");
     const href = hrefForItem(item, roleCode2);
     const tag = href ? "a" : "div";
     const hrefAttr = href ? ` href="${href}"` : "";
@@ -1518,9 +1518,9 @@
     }
     rootEl.querySelectorAll(".nav-row:not([href])").forEach((row) => {
       row.addEventListener("click", () => {
-        var _a4;
+        var _a5;
         if (row.classList.contains("active")) return;
-        flashPlaceholder(((_a4 = row.querySelector(".lbl")) == null ? void 0 : _a4.textContent) || "Esta secci\xF3n");
+        flashPlaceholder(((_a5 = row.querySelector(".lbl")) == null ? void 0 : _a5.textContent) || "Esta secci\xF3n");
         closeDrawer();
       });
     });
@@ -1869,10 +1869,10 @@
     }
     bd.addEventListener("click", closeDrawer);
     document.addEventListener("keydown", (e) => {
-      var _a4, _b;
+      var _a5, _b;
       if (e.key === "Escape") {
         closeDrawer();
-        (_a4 = document.getElementById("profileSwitcher")) == null ? void 0 : _a4.classList.remove("open");
+        (_a5 = document.getElementById("profileSwitcher")) == null ? void 0 : _a5.classList.remove("open");
         (_b = document.getElementById("demoSwitcher")) == null ? void 0 : _b.classList.remove("is-open");
       }
     });
@@ -1956,7 +1956,7 @@
     bindDemoSwitcher(root2);
   }
   function bindDemoSwitcher(root2) {
-    var _a4, _b;
+    var _a5, _b;
     const toggle = root2.querySelector("#demoSwitcherToggle");
     toggle.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -2004,7 +2004,7 @@
         ), 160);
       });
     });
-    (_a4 = root2.querySelector("#demoRestartTourBtn")) == null ? void 0 : _a4.addEventListener("click", (e) => {
+    (_a5 = root2.querySelector("#demoRestartTourBtn")) == null ? void 0 : _a5.addEventListener("click", (e) => {
       e.stopPropagation();
       localStorage.removeItem(TOUR_KEY);
       root2.classList.remove("is-open");
@@ -2852,10 +2852,10 @@
     return { actual: { title: titulo, sections: keys.flatMap(sec) } };
   }
   function mountExamples() {
-    var _a4, _b;
+    var _a5, _b;
     const hdr = document.getElementById("topHeader");
     if (!hdr) return;
-    (_a4 = hdr.querySelector("#mpDemoHdr")) == null ? void 0 : _a4.remove();
+    (_a5 = hdr.querySelector("#mpDemoHdr")) == null ? void 0 : _a5.remove();
     const box = document.createElement("div");
     box.id = "mpDemoHdr";
     box.className = "mp-hdr-tools";
@@ -3174,7 +3174,7 @@
     </section>`;
   }
   function go(sec) {
-    var _a4;
+    var _a5;
     state.section = sec;
     state.editing = null;
     const u = qs();
@@ -3189,7 +3189,7 @@
       c.addEventListener("animationend", () => c.classList.remove("mp-enter"), { once: true });
     }
     if (c && window.matchMedia("(max-width: 900px)").matches) c.scrollIntoView({ block: "start" });
-    (_a4 = root.querySelector(`.mp-nav a[data-sec="${sec}"]`)) == null ? void 0 : _a4.focus({ preventScroll: true });
+    (_a5 = root.querySelector(`.mp-nav a[data-sec="${sec}"]`)) == null ? void 0 : _a5.focus({ preventScroll: true });
   }
   function syncTabFades() {
     root.querySelectorAll(".mp-tabs").forEach((t) => {
@@ -3203,7 +3203,7 @@
     });
   }
   function bind() {
-    var _a4, _b, _c, _d, _e, _f, _g, _h;
+    var _a5, _b, _c, _d, _e, _f, _g, _h;
     root.querySelectorAll("[data-sec]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       go(a.dataset.sec);
@@ -3212,17 +3212,17 @@
       e.preventDefault();
       go(a.dataset.go);
     }));
-    (_a4 = root.querySelector("#mpPick")) == null ? void 0 : _a4.addEventListener("change", (e) => go(e.target.value));
+    (_a5 = root.querySelector("#mpPick")) == null ? void 0 : _a5.addEventListener("change", (e) => go(e.target.value));
     root.querySelectorAll('[role="tablist"]').forEach((tl) => {
       const tabs = [...tl.querySelectorAll('[role="tab"]')];
       const sel = (b) => {
-        var _a5;
+        var _a6;
         const [k, id] = b.dataset.tab.split(":");
         if (k === "eval") state.tab.eval = Number(id);
         else state.tab[k] = id;
         if (k === "perfil") state.editing = null;
         render();
-        (_a5 = root.querySelector(`[data-tab="${b.dataset.tab}"]`)) == null ? void 0 : _a5.focus();
+        (_a6 = root.querySelector(`[data-tab="${b.dataset.tab}"]`)) == null ? void 0 : _a6.focus();
       };
       tabs.forEach((b, i) => {
         b.addEventListener("click", () => sel(b));
@@ -3236,10 +3236,10 @@
       });
     });
     root.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => {
-      var _a5;
+      var _a6;
       state.editing = b.dataset.edit;
       render();
-      (_a5 = root.querySelector(".mp-fields input:not(:disabled)")) == null ? void 0 : _a5.focus();
+      (_a6 = root.querySelector(".mp-fields input:not(:disabled)")) == null ? void 0 : _a6.focus();
     }));
     (_b = root.querySelector("[data-edit-cancel]")) == null ? void 0 : _b.addEventListener("click", () => {
       state.editing = null;
@@ -3273,11 +3273,11 @@
       });
     }));
     root.querySelectorAll("[data-retiro]").forEach((b) => b.addEventListener("click", () => {
-      var _a5;
+      var _a6;
       const it = AFS().find((x) => x.id === b.dataset.retiro);
       confirmDlg({
         title: `Retirarme de ${it.nombre}`,
-        text: ((_a5 = getOrganismo(it.org)) == null ? void 0 : _a5.estado) === "Suspendido" ? `${it.nombre} est\xE1 suspendido: tu retiro queda en espera hasta que el club se reactive y lo confirme. Mientras tanto sigues afiliada y puedes afiliarte a otros clubes. Si el club es cancelado, tu afiliaci\xF3n termina sola.` : `El club confirma tu retiro. Mientras tanto sigues afiliada. Al confirmarlo dejas de heredar su liga y su federaci\xF3n; tus otros clubes no cambian.`,
+        text: ((_a6 = getOrganismo(it.org)) == null ? void 0 : _a6.estado) === "Suspendido" ? `${it.nombre} est\xE1 suspendido: tu retiro queda en espera hasta que el club se reactive y lo confirme. Mientras tanto sigues afiliada y puedes afiliarte a otros clubes. Si el club es cancelado, tu afiliaci\xF3n termina sola.` : `El club confirma tu retiro. Mientras tanto sigues afiliada. Al confirmarlo dejas de heredar su liga y su federaci\xF3n; tus otros clubes no cambian.`,
         ok: "Pedir el retiro",
         back: "Volver",
         onOk: () => {
@@ -3366,8 +3366,8 @@
     root.querySelectorAll("[data-soon]").forEach((b) => b.addEventListener("click", () => toast(`${b.dataset.soon}: disponible en una pr\xF3xima fase de la demo.`)));
   }
   function dialog(html, cls = "") {
-    var _a4;
-    (_a4 = document.getElementById("mpDlg")) == null ? void 0 : _a4.remove();
+    var _a5;
+    (_a5 = document.getElementById("mpDlg")) == null ? void 0 : _a5.remove();
     const d = document.createElement("dialog");
     d.id = "mpDlg";
     d.className = `mp-dlg ${cls}`;
@@ -3492,7 +3492,7 @@
     const inp = (id, v, type = "text", extra = "") => `<input id="${id}" type="${type}" value="${esc(v)}" ${extra}>`;
     const sel = (id, v, opts, ph) => `<select id="${id}"><option value="">${ph || "Selecciona\u2026"}</option>${opts.map((o) => `<option${o === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
     const pinta = () => {
-      var _a4, _b, _c;
+      var _a5, _b, _c;
       const x = st.d;
       box.innerHTML = `
       <div class="mp-dlg__h"><div><h2 id="mpDlgT">Registrar menor</h2><p>Paso ${st.paso} de 2 \xB7 ${st.paso === 1 ? "Documentos" : "Datos b\xE1sicos"}</p></div>
@@ -3516,7 +3516,7 @@
       </div>
       <div class="mp-dlg__f"><button class="mp-btn" type="button" ${st.paso === 1 ? "data-close" : "data-atras"}>${st.paso === 1 ? "Cancelar" : "Atr\xE1s"}</button>
         <button class="mp-btn mp-btn--pri" type="button" data-sig>${st.paso === 1 ? "Siguiente" : "Registrar"}</button></div>`;
-      (_a4 = box.querySelector("#mDeporte")) == null ? void 0 : _a4.addEventListener("change", () => {
+      (_a5 = box.querySelector("#mDeporte")) == null ? void 0 : _a5.addEventListener("change", () => {
         lee();
         st.d.club = "";
         pinta();
@@ -3534,17 +3534,17 @@
       box.querySelector("[data-sig]").addEventListener("click", siguiente);
     };
     const val = (id) => {
-      var _a4, _b;
-      return (_b = (_a4 = box.querySelector("#" + id)) == null ? void 0 : _a4.value.trim()) != null ? _b : "";
+      var _a5, _b;
+      return (_b = (_a5 = box.querySelector("#" + id)) == null ? void 0 : _a5.value.trim()) != null ? _b : "";
     };
     const lee = () => {
-      var _a4;
+      var _a5;
       const x = st.d;
       if (st.paso === 1) {
         x.vinculo = val("mVinculo");
         x.tipoDoc = val("mTipoDoc");
         x.numDoc = val("mNumDoc");
-        x.acepta = !!((_a4 = box.querySelector("#mAcepta")) == null ? void 0 : _a4.checked);
+        x.acepta = !!((_a5 = box.querySelector("#mAcepta")) == null ? void 0 : _a5.checked);
       } else {
         ["nombre", "segNombre", "apellido", "segApellido", "sexo", "fechaNac", "deporte", "club", "depto", "ciudad"].forEach((k) => {
           x[k] = val("m" + k.charAt(0).toUpperCase() + k.slice(1));
@@ -3762,11 +3762,13 @@
   seedAfiliacionesDemo(getDemoMode());
   var viewer2 = resolveViewer();
   var roleCode = viewer2.shellRole;
-  var activeId = ["PERSONA", "DEPORTISTA", "REVISOR_DOC"].includes(roleCode) ? "perfil" : roleCode === "CLUB" ? "deportistas" : null;
+  var activeId = ["PERSONA", "DEPORTISTA", "REVISOR_DOC", "MUNICIPAL"].includes(roleCode) ? "perfil" : roleCode === "CLUB" ? "deportistas" : null;
   mountSidebar({ rootEl: document.getElementById("sidebarRoot"), roleCode, activeId });
   var _a3;
   if (window.matchMedia("(min-width: 1024px)").matches) (_a3 = document.getElementById("naoweeSidebar")) == null ? void 0 : _a3.classList.add("collapsed");
   mountHeader({ headerEl: document.getElementById("topHeader"), role: ROLES[roleCode] });
+  var _a4;
+  if (roleCode === "MUNICIPAL") (_a4 = document.querySelector(".page-inner")) == null ? void 0 : _a4.style.setProperty("max-width", "none");
   mountBackdrop();
   mountDemoSwitcher({ roleCode });
   mountPerfil(document.getElementById("perfilRoot"));

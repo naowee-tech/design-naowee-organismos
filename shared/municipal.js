@@ -30,6 +30,7 @@ function pager(page, total) {
 /* ─── Jerarquía → Clubes ─── */
 export function montarJerarquiaMunicipal({ detailUrl }) {
   const inner = document.querySelector('.page-inner'); if (!inner) return;
+  inner.style.maxWidth = 'none';
   /* La página trae el explorador de columnas de los demás roles: se oculta y se pone esta vista. */
   [...inner.children].forEach((el) => { el.style.display = 'none'; });
   const sec = document.createElement('div'); sec.className = 'mn-view'; inner.appendChild(sec);
@@ -70,6 +71,7 @@ export function montarJerarquiaMunicipal({ detailUrl }) {
 
 /* ─── Deportistas ─── */
 export function montarDeportistasMunicipal({ root, info }) {
+  const inner = root.closest('.page-inner'); if (inner) inner.style.maxWidth = 'none';
   const PAGE = 10; let q = '', page = 1;
   const rows = deportistasDeTerritorio(TER_MUNICIPAL).map((d) => {
     const edad = d.fechaNac ? edadDe(d.fechaNac) : null;

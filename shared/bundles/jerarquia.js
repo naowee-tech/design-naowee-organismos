@@ -946,7 +946,7 @@
   `;
   }
   function renderRow(item, activeId, roleCode2) {
-    const isActive = item.id === activeId || item.id === "jerarquia" && String(activeId).startsWith("jerarquia-");
+    const isActive = item.id === activeId || item.id === "jerarquia" && roleCode2 !== "MUNICIPAL" && String(activeId).startsWith("jerarquia-");
     const href = hrefForItem(item, roleCode2);
     const tag = href ? "a" : "div";
     const hrefAttr = href ? ` href="${href}"` : "";
@@ -1539,6 +1539,7 @@
   function montarJerarquiaMunicipal({ detailUrl: detailUrl2 }) {
     const inner = document.querySelector(".page-inner");
     if (!inner) return;
+    inner.style.maxWidth = "none";
     [...inner.children].forEach((el) => {
       el.style.display = "none";
     });

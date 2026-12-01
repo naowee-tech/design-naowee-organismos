@@ -367,7 +367,7 @@ function renderSection(section, activeId, roleCode) {
 }
 
 function renderRow(item, activeId, roleCode) {
-  const isActive = item.id === activeId || (item.id === 'jerarquia' && String(activeId).startsWith('jerarquia-'));
+  const isActive = item.id === activeId || (item.id === 'jerarquia' && roleCode !== 'MUNICIPAL' && String(activeId).startsWith('jerarquia-'));   // municipal: solo se selecciona «Clubes», no el grupo
   const href = hrefForItem(item, roleCode);
   const tag = href ? 'a' : 'div';
   const hrefAttr = href ? ` href="${href}"` : '';

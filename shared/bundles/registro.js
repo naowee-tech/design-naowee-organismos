@@ -681,7 +681,7 @@
   `;
   }
   function renderRow(item, activeId, roleCode3) {
-    const isActive = item.id === activeId || item.id === "jerarquia" && String(activeId).startsWith("jerarquia-");
+    const isActive = item.id === activeId || item.id === "jerarquia" && roleCode3 !== "MUNICIPAL" && String(activeId).startsWith("jerarquia-");
     const href = hrefForItem(item, roleCode3);
     const tag = href ? "a" : "div";
     const hrefAttr = href ? ` href="${href}"` : "";
