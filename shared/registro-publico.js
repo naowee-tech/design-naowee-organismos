@@ -76,13 +76,7 @@ const CAT = {
   ambito: opt([['departamental', 'Departamental'], ['distrital', 'Distrital']]),
   tipoClub: opt([['promotor', 'Club promotor'], ['profesional', 'Club profesional'], ['escuela', 'Escuela deportiva']])
 };
-const MUNICIPIOS = {
-  'Antioquia': ['Medellín', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó'], 'Atlántico': ['Barranquilla', 'Soledad', 'Malambo', 'Puerto Colombia'],
-  'Bogotá D.C.': ['Bogotá'], 'Bolívar': ['Cartagena', 'Magangué', 'Turbaco'], 'Boyacá': ['Tunja', 'Duitama', 'Sogamoso'], 'Caldas': ['Manizales', 'La Dorada', 'Chinchiná'],
-  'Cundinamarca': ['Soacha', 'Facatativá', 'Zipaquirá', 'Chía', 'Girardot', 'Fusagasugá'], 'Meta': ['Villavicencio', 'Acacías', 'Granada'], 'Nariño': ['Pasto', 'Tumaco', 'Ipiales'],
-  'Risaralda': ['Pereira', 'Dosquebradas', 'Santa Rosa de Cabal'], 'Santander': ['Bucaramanga', 'Floridablanca', 'Girón', 'Barrancabermeja'], 'Tolima': ['Ibagué', 'Espinal', 'Melgar'],
-  'Valle del Cauca': ['Cali', 'Buenaventura', 'Palmira', 'Tuluá', 'Cartago', 'Buga', 'Jamundí']
-};
+import { MUNICIPIOS } from './geo-co.js';
 const DEPTOS = Object.keys(MUNICIPIOS).sort((a, b) => a.localeCompare(b, 'es'));
 
 /* Deportes del organismo, catálogo y dueño de cada deporte: fuente única en organismos-data.js

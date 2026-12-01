@@ -165,3 +165,57 @@
 .dp-cg-res li { font-size: 14px; color: var(--text-secondary); line-height: 1.5; padding-left: 18px; position: relative; }
 .dp-cg-res li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .dp-cg-res strong { color: var(--text-primary); }
+
+/* Registrar deportista (territorio): formulario completo a dos columnas, como en la plataforma publicada. */
+.dp-desv--wide { width: min(640px, calc(100vw - 32px)); }
+.dp-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.dp-grid2 .dp-span2 { grid-column: 1 / -1; }
+.dp-grid2 .naowee-datepicker-field { width: 100%; }
+@media (max-width: 560px) { .dp-grid2 { grid-template-columns: 1fr; } }
+.dp-grid2 .naowee-datepicker-field { gap: 7px; }
+.dp-grid2 .naowee-datepicker-field__label { font-size: 12px; line-height: normal; color: var(--text-secondary); padding-bottom: 0; }
+.dp-grid2 .naowee-datepicker-field__input { height: 48px; box-sizing: border-box; }
+/* Asterisco de obligatorio en rojo en todas las etiquetas del formulario (el del datepicker ya lo trae). */
+.dp-desv .bj-filter__lbl > span[aria-hidden="true"] { color: var(--naowee-color-feedback-fill-negative-loud, #da1630); font-weight: 700; }
+.dp-desv .naowee-datepicker-field__label--required::after { color: var(--naowee-color-feedback-fill-negative-loud, #da1630); }
+
+/* Etiquetas del formulario de territorio como en la plataforma publicada: más grandes y oscuras, asterisco pegado. */
+.dp-desv--wide .bj-filter__lbl, .dp-desv--wide .naowee-datepicker-field__label { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.dp-desv--wide .bj-filter__lbl > span[aria-hidden="true"] { margin-left: -3px; }
+.dp-desv--wide .naowee-datepicker-field__label--required::after { margin-left: 0; }
+.dp-desv--wide .naowee-helper { padding-top: 0; }
+
+/* Barra de progreso Datos → Club como en la plataforma publicada: círculos de 32 px, textos oscuros,
+   línea gruesa que se vuelve verde cuando el paso anterior queda completo. */
+.dp-desv--wide .dp-steps { gap: 12px; }
+.dp-desv--wide .dp-step { gap: 10px; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.dp-desv--wide .dp-step__n { width: 32px; height: 32px; font-size: 15px; font-weight: 700; background: #5f6082; border-color: #5f6082; color: #fff; }
+.dp-desv--wide .dp-step__n svg { width: 17px; height: 17px; }
+.dp-desv--wide .dp-step--on .dp-step__n { background: var(--accent); border-color: var(--accent); }
+.dp-desv--wide .dp-step--done .dp-step__n { background: var(--naowee-color-green-700, #438a2f); border-color: var(--naowee-color-green-700, #438a2f); }
+.dp-desv--wide .dp-step__sep { height: 5px; border-radius: 99px; background: #d4d7ec; transition: background .3s; }
+.dp-desv--wide .dp-step__sep { position: relative; overflow: hidden; }
+.dp-desv--wide .dp-step--done + .dp-step__sep::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--naowee-color-green-700, #438a2f); transform-origin: left; }
+/* Campo con error: borde rojo + halo rosado. */
+.dp-desv--wide .naowee-textfield--error .naowee-textfield__input-wrap,
+.dp-desv--wide .naowee-dropdown--error .naowee-dropdown__trigger,
+.dp-desv--wide .naowee-datepicker-field.naowee-textfield--error .naowee-datepicker-field__input { border-color: #ed314a; box-shadow: 0 0 0 3px rgba(237, 49, 74, .15); }
+
+/* Animaciones suaves: cambio de paso y aparición de errores. */
+@keyframes dp-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dp-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes dp-err { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dp-desv--wide.is-anim-step .reg-modal__body > :not(.dp-steps) { animation: dp-in .28s cubic-bezier(.22, .61, .36, 1) both; }
+.dp-desv--wide.is-anim-step .dp-step--done + .dp-step__sep::after { animation: dp-fill .5s .08s cubic-bezier(.22, .61, .36, 1) both; }
+.dp-desv--wide.is-anim-step .dp-step--done .dp-step__n, .dp-desv--wide.is-anim-step .dp-step--on .dp-step__n { animation: dp-pop .38s cubic-bezier(.22, .61, .36, 1); }
+.dp-desv--wide.is-anim-err [data-err] { animation: dp-err .22s ease both; }
+.dp-desv--wide .dp-step__n { transition: background .3s, border-color .3s; }
+@media (prefers-reduced-motion: reduce) { .dp-desv--wide.is-anim-step .reg-modal__body > :not(.dp-steps), .dp-desv--wide.is-anim-step .dp-step__sep::after, .dp-desv--wide.is-anim-step .dp-step__n, .dp-desv--wide.is-anim-err [data-err] { animation: none; } }
+
+/* Pantallas bajas: el modal no se sale; scroll interno solo en el cuerpo (encabezado y botones quedan fijos). */
+.dp-desv--wide.bj-modal--overflow { overflow: hidden; max-height: calc(100vh - 32px); }
+.dp-desv--wide.bj-modal--overflow .reg-modal__body { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-bottom: 20px; }
+
+/* Listas del formulario de territorio: flotan sobre el modal y limitan su alto al espacio disponible. */
+.naowee-dropdown__menu.dp-menu--open { max-height: var(--dd-max, 320px); overflow-y: auto; opacity: 1; pointer-events: auto; transform: translateY(0); overscroll-behavior: contain; }

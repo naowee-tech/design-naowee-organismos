@@ -322,6 +322,24 @@
     });
   }
 
+  // shared/geo-co.js
+  var MUNICIPIOS = {
+    "Antioquia": ["Medell\xEDn", "Bello", "Itag\xFC\xED", "Envigado", "Rionegro", "Apartad\xF3"],
+    "Atl\xE1ntico": ["Barranquilla", "Soledad", "Malambo", "Puerto Colombia"],
+    "Bogot\xE1 D.C.": ["Bogot\xE1"],
+    "Bol\xEDvar": ["Cartagena", "Magangu\xE9", "Turbaco"],
+    "Boyac\xE1": ["Tunja", "Duitama", "Sogamoso"],
+    "Caldas": ["Manizales", "La Dorada", "Chinchin\xE1"],
+    "Cundinamarca": ["Soacha", "Facatativ\xE1", "Zipaquir\xE1", "Ch\xEDa", "Girardot", "Fusagasug\xE1"],
+    "Meta": ["Villavicencio", "Acac\xEDas", "Granada"],
+    "Nari\xF1o": ["Pasto", "Tumaco", "Ipiales"],
+    "Risaralda": ["Pereira", "Dosquebradas", "Santa Rosa de Cabal"],
+    "Santander": ["Bucaramanga", "Floridablanca", "Gir\xF3n", "Barrancabermeja"],
+    "Tolima": ["Ibagu\xE9", "Espinal", "Melgar"],
+    "Valle del Cauca": ["Cali", "Buenaventura", "Palmira", "Tulu\xE1", "Cartago", "Buga", "Jamund\xED"]
+  };
+  var DEPTOS = Object.keys(MUNICIPIOS).sort((a, b) => a.localeCompare(b, "es"));
+
   // shared/registro-publico.js
   var esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
   var norm = (s) => [...String(s == null ? "" : s)].map((c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()).join("");
@@ -398,22 +416,7 @@
     ambito: opt([["departamental", "Departamental"], ["distrital", "Distrital"]]),
     tipoClub: opt([["promotor", "Club promotor"], ["profesional", "Club profesional"], ["escuela", "Escuela deportiva"]])
   };
-  var MUNICIPIOS = {
-    "Antioquia": ["Medell\xEDn", "Bello", "Itag\xFC\xED", "Envigado", "Rionegro", "Apartad\xF3"],
-    "Atl\xE1ntico": ["Barranquilla", "Soledad", "Malambo", "Puerto Colombia"],
-    "Bogot\xE1 D.C.": ["Bogot\xE1"],
-    "Bol\xEDvar": ["Cartagena", "Magangu\xE9", "Turbaco"],
-    "Boyac\xE1": ["Tunja", "Duitama", "Sogamoso"],
-    "Caldas": ["Manizales", "La Dorada", "Chinchin\xE1"],
-    "Cundinamarca": ["Soacha", "Facatativ\xE1", "Zipaquir\xE1", "Ch\xEDa", "Girardot", "Fusagasug\xE1"],
-    "Meta": ["Villavicencio", "Acac\xEDas", "Granada"],
-    "Nari\xF1o": ["Pasto", "Tumaco", "Ipiales"],
-    "Risaralda": ["Pereira", "Dosquebradas", "Santa Rosa de Cabal"],
-    "Santander": ["Bucaramanga", "Floridablanca", "Gir\xF3n", "Barrancabermeja"],
-    "Tolima": ["Ibagu\xE9", "Espinal", "Melgar"],
-    "Valle del Cauca": ["Cali", "Buenaventura", "Palmira", "Tulu\xE1", "Cartago", "Buga", "Jamund\xED"]
-  };
-  var DEPTOS = Object.keys(MUNICIPIOS).sort((a, b) => a.localeCompare(b, "es"));
+  var DEPTOS2 = Object.keys(MUNICIPIOS).sort((a, b) => a.localeCompare(b, "es"));
   var CATALOGO_DEPORTES = catalogoDeportes;
   var CONJUNTO = ["Baloncesto", "Balonmano", "B\xE9isbol", "F\xFAtbol", "F\xFAtbol de Sal\xF3n", "Hockey", "Polo Acu\xE1tico", "Rugby", "Softbol", "Voleibol"];
   var deportesPorTipo = (t) => {
@@ -759,7 +762,7 @@
     return `<form class="reg-form rp-form-wide" onsubmit="return false">
     ${ent ? `<p class="reg-pane__sub">${STATE.entTipo === "club" ? "El municipio de la sede ubica al club en la jerarqu\xEDa territorial." : STATE.entTipo === "liga" ? "El departamento de la sede ubica a la liga en la jerarqu\xEDa territorial." : "La federaci\xF3n es de cobertura nacional; indica la direcci\xF3n de su sede."}</p>` : ""}
     <div class="reg-grid-2">
-      ${dd("depto", "Departamento", opt(DEPTOS), d.depto, true, true)}
+      ${dd("depto", "Departamento", opt(DEPTOS2), d.depto, true, true)}
       ${d.depto ? dd("ciudad", ent ? "Municipio" : "Ciudad", opt(MUNICIPIOS[d.depto] || []), d.ciudad, true, true) : ddDisabled(ent ? "Municipio" : "Ciudad")}
       ${dd("zona", "Zona", CAT.zona, d.zona, true)}
       ${tf({ id: "f-direccion", label: "Direcci\xF3n", required: true, path: "direccion", value: d.direccion, placeholder: "Ingresa tu direcci\xF3n" })}

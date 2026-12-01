@@ -1113,14 +1113,14 @@
     const list = notificaciones(code);
     const leidas = leidasNotif();
     const n = list.filter((x) => !leidas.includes(x.id)).length;
-    const fmt = (d) => `${d.getDate()} ${MES_N[d.getMonth()]} ${d.getFullYear()} \xB7 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const fmt2 = (d) => `${d.getDate()} ${MES_N[d.getMonth()]} ${d.getFullYear()} \xB7 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     return `<div class="hdr-bell" id="hdrBell">
     <button type="button" class="hdr-bell__btn" id="hdrBellBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notificaciones${n ? `, ${n} sin leer` : ""}">${getIcon("bell")}${n ? `<span class="hdr-bell__n">${n}</span>` : ""}</button>
     <div class="hdr-bell__panel" id="hdrBellPanel" role="dialog" aria-label="Notificaciones">
       <div class="hdr-bell__h"><strong>Notificaciones</strong><button type="button" class="hdr-bell__all" id="hdrBellAll"${n ? "" : " disabled"}>Marcar como le\xEDdas</button></div>
       ${list.length ? `<ul class="hdr-bell__l">${list.map((x) => `<li><a class="hdr-bell__i${leidas.includes(x.id) ? " is-read" : ""}" href="documentos.html?role=${code}&sol=${x.id}"><span class="hdr-bell__dot" aria-hidden="true"></span>
         <span class="hdr-bell__t"><strong>Hay documentos pendientes de revisi\xF3n</strong>
-        <span>${x.tutor} ${x.corregido ? "corrigi\xF3" : "carg\xF3"} el documento de parentesco de ${x.menor}.</span><small>${fmt(x.at)}</small></span></a></li>`).join("")}</ul>` : '<p class="hdr-bell__empty">No hay documentos pendientes de revisi\xF3n.</p>'}
+        <span>${x.tutor} ${x.corregido ? "corrigi\xF3" : "carg\xF3"} el documento de parentesco de ${x.menor}.</span><small>${fmt2(x.at)}</small></span></a></li>`).join("")}</ul>` : '<p class="hdr-bell__empty">No hay documentos pendientes de revisi\xF3n.</p>'}
     </div></div>`;
   }
   function bindNotif(headerEl, code) {
@@ -1795,6 +1795,188 @@
     }
   });
 
+  // shared/datepicker.js
+  function dateFieldHtml({ id, label, value, required, error }) {
+    return `<div class="naowee-datepicker-field${error ? " naowee-textfield--error" : ""}" data-datefield="${esc(id)}" id="${esc(id)}">
+    <label class="naowee-datepicker-field__label${required ? " naowee-datepicker-field__label--required" : ""}">${esc(label)}</label>
+    <div class="naowee-datepicker-field__input" role="button" tabindex="0" aria-haspopup="dialog">
+      <span class="naowee-datepicker-field__icon">${IC.cal}</span>
+      <span class="naowee-datepicker-field__value${value ? "" : " is-placeholder"}">${value ? esc(fmt(value)) : "DD/MM/AAAA"}</span>
+      <span class="naowee-datepicker-field__chevron">${IC.chev}</span>
+    </div>${error || ""}</div>`;
+  }
+  function closeDatePicker() {
+    var _a;
+    (_a = document.getElementById("dpDatePop")) == null ? void 0 : _a.remove();
+    document.querySelectorAll(".naowee-datepicker-field--active").forEach((f) => f.classList.remove("naowee-datepicker-field--active"));
+    if (cleanup) {
+      cleanup();
+      cleanup = null;
+    }
+  }
+  function openDatePicker(fieldEl, { value, onPick }) {
+    closeDatePicker();
+    const sel = parse(value);
+    const view = { y: (sel || HOY).getFullYear(), m: (sel || HOY).getMonth(), mode: "days" };
+    const pop = document.createElement("div");
+    pop.className = "naowee-datepicker naowee-datepicker--popover naowee-datepicker--compact";
+    pop.id = "dpDatePop";
+    pop.style.zIndex = 3e3;
+    document.body.appendChild(pop);
+    fieldEl.classList.add("naowee-datepicker-field--active");
+    const trigger = fieldEl.querySelector(".naowee-datepicker-field__input");
+    const anchor = () => {
+      const r = trigger.getBoundingClientRect(), w = pop.offsetWidth || 290, h = pop.offsetHeight || 330;
+      pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
+      const below = window.innerHeight - r.bottom;
+      if (below < h + 12 && r.top > below) {
+        pop.style.top = "auto";
+        pop.style.bottom = window.innerHeight - r.top + 6 + "px";
+      } else {
+        pop.style.bottom = "auto";
+        pop.style.top = r.bottom + 6 + "px";
+      }
+    };
+    const nav = (a, b, la, lb) => `<div class="naowee-datepicker__controls"><button type="button" class="naowee-datepicker__nav" ${a} aria-label="${la}">${IC.l}</button><button type="button" class="naowee-datepicker__nav" ${b} aria-label="${lb}">${IC.r}</button></div>`;
+    const days = () => {
+      const start = (new Date(view.y, view.m, 1).getDay() + 6) % 7, dim = new Date(view.y, view.m + 1, 0).getDate();
+      let cells = "".padEnd(0);
+      for (let i = 0; i < start; i++) cells += '<span class="naowee-datepicker__day naowee-datepicker__day--other-month"></span>';
+      for (let d = 1; d <= dim; d++) {
+        const dt = new Date(view.y, view.m, d), iso = isoFecha(dt), isSel = sel && isoFecha(sel) === iso, dis = dt > HOY;
+        cells += `<button type="button" class="naowee-datepicker__day${isSel ? " naowee-datepicker__day--selected" : ""}${isoFecha(HOY) === iso && !isSel ? " naowee-datepicker__day--today" : ""}${dis ? " naowee-datepicker__day--disabled" : ""}" data-day="${iso}"${dis ? " disabled" : ""}>${d}</button>`;
+      }
+      return `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><button type="button" class="naowee-datepicker__month-selector" data-view="months"><span class="naowee-datepicker__month">${MESES[view.m]} ${view.y}</span><span class="naowee-datepicker__month-chevron">${IC.chev}</span></button>${nav('data-mo="-1"', 'data-mo="1"', "Mes anterior", "Mes siguiente")}</div>
+      <div class="naowee-datepicker__grid">${DIAS.map((d) => `<span class="naowee-datepicker__weekday">${d}</span>`).join("")}</div><div class="naowee-datepicker__grid">${cells}</div></div>`;
+    };
+    const months = () => `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><button type="button" class="naowee-datepicker__month-selector" data-view="years"><span class="naowee-datepicker__month">${view.y}</span><span class="naowee-datepicker__month-chevron">${IC.chev}</span></button>${nav('data-yr="-1"', 'data-yr="1"', "A\xF1o anterior", "A\xF1o siguiente")}</div>
+    <div class="naowee-datepicker__month-grid">${MESES.map((mm, i) => `<button type="button" class="naowee-datepicker__month-item${i === view.m ? " naowee-datepicker__month-item--selected" : ""}" data-month="${i}">${mm.slice(0, 3)}</button>`).join("")}</div></div>`;
+    const years = () => {
+      const base = view.y - view.y % 12;
+      let items = "";
+      for (let i = 0; i < 12; i++) {
+        const yy = base + i, dis = yy > HOY.getFullYear();
+        items += `<button type="button" class="naowee-datepicker__month-item${yy === view.y ? " naowee-datepicker__month-item--selected" : ""}${dis ? " naowee-datepicker__month-item--disabled" : ""}" data-year="${yy}"${dis ? " disabled" : ""}>${yy}</button>`;
+      }
+      return `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><span class="naowee-datepicker__month" style="padding:0 10px">${base} \u2013 ${base + 11}</span>${nav('data-yp="-12"', 'data-yp="12"', "Anterior", "Siguiente")}</div><div class="naowee-datepicker__month-grid">${items}</div></div>`;
+    };
+    const draw = () => {
+      pop.innerHTML = view.mode === "years" ? years() : view.mode === "months" ? months() : days();
+      pop.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => {
+        closeDatePicker();
+        onPick(b.dataset.day);
+      }));
+      pop.querySelectorAll("[data-mo]").forEach((b) => b.addEventListener("click", () => {
+        view.m += +b.dataset.mo;
+        if (view.m < 0) {
+          view.m = 11;
+          view.y--;
+        }
+        if (view.m > 11) {
+          view.m = 0;
+          view.y++;
+        }
+        draw();
+      }));
+      pop.querySelectorAll("[data-yr]").forEach((b) => b.addEventListener("click", () => {
+        view.y += +b.dataset.yr;
+        draw();
+      }));
+      pop.querySelectorAll("[data-yp]").forEach((b) => b.addEventListener("click", () => {
+        view.y += +b.dataset.yp;
+        draw();
+      }));
+      pop.querySelectorAll("[data-month]").forEach((b) => b.addEventListener("click", () => {
+        view.m = +b.dataset.month;
+        view.mode = "days";
+        draw();
+      }));
+      pop.querySelectorAll("[data-year]").forEach((b) => b.addEventListener("click", () => {
+        view.y = +b.dataset.year;
+        view.mode = "months";
+        draw();
+      }));
+      pop.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+        view.mode = b.dataset.view;
+        draw();
+      }));
+      anchor();
+    };
+    draw();
+    requestAnimationFrame(() => pop.classList.add("naowee-datepicker--open"));
+    const onDoc = (e) => {
+      if (!pop.contains(e.target) && !fieldEl.contains(e.target)) closeDatePicker();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        closeDatePicker();
+      }
+    };
+    setTimeout(() => document.addEventListener("pointerdown", onDoc), 0);
+    document.addEventListener("keydown", onKey, true);
+    window.addEventListener("scroll", anchor, true);
+    window.addEventListener("resize", anchor);
+    cleanup = () => {
+      document.removeEventListener("pointerdown", onDoc);
+      document.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("scroll", anchor, true);
+      window.removeEventListener("resize", anchor);
+    };
+  }
+  var MESES, DIAS, HOY, svg, IC, esc, isoFecha, parse, fmt, cleanup;
+  var init_datepicker = __esm({
+    "shared/datepicker.js"() {
+      MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      DIAS = ["L", "M", "X", "J", "V", "S", "D"];
+      HOY = (() => {
+        const n = /* @__PURE__ */ new Date();
+        return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      })();
+      svg = (b, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 1.9}" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+      IC = {
+        cal: svg('<rect x="3" y="4.5" width="18" height="17" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/>', 1.7),
+        chev: svg('<polyline points="6 9 12 15 18 9"/>'),
+        l: svg('<polyline points="15 18 9 12 15 6"/>', 2),
+        r: svg('<polyline points="9 18 15 12 9 6"/>', 2)
+      };
+      esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      isoFecha = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      parse = (iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+      };
+      fmt = (iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
+      };
+      cleanup = null;
+    }
+  });
+
+  // shared/geo-co.js
+  var MUNICIPIOS, DEPTOS;
+  var init_geo_co = __esm({
+    "shared/geo-co.js"() {
+      MUNICIPIOS = {
+        "Antioquia": ["Medell\xEDn", "Bello", "Itag\xFC\xED", "Envigado", "Rionegro", "Apartad\xF3"],
+        "Atl\xE1ntico": ["Barranquilla", "Soledad", "Malambo", "Puerto Colombia"],
+        "Bogot\xE1 D.C.": ["Bogot\xE1"],
+        "Bol\xEDvar": ["Cartagena", "Magangu\xE9", "Turbaco"],
+        "Boyac\xE1": ["Tunja", "Duitama", "Sogamoso"],
+        "Caldas": ["Manizales", "La Dorada", "Chinchin\xE1"],
+        "Cundinamarca": ["Soacha", "Facatativ\xE1", "Zipaquir\xE1", "Ch\xEDa", "Girardot", "Fusagasug\xE1"],
+        "Meta": ["Villavicencio", "Acac\xEDas", "Granada"],
+        "Nari\xF1o": ["Pasto", "Tumaco", "Ipiales"],
+        "Risaralda": ["Pereira", "Dosquebradas", "Santa Rosa de Cabal"],
+        "Santander": ["Bucaramanga", "Floridablanca", "Gir\xF3n", "Barrancabermeja"],
+        "Tolima": ["Ibagu\xE9", "Espinal", "Melgar"],
+        "Valle del Cauca": ["Cali", "Buenaventura", "Palmira", "Tulu\xE1", "Cartago", "Buga", "Jamund\xED"]
+      };
+      DEPTOS = Object.keys(MUNICIPIOS).sort((a, b) => a.localeCompare(b, "es"));
+    }
+  });
+
   // shared/deportista-detalle.js
   function seedFromDoc(numDoc) {
     let h = 2166136261 >>> 0;
@@ -1807,7 +1989,7 @@
   }
   function fmtFecha(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    return m ? `${m[3]} ${MESES[+m[2] - 1]} ${m[1]}` : iso || "";
+    return m ? `${m[3]} ${MESES2[+m[2] - 1]} ${m[1]}` : iso || "";
   }
   function anio(iso) {
     const m = /(\d{4})/.exec(iso || "");
@@ -1903,11 +2085,11 @@
       medalleria: medalleria.map((m) => ({ evento: m.evento, prueba: m.prueba, medalla: m.medalla, fecha: anio(m.fecha), deporte: m.deporte || dep.deporte }))
     };
   }
-  var MESES, TIER_LABEL, DOC_LABEL, DEPORTE_EMOJI, SANGRES, PERFIL_EXTRA;
+  var MESES2, TIER_LABEL, DOC_LABEL, DEPORTE_EMOJI, SANGRES, PERFIL_EXTRA;
   var init_deportista_detalle = __esm({
     "shared/deportista-detalle.js"() {
       init_organismos_data();
-      MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+      MESES2 = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
       TIER_LABEL = { olimpico: "Ol\xEDmpico", profesional: "Profesional", juvenil: "Juvenil", amateur: "Amateur" };
       DOC_LABEL = { CC: "C\xE9dula de ciudadan\xEDa", TI: "Tarjeta de identidad", CE: "C\xE9dula de extranjer\xEDa", PA: "Pasaporte" };
       DEPORTE_EMOJI = { Patinaje: "\u{1F6FC}", Nataci\u00F3n: "\u{1F3CA}", F\u00FAtbol: "\u26BD", Ciclismo: "\u{1F6B4}", Atletismo: "\u{1F3C3}", Baloncesto: "\u{1F3C0}" };
@@ -2057,6 +2239,8 @@
     "shared/deportistas.js"() {
       init_organismos_data();
       init_permissions();
+      init_datepicker();
+      init_geo_co();
       init_deportista_detalle();
       init_sidebar();
       init_devnotes();
@@ -2131,28 +2315,28 @@
         <span class="dp-kpi__ico dp-kpi__ico--${t.k}">${t.ico}</span>
         <span class="dp-kpi__body">
           <span class="dp-kpi__val">${t.val}</span>
-          <span class="dp-kpi__lbl">${esc(t.lbl)}</span>
-          ${t.sub ? `<span class="dp-kpi__sub">${esc(t.sub)}</span>` : ""}
+          <span class="dp-kpi__lbl">${esc2(t.lbl)}</span>
+          ${t.sub ? `<span class="dp-kpi__sub">${esc2(t.sub)}</span>` : ""}
         </span>`;
-            return t.href ? `<a class="dp-kpi dp-kpi--link" href="${esc(t.href)}">${inner}</a>` : `<div class="dp-kpi">${inner}</div>`;
+            return t.href ? `<a class="dp-kpi dp-kpi--link" href="${esc2(t.href)}">${inner}</a>` : `<div class="dp-kpi">${inner}</div>`;
           }).join("")}</div>`;
         }, filtroDropdown = function(key, label, vals, cur) {
           if (vals.length <= 1) return "";
           const opts = ["Todas", ...vals];
           return `
       <span class="bj-filter dp-filter">
-        <span class="bj-filter__lbl" id="dpLbl-${key}">${esc(label)}</span>
+        <span class="bj-filter__lbl" id="dpLbl-${key}">${esc2(label)}</span>
         <div class="naowee-dropdown dp-dd" data-dd="${key}">
           <button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox"
                   aria-expanded="false" aria-labelledby="dpLbl-${key}">
-            <span class="naowee-dropdown__value">${esc(cur)}</span>
+            <span class="naowee-dropdown__value">${esc2(cur)}</span>
             <span class="naowee-dropdown__chevron">${I.chevron}</span>
           </button>
           <div class="naowee-dropdown__menu" role="listbox">
             ${opts.map((v) => `
               <div class="naowee-dropdown__opt${v === cur ? " is-selected" : ""}" role="option"
-                   aria-selected="${v === cur}" data-value="${esc(v)}">
-                ${esc(v)}<span class="naowee-dropdown__opt-check">${I.check}</span>
+                   aria-selected="${v === cur}" data-value="${esc2(v)}">
+                ${esc2(v)}<span class="naowee-dropdown__opt-check">${I.check}</span>
               </div>`).join("")}
           </div>
         </div>
@@ -2216,7 +2400,7 @@
       ${msg(
             "informative",
             I.info,
-            esClub ? `Deportistas con afiliaci\xF3n <strong>confirmada</strong> a <strong>${esc(club ? club.nombre : "tu club")}</strong>. Cada ficha muestra la <strong>cadena heredada</strong> (club \u2192 liga \u2192 federaci\xF3n \u2192 comit\xE9) que el deportista recibi\xF3 al ser aprobado (ORG-05). Registra deportistas con <strong>Registrar deportista</strong>; las solicitudes de afiliaci\xF3n y bajas se confirman en <a href="bandeja.html?role=${encodeURIComponent(roleCode2)}">Solicitudes de deportistas</a>.` : terr ? `Deportistas vinculados a clubes ubicados en <strong>${esc(nombreTerritorio(terr))}</strong> y los autodeclarados que registraste. Puedes registrar deportistas y proponerles un club de tu territorio; el club lo confirma. No apruebas organismos ni afiliaciones.` : `Deportistas vinculados a clubes de tu jurisdicci\xF3n${club ? ` (<strong>${esc(club.nombre)}</strong> y su sub\xE1rbol)` : ""}. Tambi\xE9n ves los autodeclarados que registraste: prop\xF3nles un club y ese club confirma.`,
+            esClub ? `Deportistas con afiliaci\xF3n <strong>confirmada</strong> a <strong>${esc2(club ? club.nombre : "tu club")}</strong>. Cada ficha muestra la <strong>cadena heredada</strong> (club \u2192 liga \u2192 federaci\xF3n \u2192 comit\xE9) que el deportista recibi\xF3 al ser aprobado (ORG-05). Registra deportistas con <strong>Registrar deportista</strong>; las solicitudes de afiliaci\xF3n y bajas se confirman en <a href="bandeja.html?role=${encodeURIComponent(roleCode2)}">Solicitudes de deportistas</a>.` : terr ? `Deportistas vinculados a clubes ubicados en <strong>${esc2(nombreTerritorio(terr))}</strong> y los autodeclarados que registraste. Puedes registrar deportistas y proponerles un club de tu territorio; el club lo confirma. No apruebas organismos ni afiliaciones.` : `Deportistas vinculados a clubes de tu jurisdicci\xF3n${club ? ` (<strong>${esc2(club.nombre)}</strong> y su sub\xE1rbol)` : ""}. Tambi\xE9n ves los autodeclarados que registraste: prop\xF3nles un club y ese club confirma.`,
             "margin-bottom:16px"
           )}
 
@@ -2238,7 +2422,7 @@
             <div class="naowee-searchbox__input-wrap">
               <span class="naowee-searchbox__icon">${I.search}</span>
               <input class="naowee-searchbox__input" id="dpSearch" type="text"
-                     placeholder="Buscar por nombre, documento o modalidad\u2026" value="${esc(query)}"
+                     placeholder="Buscar por nombre, documento o modalidad\u2026" value="${esc2(query)}"
                      aria-label="Buscar deportista">
               <button type="button" class="naowee-searchbox__clear" id="dpClear" aria-label="Limpiar b\xFAsqueda">${I.close}</button>
             </div>
@@ -2264,22 +2448,22 @@
                       <div class="bj-org">
                         <span class="bj-org__emoji">${r.emoji}</span>
                         <div>
-                          <div class="bj-org__name">${esc(r.nombre)}</div>
-                          <div class="bj-org__sub">${esc(r.tipoDoc)} ${esc(r.numDoc)}</div>
+                          <div class="bj-org__name">${esc2(r.nombre)}</div>
+                          <div class="bj-org__sub">${esc2(r.tipoDoc)} ${esc2(r.numDoc)}</div>
                         </div>
                       </div>
                     </td>
                     <td data-label="Modalidad">
-                      <div class="bj-org__name" style="font-weight:500">${esc(r.modalidad)}</div>
-                      <div class="bj-org__sub">${esc(r.deporte)}</div>
+                      <div class="bj-org__name" style="font-weight:500">${esc2(r.modalidad)}</div>
+                      <div class="bj-org__sub">${esc2(r.deporte)}</div>
                     </td>
                     <td data-label="Categor\xEDa">${catBadge(r.cat)}</td>
                     <td class="cg-table__nit" data-label="Edad">${r.edad != null ? `${r.edad} a\xF1os` : "\u2014"}${r.edad != null && r.edad < 18 ? ` <span class="dp-minor" title="Menor de edad \u2014 requiere consentimiento del tutor">menor</span>` : ""}</td>
-                    <td data-label="Estado">${estBadge(r.estado)}${r.propuesta ? `<div class="bj-org__sub dp-falta">Club propuesto: ${esc((getOrganismo(r.propuesta.clubId) || {}).nombre || r.propuesta.clubId)} \xB7 espera al club</div>` : ""}${esClub && r.otrosClubes ? `<div class="bj-org__sub">Tambi\xE9n en ${r.otrosClubes} club${r.otrosClubes > 1 ? "es" : ""} m\xE1s</div>` : ""}</td>
+                    <td data-label="Estado">${estBadge(r.estado)}${r.propuesta ? `<div class="bj-org__sub dp-falta">Club propuesto: ${esc2((getOrganismo(r.propuesta.clubId) || {}).nombre || r.propuesta.clubId)} \xB7 espera al club</div>` : ""}${esClub && r.otrosClubes ? `<div class="bj-org__sub">Tambi\xE9n en ${r.otrosClubes} club${r.otrosClubes > 1 ? "es" : ""} m\xE1s</div>` : ""}</td>
                     <td class="bj-row-action" data-label="">
-                      ${r.sinClub && !r.propuesta && puedeCrear && !esClub ? `<button type="button" class="naowee-btn naowee-btn--small" data-asoc="${esc(r.id)}">Proponer club</button>` : ""}
-                      <button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ficha="${esc(r.id)}">Ver ficha</button>
-                      ${puedeDesvincular && r.estado === "vinculado" ? `<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small dp-btn-danger" data-desv="${esc(r.id)}">Desvincular</button>` : ""}
+                      ${r.sinClub && !r.propuesta && puedeCrear && !esClub ? `<button type="button" class="naowee-btn naowee-btn--small" data-asoc="${esc2(r.id)}">Proponer club</button>` : ""}
+                      <button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ficha="${esc2(r.id)}">Ver ficha</button>
+                      ${puedeDesvincular && r.estado === "vinculado" ? `<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small dp-btn-danger" data-desv="${esc2(r.id)}">Desvincular</button>` : ""}
                     </td>
                   </tr>`).join("")}
               </tbody>
@@ -2311,7 +2495,7 @@
           const box = document.getElementById("dpActions");
           if (!box || !puedeCrear || box.querySelector("#dpNuevo")) return;
           box.insertAdjacentHTML("beforeend", `
-      ${terr ? "" : `<a class="naowee-btn naowee-btn--mute" id="dpMasivo" href="${esc(urlCon({ vista: "cargue" }))}">${I.upload}Cargue masivo de deportistas</a>`}
+      ${terr ? "" : `<a class="naowee-btn naowee-btn--mute" id="dpMasivo" href="${esc2(urlCon({ vista: "cargue" }))}">${I.upload}Cargue masivo de deportistas</a>`}
       ${esClub ? `<button type="button" class="naowee-btn naowee-btn--quiet" id="dpBuscar">${I.search}Asociar autodeclarado</button>` : ""}
       <button type="button" class="naowee-btn naowee-btn--loud" id="dpNuevo">${I.plus}Registrar deportista</button>`);
           document.getElementById("dpNuevo").addEventListener("click", () => openRegistro());
@@ -2335,7 +2519,7 @@
           <button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button>
         </div>
         <div class="reg-modal__body">
-          ${msg("caution", I.info, `Vas a desvincular a <strong>${esc(dep.nombre)}</strong> de <strong>${esc(club ? club.nombre : "tu club")}</strong>. Quedar\xE1 <strong>autodeclarado</strong> y perder\xE1 la cadena heredada (${esc(p && p.ligaNombre ? p.ligaNombre : "liga")} \xB7 ${esc(p && p.federacionNombre ? p.federacionNombre : "federaci\xF3n")}). No tiene apelaci\xF3n: le avisamos a la persona y a todas las ligas con las que el club tiene v\xEDnculo vigente. Podr\xE1 volver a solicitar afiliaci\xF3n cuando quiera.`)}
+          ${msg("caution", I.info, `Vas a desvincular a <strong>${esc2(dep.nombre)}</strong> de <strong>${esc2(club ? club.nombre : "tu club")}</strong>. Quedar\xE1 <strong>autodeclarado</strong> y perder\xE1 la cadena heredada (${esc2(p && p.ligaNombre ? p.ligaNombre : "liga")} \xB7 ${esc2(p && p.federacionNombre ? p.federacionNombre : "federaci\xF3n")}). No tiene apelaci\xF3n: le avisamos a la persona y a todas las ligas con las que el club tiene v\xEDnculo vigente. Podr\xE1 volver a solicitar afiliaci\xF3n cuando quiera.`)}
           <div class="dp-desv__field">
             <span class="bj-filter__lbl" id="dpDesvLbl">Motivo de la desvinculaci\xF3n <span aria-hidden="true">*</span></span>
             <div class="naowee-dropdown dp-desv__dd" id="dpDesvDd">
@@ -2346,8 +2530,8 @@
               </button>
               <div class="naowee-dropdown__menu" role="listbox">
                 ${MOTIVOS_DESV.map((m) => `
-                  <div class="naowee-dropdown__opt" role="option" data-value="${esc(m)}">
-                    ${esc(m)}<span class="naowee-dropdown__opt-check">${I.check}</span>
+                  <div class="naowee-dropdown__opt" role="option" data-value="${esc2(m)}">
+                    ${esc2(m)}<span class="naowee-dropdown__opt-check">${I.check}</span>
                   </div>`).join("")}
               </div>
             </div>
@@ -2372,6 +2556,7 @@
             ov.__closing = true;
             ov.classList.remove("is-open");
             setTimeout(() => ov.remove(), 340);
+            closeDatePicker();
             document.removeEventListener("keydown", onKey);
           };
           const onKey = (e) => {
@@ -2435,8 +2620,10 @@
             sinClub: false,
             soloProponer: !!depId,
             existente: depId ? getDeportista(depId) : null,
-            d: { nombre: "", tipoDoc: "CC", numDoc: "", deporte: deportesActor[0], correo: "" },
-            sel: {}
+            /* Territorio: el formulario es el de la plataforma publicada (datos completos, sin deporte). */
+            d: { nombre: "", tipoDoc: "CC", numDoc: "", deporte: terr ? "" : deportesActor[0], correo: "", pn: "", sn: "", pa: "", sa: "", fechaNac: "", sexo: "", depto: "", ciudad: "" },
+            sel: {},
+            errs: {}
           };
           const ov = document.createElement("div");
           ov.className = "reg-modal-overlay dp-modal-ov";
@@ -2466,18 +2653,26 @@
         <span class="bj-filter__lbl">${TIPO_LBL[tipo]} <span aria-hidden="true">*</span></span>
         <div class="naowee-dropdown dp-desv__dd" data-dd="${tipo}">
           <button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${off ? " disabled" : ""}>
-            <span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc(cur ? cur.nombre : ops.length ? "Seleccione\u2026" : "Elige primero el nivel anterior")}</span>
+            <span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc2(cur ? cur.nombre : ops.length ? "Seleccione\u2026" : "Elige primero el nivel anterior")}</span>
             <span class="naowee-dropdown__chevron">${I.chevron}</span>
           </button>
           <div class="naowee-dropdown__menu" role="listbox">
-            ${ops.map((o) => `<div class="naowee-dropdown__opt${cur && cur.id === o.id ? " is-selected" : ""}" role="option" data-value="${esc(o.id)}">${esc(o.nombre)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}
+            ${ops.map((o) => `<div class="naowee-dropdown__opt${cur && cur.id === o.id ? " is-selected" : ""}" role="option" data-value="${esc2(o.id)}">${esc2(o.nombre)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}
           </div>
         </div></div>`;
           };
-          const campo = (id, label, val, type) => `<div class="dp-desv__field">
-      <label class="bj-filter__lbl" for="${id}">${label} <span aria-hidden="true">*</span></label>
-      <div class="naowee-textfield"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || "text"}" value="${esc(val)}"></div></div></div>`;
-          const avisoExistente = (dep) => msg("caution", I.info, `<strong>${esc(dep.nombre)}</strong> (${esc(dep.tipoDoc)} ${esc(dep.numDoc)}) ya est\xE1 registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? "Solo le propones el club." : "Puedes asociarlo a tu club."}`);
+          const BANG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 6v7M12 17.5h.01"/></svg>';
+          const errHtml = (k) => st.errs[k] ? `<div class="naowee-helper naowee-helper--negative" data-err="${k}"><span class="naowee-helper__text"><span class="naowee-helper__badge">${BANG}</span><span>${esc2(st.errs[k])}</span></span></div>` : "";
+          const campo = (id, label, val, type, o = {}) => `<div class="dp-desv__field">
+      <label class="bj-filter__lbl" for="${id}">${label}${o.opt ? "" : ' <span aria-hidden="true">*</span>'}</label>
+      <div class="naowee-textfield${st.errs[id] ? " naowee-textfield--error" : ""}"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || "text"}" value="${esc2(val)}"${o.ph ? ` placeholder="${esc2(o.ph)}"` : ""}></div></div>${errHtml(id)}</div>`;
+          const ddG = (key, label, ops, val, o = {}) => {
+            const cur = ops.find((x) => x[0] === val);
+            return `<div class="dp-desv__field"><span class="bj-filter__lbl">${label}${o.opt ? "" : ' <span aria-hidden="true">*</span>'}</span>
+        <div class="naowee-dropdown dp-desv__dd${st.errs[key] ? " naowee-dropdown--error" : ""}" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? " disabled" : ""}><span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc2(cur ? cur[1] : "")}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? " is-selected" : ""}" role="option" data-value="${esc2(x[0])}">${esc2(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div>${errHtml(key)}</div>`;
+          };
+          const avisoExistente = (dep) => msg("caution", I.info, `<strong>${esc2(dep.nombre)}</strong> (${esc2(dep.tipoDoc)} ${esc2(dep.numDoc)}) ya est\xE1 registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? "Solo le propones el club." : "Puedes asociarlo a tu club."}`);
           function draw() {
             const pasos = (abajo.length ? ["Datos", "Club"] : ["Datos"]).map((t, i) => {
               const n = i + 1;
@@ -2485,9 +2680,13 @@
               return `<li class="dp-step ${estado ? `dp-step--${estado}` : ""}"><span class="dp-step__n">${estado === "done" ? I.check : n}</span>${t}</li>`;
             }).join('<li class="dp-step__sep" aria-hidden="true"></li>');
             const nombre = st.existente ? st.existente.nombre : st.d.nombre;
-            const okLbl = st.step === 1 ? abajo.length ? "Continuar" : st.existente ? "Asociar a mi club" : "Registrar" : st.sinClub ? "Registrar sin club" : st.existente ? "Proponer club" : "Registrar y proponer club";
+            const okLbl = st.step === 1 ? abajo.length ? "Continuar" : st.existente ? "Asociar a mi club" : "Registrar" : terr && !st.existente ? "Registrar" : st.sinClub ? "Registrar sin club" : st.existente ? "Proponer club" : "Registrar y proponer club";
+            if (st.prevStep != null && st.prevStep !== st.step) st.anim = "step";
+            st.prevStep = st.step;
+            const animCls = st.anim ? ` is-anim-${st.anim}` : "";
+            st.anim = null;
             ov.innerHTML = `
-      <div class="reg-modal bj-modal bj-modal--overflow dp-desv">
+      <div class="reg-modal bj-modal bj-modal--overflow dp-desv${terr && !st.soloProponer ? " dp-desv--wide" : ""}${animCls}">
         <div class="reg-modal__head">
           <h3 class="reg-modal__title">${st.soloProponer ? "Proponer club" : "Registrar deportista"}</h3>
           <button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button>
@@ -2496,26 +2695,46 @@
           ${st.soloProponer ? "" : `<ol class="dp-steps">${pasos}</ol>`}
           ${st.step === 1 ? `
             ${st.existente ? avisoExistente(st.existente) : ""}
+            ${terr ? `<p class="bj-detail__note">Si el documento ya est\xE1 en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil.</p>
+            <div class="dp-grid2">
+              ${ddG("tipoDoc", "Tipo de documento", REG_TIPOS_DOC, st.d.tipoDoc)}
+              ${campo("rdDoc", "N\xFAmero de documento", st.d.numDoc, "text", { ph: "Sin puntos ni espacios" })}
+              ${campo("rdPn", "Primer nombre", st.d.pn)}${campo("rdSn", "Segundo nombre", st.d.sn, "text", { opt: 1 })}
+              ${campo("rdPa", "Primer apellido", st.d.pa)}${campo("rdSa", "Segundo apellido", st.d.sa, "text", { opt: 1 })}
+              <div class="dp-span2">${campo("rdCorreo", "Correo electr\xF3nico", st.d.correo, "email", { ph: "nombre@dominio.co" })}</div>
+              ${dateFieldHtml({ id: "rdNac", label: "Fecha de nacimiento", value: st.d.fechaNac, required: true, error: st.errs.rdNac ? errHtml("rdNac") : "" })}
+              ${ddG("sexo", "Sexo", REG_SEXOS, st.d.sexo)}
+              ${ddG("depto", "Departamento", DEPTOS.map((x) => [x, x]), st.d.depto)}
+              ${ddG("ciudad", "Municipio", (MUNICIPIOS[st.d.depto] || []).map((x) => [x, x]), st.d.ciudad, { off: !st.d.depto })}
+            </div>` : `
             ${campo("rdDoc", "N\xFAmero de documento", st.d.numDoc)}
             ${campo("rdNombre", "Nombre completo", st.d.nombre)}
             ${campo("rdCorreo", "Correo electr\xF3nico", st.d.correo, "email")}
             <div class="dp-desv__field"><span class="bj-filter__lbl">Deporte</span>
-              <div class="naowee-dropdown dp-desv__dd" data-dd="deporte"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"><span class="naowee-dropdown__value">${esc(st.d.deporte)}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
-              <div class="naowee-dropdown__menu" role="listbox">${deportesActor.map((x) => `<div class="naowee-dropdown__opt${x === st.d.deporte ? " is-selected" : ""}" role="option" data-value="${esc(x)}">${esc(x)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div></div>
-            <p class="bj-detail__note">${abajo.length ? "Paso 1 de 2. Si el documento ya est\xE1 en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil." : "El deportista queda vinculado a tu club. Al deportista nuevo le llega un correo para completar su perfil."}</p>` : `
+              <div class="naowee-dropdown dp-desv__dd" data-dd="deporte"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"><span class="naowee-dropdown__value">${esc2(st.d.deporte)}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+              <div class="naowee-dropdown__menu" role="listbox">${deportesActor.map((x) => `<div class="naowee-dropdown__opt${x === st.d.deporte ? " is-selected" : ""}" role="option" data-value="${esc2(x)}">${esc2(x)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div></div>
+            <p class="bj-detail__note">${abajo.length ? "Paso 1 de 2. Si el documento ya est\xE1 en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil." : "El deportista queda vinculado a tu club. Al deportista nuevo le llega un correo para completar su perfil."}</p>`}` : `
+            ${terr ? `${st.existente && !st.soloProponer ? avisoExistente(st.existente) : ""}
+            <p class="bj-detail__note">Puedes proponerle un club de tu territorio a <strong>${esc2(nombre)}</strong>; el club lo confirma. Si no eliges uno, queda autodeclarado.</p>
+            ${ddG("clubOpc", "Club (opcional)", [["", "Sin club: queda autodeclarado"], ...opciones("club").map((o) => [o.id, o.nombre])], st.sel.clubId || "", { opt: 1 })}` : `
             ${st.existente && !st.soloProponer ? avisoExistente(st.existente) : ""}
-            ${msg("informative", I.info, `Indica el club de <strong>${esc(nombre)}</strong>${actor.tipo === "federacion" ? " (primero su liga)" : actor.tipo === "comite" ? " (primero su federaci\xF3n y su liga)" : ""}. El club recibe la propuesta en su bandeja y es quien la confirma; mientras tanto sigue autodeclarado.`)}
-            ${fijos.length ? `<div class="dp-chain">${fijos.map((o) => `<span class="dp-chain__chip" title="Fijo: seg\xFAn tu organismo">${esc(TIPO_LBL[o.tipo])} \xB7 ${esc(o.nombre)}</span>`).join("")}</div>` : ""}
+            ${msg("informative", I.info, `Indica el club de <strong>${esc2(nombre)}</strong>${actor.tipo === "federacion" ? " (primero su liga)" : actor.tipo === "comite" ? " (primero su federaci\xF3n y su liga)" : ""}. El club recibe la propuesta en su bandeja y es quien la confirma; mientras tanto sigue autodeclarado.`)}
+            ${fijos.length ? `<div class="dp-chain">${fijos.map((o) => `<span class="dp-chain__chip" title="Fijo: seg\xFAn tu organismo">${esc2(TIPO_LBL[o.tipo])} \xB7 ${esc2(o.nombre)}</span>`).join("")}</div>` : ""}
             ${abajo.map((t) => dd(t)).join("")}
-            ${st.soloProponer ? "" : `<label class="naowee-checkbox dp-sinclub"><input type="checkbox" id="rdSinClub"${st.sinClub ? " checked" : ""}${st.existente ? " disabled" : ""}><span class="naowee-checkbox__box" aria-hidden="true">${I.check}</span><span class="naowee-checkbox__label">El club todav\xEDa no est\xE1 en el SUID: registrarlo sin club por ahora. Queda autodeclarado y le propones el club cuando se cree.</span></label>`}`}
-          ${st.err ? `<p class="naowee-helper dp-desv__err">${esc(st.err)}</p>` : ""}
+            ${st.soloProponer ? "" : `<label class="naowee-checkbox dp-sinclub"><input type="checkbox" id="rdSinClub"${st.sinClub ? " checked" : ""}${st.existente ? " disabled" : ""}><span class="naowee-checkbox__box" aria-hidden="true">${I.check}</span><span class="naowee-checkbox__label">El club todav\xEDa no est\xE1 en el SUID: registrarlo sin club por ahora. Queda autodeclarado y le propones el club cuando se cree.</span></label>`}`}`}
+          ${st.err ? `<p class="naowee-helper dp-desv__err">${esc2(st.err)}</p>` : ""}
         </div>
         <div class="reg-modal__foot bj-modal__foot">
-          <button type="button" class="naowee-btn naowee-btn--mute" ${st.step === 2 && !st.soloProponer ? 'id="rdBack"' : "data-close"}>${st.step === 2 && !st.soloProponer ? "Atr\xE1s" : "Cancelar"}</button>
-          <button type="button" class="naowee-btn" id="rdOk">${okLbl}</button>
+          <button type="button" class="naowee-btn naowee-btn--mute" ${st.step === 2 && !st.soloProponer ? 'id="rdBack"' : "data-close"}>${st.step === 2 && !st.soloProponer ? terr ? "Volver" : "Atr\xE1s" : "Cancelar"}</button>
+          <button type="button" class="naowee-btn${terr ? " naowee-btn--loud" : ""}" id="rdOk">${okLbl}</button>
         </div>
       </div>`;
           }
+          let abrioEn = 0;
+          ov.addEventListener("scroll", (e) => {
+            if (performance.now() - abrioEn > 250 && e.target.classList && e.target.classList.contains("reg-modal__body")) ov.querySelectorAll(".naowee-dropdown--open").forEach((d) => d.classList.remove("naowee-dropdown--open"));
+            sincronizarListas();
+          }, true);
           ov.addEventListener("click", (e) => {
             if (e.target === ov || e.target.closest("[data-close]")) {
               cerrar();
@@ -2533,13 +2752,37 @@
               draw();
               return;
             }
+            const df = e.target.closest("[data-datefield]");
+            if (df) {
+              leer();
+              ov.querySelectorAll(".naowee-dropdown--open").forEach((d) => d.classList.remove("naowee-dropdown--open"));
+              openDatePicker(df, { value: st.d.fechaNac, onPick: (iso) => {
+                st.d.fechaNac = iso;
+                st.err = "";
+                delete st.errs.rdNac;
+                draw();
+              } });
+              return;
+            }
             const opt = e.target.closest(".naowee-dropdown__opt");
             const trg = e.target.closest(".naowee-dropdown__trigger");
             if (opt) {
-              const key = opt.closest("[data-dd]").getAttribute("data-dd");
+              const host = opt.closest("[data-dd]");
+              const key = host ? host.getAttribute("data-dd") : opt.closest("[data-dd-menu]").getAttribute("data-dd-menu");
               const v = opt.getAttribute("data-value");
               if (key === "deporte") st.d.deporte = v;
-              else {
+              else if (key === "clubOpc") {
+                if (v) st.sel.clubId = v;
+                else delete st.sel.clubId;
+              } else if (["tipoDoc", "sexo", "depto", "ciudad"].includes(key)) {
+                leer();
+                st.d[key] = v;
+                delete st.errs[key];
+                if (key === "depto") {
+                  st.d.ciudad = "";
+                  delete st.errs.depto;
+                }
+              } else {
                 st.sel[`${key}Id`] = v;
                 if (key === "federacion") {
                   delete st.sel.ligaId;
@@ -2555,14 +2798,59 @@
               const abre = trg && d.contains(trg) && !d.classList.contains("naowee-dropdown--open");
               d.classList.toggle("naowee-dropdown--open", !!abre);
             });
+            sincronizarListas();
             if (e.target.closest("#rdOk")) avanzar();
           });
+          ov.addEventListener("input", (e) => {
+            var _a, _b;
+            const id = e.target && e.target.id;
+            if (!id || !st.errs[id]) return;
+            delete st.errs[id];
+            const f = e.target.closest(".dp-desv__field");
+            if (!f) return;
+            (_a = f.querySelector(".naowee-textfield")) == null ? void 0 : _a.classList.remove("naowee-textfield--error");
+            (_b = f.querySelector("[data-err]")) == null ? void 0 : _b.remove();
+          });
+          function sincronizarListas() {
+            ov.querySelectorAll(".naowee-dropdown").forEach((d) => {
+              const m = d._menu || d.querySelector(".naowee-dropdown__menu");
+              if (!m) return;
+              const abierta = d.classList.contains("naowee-dropdown--open");
+              if (abierta) abrioEn = performance.now();
+              if (abierta && !d._menu) {
+                m.setAttribute("data-dd-menu", d.getAttribute("data-dd"));
+                ov.appendChild(m);
+                d._menu = m;
+              }
+              if (abierta) {
+                const tr = d.querySelector(".naowee-dropdown__trigger").getBoundingClientRect();
+                m.style.position = "fixed";
+                m.style.right = "auto";
+                m.style.zIndex = "60";
+                m.style.left = "0px";
+                m.style.top = "0px";
+                m.style.width = `${tr.width}px`;
+                const o = m.getBoundingClientRect();
+                m.style.left = `${tr.left - o.left}px`;
+                m.style.top = `${tr.bottom + 6 - o.top}px`;
+                m.style.setProperty("--dd-max", `${Math.max(96, Math.min(320, window.innerHeight - tr.bottom - 24))}px`);
+              }
+              m.classList.toggle("dp-menu--open", abierta);
+            });
+          }
           const leer = () => {
             var _a, _b, _c, _d, _e, _f;
             if (st.step !== 1) return;
             st.d.nombre = (_b = (_a = ov.querySelector("#rdNombre")) == null ? void 0 : _a.value.trim()) != null ? _b : st.d.nombre;
             st.d.numDoc = (_d = (_c = ov.querySelector("#rdDoc")) == null ? void 0 : _c.value.trim()) != null ? _d : st.d.numDoc;
             st.d.correo = (_f = (_e = ov.querySelector("#rdCorreo")) == null ? void 0 : _e.value.trim()) != null ? _f : st.d.correo;
+            if (terr) {
+              ["Pn", "Sn", "Pa", "Sa"].forEach((k) => {
+                var _a2, _b2;
+                st.d[k.toLowerCase()] = (_b2 = (_a2 = ov.querySelector("#rd" + k)) == null ? void 0 : _a2.value.trim()) != null ? _b2 : st.d[k.toLowerCase()];
+              });
+              st.d.nombre = [st.d.pn, st.d.sn, st.d.pa, st.d.sa].filter(Boolean).join(" ");
+            }
           };
           function avanzar() {
             leer();
@@ -2598,6 +2886,25 @@
                 draw();
                 return;
               }
+              if (terr) {
+                const M = "Campo con errores", O = "Debe seleccionar una opci\xF3n", e = {};
+                if (!st.d.numDoc) e.rdDoc = M;
+                if (!st.d.pn) e.rdPn = M;
+                if (!st.d.pa) e.rdPa = M;
+                if (!/.+@.+\..+/.test(st.d.correo)) e.rdCorreo = M;
+                if (!st.d.fechaNac) e.rdNac = "Debe seleccionar una fecha";
+                if (!st.d.sexo) e.sexo = O;
+                if (!st.d.depto) e.depto = O;
+                if (!st.d.ciudad) e.ciudad = O;
+                if (Object.keys(e).length) {
+                  st.errs = e;
+                  st.err = "";
+                  st.anim = "err";
+                  draw();
+                  return;
+                }
+                st.errs = {};
+              }
               if (!st.d.nombre || !st.d.numDoc || !/.+@.+\..+/.test(st.d.correo)) {
                 st.err = "Completa documento, nombre y un correo v\xE1lido.";
                 draw();
@@ -2614,6 +2921,7 @@
               draw();
               return;
             }
+            if (terr && !st.existente) st.sinClub = !st.sel.clubId;
             if (st.sinClub) {
               const dep2 = registrarDeportista(st.d, actor.id);
               render();
@@ -2652,7 +2960,7 @@
           ov.innerHTML = `<div class="reg-modal bj-modal dp-desv">
       <div class="reg-modal__head"><h3 class="reg-modal__title">Asociar un deportista autodeclarado</h3><button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button></div>
       <div class="reg-modal__body">
-        ${msg("informative", I.info, `Busca a la persona que ya se registr\xF3 en el SUID y a\xFAn no tiene club. Al asociarla queda vinculada a <strong>${esc(club ? club.nombre : "tu club")}</strong> y hereda tu liga y tu federaci\xF3n. A los menores los afilia su tutor.`)}
+        ${msg("informative", I.info, `Busca a la persona que ya se registr\xF3 en el SUID y a\xFAn no tiene club. Al asociarla queda vinculada a <strong>${esc2(club ? club.nombre : "tu club")}</strong> y hereda tu liga y tu federaci\xF3n. A los menores los afilia su tutor.`)}
         <div class="naowee-searchbox" style="margin-top:12px"><div class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">${I.search}</span><input class="naowee-searchbox__input" id="asBusca" placeholder="Nombre o documento (m\xEDn. 3 caracteres)" autocomplete="off"></div></div>
         <div id="asRes" class="dp-as-res"></div>
       </div>
@@ -2663,7 +2971,7 @@
           const pinta = () => {
             const q = inp.value.trim();
             const items = buscarAutodeclarados(q, club ? club.deportes : null).slice(0, 8);
-            res.innerHTML = q.length < 3 ? '<p class="bj-detail__note">Escribe al menos 3 caracteres.</p>' : items.length ? items.map((d) => `<button type="button" class="dp-as-opt${sel === d.id ? " is-sel" : ""}" data-id="${esc(d.id)}"><strong>${esc(d.nombre)}</strong><span>${esc(d.tipoDoc)} ${esc(d.numDoc)} \xB7 ${esc(d.deporte)}</span></button>`).join("") : `<p class="bj-detail__note">No hay autodeclarados de ${esc(club ? club.deporte : "tus deportes")} con ese nombre o documento.</p>`;
+            res.innerHTML = q.length < 3 ? '<p class="bj-detail__note">Escribe al menos 3 caracteres.</p>' : items.length ? items.map((d) => `<button type="button" class="dp-as-opt${sel === d.id ? " is-sel" : ""}" data-id="${esc2(d.id)}"><strong>${esc2(d.nombre)}</strong><span>${esc2(d.tipoDoc)} ${esc2(d.numDoc)} \xB7 ${esc2(d.deporte)}</span></button>`).join("") : `<p class="bj-detail__note">No hay autodeclarados de ${esc2(club ? club.deporte : "tus deportes")} con ese nombre o documento.</p>`;
             res.querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => {
               sel = b.dataset.id;
               ok.disabled = false;
@@ -2859,8 +3167,8 @@
           renderCargue();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }, cgDetalle = function(r, actor) {
-          if (r.tipo === "error") return `<span class="cg-errs">${esc(r.errores.join(" \xB7 "))}</span>`;
-          const clubTxt = actor.tipo === "club" ? "Se vincula a tu club" : r.club ? `Se propone a ${esc(r.club.nombre)}; el club confirma` : "Queda autodeclarado: el club a\xFAn no est\xE1 en el SUID";
+          if (r.tipo === "error") return `<span class="cg-errs">${esc2(r.errores.join(" \xB7 "))}</span>`;
+          const clubTxt = actor.tipo === "club" ? "Se vincula a tu club" : r.club ? `Se propone a ${esc2(r.club.nombre)}; el club confirma` : "Queda autodeclarado: el club a\xFAn no est\xE1 en el SUID";
           const extra = r.tipo === "existente" ? `No se crea de nuevo: conserva sus datos y su correo.${actor.tipo === "club" ? " Le avisamos a la persona y a la liga." : ""}` : "Le llega la invitaci\xF3n de Naowee para activar su cuenta.";
           return `<span class="dp-cg-det">${clubTxt}. ${extra}</span>`;
         }, renderCargue = function() {
@@ -2872,7 +3180,7 @@
           if (sub) sub.textContent = actor ? `Carga en lote los deportistas de ${actor.nombre} con una plantilla .xlsx.` : "";
           const box = document.getElementById("dpActions");
           if (box && !box.querySelector("#dpVolver")) {
-            box.insertAdjacentHTML("beforeend", `<a class="naowee-btn naowee-btn--mute" id="dpVolver" href="${esc(urlCon({ vista: null }))}">Volver a deportistas</a>`);
+            box.insertAdjacentHTML("beforeend", `<a class="naowee-btn naowee-btn--mute" id="dpVolver" href="${esc2(urlCon({ vista: null }))}">Volver a deportistas</a>`);
           }
           const dn = document.querySelector('[data-devnote="clubTitulo"]');
           if (dn && dn.dataset.devnote !== "cargueDep") {
@@ -2886,7 +3194,7 @@
             return;
           }
           const activo = actor.estado === "Activo";
-          const intro = actor.tipo === "club" ? `Como <strong>${esc(actor.nombre)}</strong> cargas tus deportistas: quedan <strong>vinculados a tu club</strong>.` : `Como <strong>${esc(actor.nombre)}</strong> cargas deportistas con el <strong>NIT de su club</strong>; la liga y la federaci\xF3n salen del club. El club queda como <strong>propuesta</strong> y lo confirma desde su bandeja; mientras tanto el deportista sigue autodeclarado. Si el club a\xFAn no est\xE1 en el SUID, deja el NIT vac\xEDo: queda autodeclarado.`;
+          const intro = actor.tipo === "club" ? `Como <strong>${esc2(actor.nombre)}</strong> cargas tus deportistas: quedan <strong>vinculados a tu club</strong>.` : `Como <strong>${esc2(actor.nombre)}</strong> cargas deportistas con el <strong>NIT de su club</strong>; la liga y la federaci\xF3n salen del club. El club queda como <strong>propuesta</strong> y lo confirma desde su bandeja; mientras tanto el deportista sigue autodeclarado. Si el club a\xFAn no est\xE1 en el SUID, deja el NIT vac\xEDo: queda autodeclarado.`;
           if (cg.hecho) {
             const h = cg.hecho;
             const clubes = [...new Set(h.propuestas.map((p) => p.clubId))];
@@ -2894,7 +3202,7 @@
             root.innerHTML = `
         <div class="naowee-card cg-success">
           <div class="cg-success__check">${I.check}</div>
-          <h2 class="cg-success__title">Cargue completado \xB7 ${esc(h.radicado)}</h2>
+          <h2 class="cg-success__title">Cargue completado \xB7 ${esc2(h.radicado)}</h2>
           <ul class="dp-cg-res">
             ${h.nuevos.length ? `<li><strong>${h.nuevos.length} ${h.nuevos.length === 1 ? "deportista nuevo" : "deportistas nuevos"}</strong>: les llega un correo para completar su perfil.</li>` : ""}
             ${h.existentes.length ? `<li><strong>${h.existentes.length} ya ${h.existentes.length === 1 ? "estaba" : "estaban"} en el SUID</strong>: ${h.existentes.length === 1 ? "no se cre\xF3 de nuevo y conserva" : "no se crearon de nuevo y conservan"} sus datos y su correo.</li>` : ""}
@@ -2903,8 +3211,8 @@
             ${h.sinClub.length ? `<li><strong>${h.sinClub.length} sin club</strong>: ${h.sinClub.length === 1 ? "queda autodeclarado. Prop\xF3nle" : "quedan autodeclarados. Prop\xF3nles"} el club cuando est\xE9 en el SUID.</li>` : ""}
           </ul>
           <div class="cg-success__actions">
-            <a class="naowee-btn naowee-btn--loud" href="${esc(urlCon({ vista: null }))}">Ver deportistas</a>
-            ${primerClub ? `<a class="naowee-btn naowee-btn--quiet" title="Solo demo: abre la bandeja de ese club" href="bandeja.html?role=CLUB&org=${encodeURIComponent(primerClub.id)}">Ver la bandeja de ${esc(primerClub.nombre)}</a>` : ""}
+            <a class="naowee-btn naowee-btn--loud" href="${esc2(urlCon({ vista: null }))}">Ver deportistas</a>
+            ${primerClub ? `<a class="naowee-btn naowee-btn--quiet" title="Solo demo: abre la bandeja de ese club" href="bandeja.html?role=CLUB&org=${encodeURIComponent(primerClub.id)}">Ver la bandeja de ${esc2(primerClub.nombre)}</a>` : ""}
             <button type="button" class="naowee-btn naowee-btn--mute" id="cgOtro">Cargar otro archivo</button>
           </div>
         </div>
@@ -2940,7 +3248,7 @@
       ${filas ? `
         <div class="naowee-card cg-preview">
           <div class="cg-preview__head">
-            <div class="cg-preview__file"><span>${esc(cg.parsed.archivo)}</span><span class="cg-preview__size">${fmtSize(cg.parsed.tamano)}</span></div>
+            <div class="cg-preview__file"><span>${esc2(cg.parsed.archivo)}</span><span class="cg-preview__size">${fmtSize(cg.parsed.tamano)}</span></div>
             <div class="cg-preview__counts">
               <span class="naowee-badge naowee-badge--positive naowee-badge--quiet">${n("nueva") + n("sinClub")} nuevas</span>
               <span class="naowee-badge naowee-badge--informative naowee-badge--quiet">${n("existente")} ya en el SUID</span>
@@ -2954,7 +3262,7 @@
                 ${filas.map((r) => `
                   <tr class="${r.tipo === "error" ? "is-error" : ""}">
                     <td class="cg-table__row" data-label="Fila">${r.fila}</td>
-                    <td data-label="Deportista"><div class="bj-org__name">${esc(r.nombre)}</div><div class="bj-org__sub">${esc(r.doc)}</div></td>
+                    <td data-label="Deportista"><div class="bj-org__name">${esc2(r.nombre)}</div><div class="bj-org__sub">${esc2(r.doc)}</div></td>
                     <td data-label="Resultado">${cgBadge(r.tipo)}</td>
                     <td data-label="Qu\xE9 pasa">${cgDetalle(r, actor)}</td>
                   </tr>`).join("")}
@@ -3002,10 +3310,10 @@
         <thead><tr><th>Radicado</th><th>Fecha</th><th>Responsable</th><th>Archivo</th><th>Resultado</th></tr></thead>
         <tbody>${lista.map((c) => `
           <tr>
-            <td class="cg-table__row" data-label="Radicado">${esc(c.id)}</td>
-            <td data-label="Fecha">${esc(c.fecha)}</td>
-            <td data-label="Responsable">${esc(c.responsable)}</td>
-            <td class="cg-table__nit" data-label="Archivo">${esc(c.archivo && c.archivo.nombre || "\u2014")}</td>
+            <td class="cg-table__row" data-label="Radicado">${esc2(c.id)}</td>
+            <td data-label="Fecha">${esc2(c.fecha)}</td>
+            <td data-label="Responsable">${esc2(c.responsable)}</td>
+            <td class="cg-table__nit" data-label="Archivo">${esc2(c.archivo && c.archivo.nombre || "\u2014")}</td>
             <td data-label="Resultado">
               ${c.totales.nuevos ? `<span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--small">${c.totales.nuevos} nuevos</span> ` : ""}
               ${c.totales.existentes ? `<span class="naowee-badge naowee-badge--informative naowee-badge--quiet naowee-badge--small">${c.totales.existentes} ya en el SUID</span> ` : ""}
@@ -3086,7 +3394,7 @@
         const puedeVer = can(roleCode2, "R", "deportistas");
         const esClub = roleCode2 === "CLUB";
         const puedeCrear = can(roleCode2, "C", "deportistas");
-        const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const esc2 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         const norm = (s) => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
         const PAGE_SIZE = 10;
         const I = {
@@ -3109,9 +3417,9 @@
         };
         const EST_VARIANT = { vinculado: "positive", autodeclarado: "neutral" };
         const EST_LABEL = { vinculado: "Vinculado", autodeclarado: "Autodeclarado" };
-        const estBadge = (e) => `<span class="naowee-badge naowee-badge--${EST_VARIANT[e] || "neutral"} naowee-badge--quiet naowee-badge--small">${esc(EST_LABEL[e] || e)}</span>`;
-        const catBadge = (l) => `<span class="naowee-badge naowee-badge--neutral naowee-badge--quiet naowee-badge--small">${esc(l)}</span>`;
-        const emptyState = (title, desc) => `<div class="naowee-empty-state"><span class="naowee-empty-state__icon">${I.users}</span><p class="naowee-empty-state__title">${esc(title)}</p><p class="naowee-empty-state__description">${esc(desc)}</p></div>`;
+        const estBadge = (e) => `<span class="naowee-badge naowee-badge--${EST_VARIANT[e] || "neutral"} naowee-badge--quiet naowee-badge--small">${esc2(EST_LABEL[e] || e)}</span>`;
+        const catBadge = (l) => `<span class="naowee-badge naowee-badge--neutral naowee-badge--quiet naowee-badge--small">${esc2(l)}</span>`;
+        const emptyState = (title, desc) => `<div class="naowee-empty-state"><span class="naowee-empty-state__icon">${I.users}</span><p class="naowee-empty-state__title">${esc2(title)}</p><p class="naowee-empty-state__description">${esc2(desc)}</p></div>`;
         const msg = (variant, icon, html, style) => `<div class="naowee-message naowee-message--${variant}"${style ? ` style="${style}"` : ""}><span class="naowee-message__icon">${icon}</span><div class="naowee-message__body"><p class="naowee-message__text">${html}</p></div></div>`;
         const club = scopeId ? getOrganismo(scopeId) : null;
         const puedeDesvincular = can(roleCode2, "X", "deportistas");
@@ -3132,6 +3440,8 @@
         const sortEs = (a, b) => a.localeCompare(b, "es");
         const DEPORTES = ["Patinaje", "Nataci\xF3n", "F\xFAtbol", "Ciclismo"];
         const NIVELES_ABAJO = { comite: ["federacion", "liga", "club"], federacion: ["liga", "club"], liga: ["club"], club: [], territorio: ["club"] };
+        const REG_TIPOS_DOC = [["CC", "C\xE9dula de ciudadan\xEDa"], ["CE", "C\xE9dula de extranjer\xEDa"], ["PPT", "Permiso por protecci\xF3n temporal"], ["PA", "Pasaporte"]];
+        const REG_SEXOS = [["Mujer", "Mujer"], ["Hombre", "Hombre"], ["Intersexual", "Intersexual"]];
         const TIPO_LBL = { comite: "Comit\xE9", federacion: "Federaci\xF3n", liga: "Liga", club: "Club" };
         const toast = (t) => {
           if (window.naoweeToast) window.naoweeToast(t, "success");
