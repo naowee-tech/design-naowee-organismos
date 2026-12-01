@@ -654,6 +654,8 @@ if (root) {
       </div>`;
     }
 
+    let abrioEn = 0;   // los scrolls que llegan justo al abrir (p. ej. el navegador acomodando el campo) no cierran la lista
+    ov.addEventListener('scroll', (e) => { if (performance.now() - abrioEn > 250 && e.target.classList && e.target.classList.contains('reg-modal__body')) ov.querySelectorAll('.naowee-dropdown--open').forEach((d) => d.classList.remove('naowee-dropdown--open')); sincronizarListas(); }, true);
     ov.addEventListener('click', (e) => {
       if (e.target === ov || e.target.closest('[data-close]')) { cerrar(); return; }
       if (e.target.closest('#rdBack')) { st.step = 1; st.err = ''; draw(); return; }
@@ -663,7 +665,7 @@ if (root) {
       const opt = e.target.closest('.naowee-dropdown__opt');
       const trg = e.target.closest('.naowee-dropdown__trigger');
       if (opt) {
-        const key = opt.closest('[data-dd]').getAttribute('data-dd'); const v = opt.getAttribute('data-value');
+        const host = opt.closest('[data-dd]'); const key = host ? host.getAttribute('data-dd') : opt.closest('[data-dd-menu]').getAttribute('data-dd-menu'); const v = opt.getAttribute('data-value');
         if (key === 'deporte') st.d.deporte = v;
         else if (key === 'clubOpc') { if (v) st.sel.clubId = v; else delete st.sel.clubId; }
         else if (['tipoDoc', 'sexo', 'depto', 'ciudad'].includes(key)) { leer(); st.d[key] = v; delete st.errs[key]; if (key === 'depto') { st.d.ciudad = ''; delete st.errs.depto; } }
@@ -674,7 +676,7 @@ if (root) {
         const abre = trg && d.contains(trg) && !d.classList.contains('naowee-dropdown--open');
         d.classList.toggle('naowee-dropdown--open', !!abre);
       });
-      reservarEspacio(trg);
+      sincronizarListas();
       if (e.target.closest('#rdOk')) avanzar();
     });
     ov.addEventListener('input', (e) => {
@@ -685,19 +687,24 @@ if (root) {
       f.querySelector('.naowee-textfield')?.classList.remove('naowee-textfield--error');
       f.querySelector('[data-err]')?.remove();
     });
-    /* La lista siempre abre hacia abajo: si no cabe, el cuerpo del modal gana espacio al final (y hace scroll si hace falta). */
-    function reservarEspacio(trg) {
-      const body = ov.querySelector('.reg-modal__body'); if (!body) return;
-      body.style.paddingBottom = '';
-      const d = trg && trg.closest('.naowee-dropdown');
-      if (!d || !d.classList.contains('naowee-dropdown--open')) return;
-      const need = Math.min(320, d.querySelectorAll('.naowee-dropdown__opt').length * 38 + 14) + 8;
-      const bd = body.getBoundingClientRect(), tr = trg.getBoundingClientRect();
-      const falta = need - (bd.bottom - tr.bottom - 6);
-      if (falta > 0) {
-        body.style.paddingBottom = `${22 + falta}px`;
-        setTimeout(() => d.querySelector('.naowee-dropdown__menu')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 240);
-      }
+    /* Las listas flotan por encima del modal: al abrir, la lista se pasa a la capa del overlay (el modal recorta lo que
+       sobresale) y se posiciona bajo su campo. No agranda el modal; su alto se limita al espacio de pantalla y hace scroll interno. */
+    function sincronizarListas() {
+      ov.querySelectorAll('.naowee-dropdown').forEach((d) => {
+        const m = d._menu || d.querySelector('.naowee-dropdown__menu'); if (!m) return;
+        const abierta = d.classList.contains('naowee-dropdown--open');
+        if (abierta) abrioEn = performance.now();
+        if (abierta && !d._menu) { m.setAttribute('data-dd-menu', d.getAttribute('data-dd')); ov.appendChild(m); d._menu = m; }
+        if (abierta) {
+          const tr = d.querySelector('.naowee-dropdown__trigger').getBoundingClientRect();
+          m.style.position = 'fixed'; m.style.right = 'auto'; m.style.zIndex = '60';
+          m.style.left = '0px'; m.style.top = '0px'; m.style.width = `${tr.width}px`;
+          const o = m.getBoundingClientRect();   // el punto de referencia del fixed puede no ser la pantalla: se mide y se compensa
+          m.style.left = `${tr.left - o.left}px`; m.style.top = `${tr.bottom + 6 - o.top}px`;
+          m.style.setProperty('--dd-max', `${Math.max(96, Math.min(320, window.innerHeight - tr.bottom - 24))}px`);
+        }
+        m.classList.toggle('dp-menu--open', abierta);
+      });
     }
     const leer = () => {
       if (st.step !== 1) return;

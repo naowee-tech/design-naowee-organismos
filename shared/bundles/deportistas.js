@@ -2730,6 +2730,11 @@
         </div>
       </div>`;
           }
+          let abrioEn = 0;
+          ov.addEventListener("scroll", (e) => {
+            if (performance.now() - abrioEn > 250 && e.target.classList && e.target.classList.contains("reg-modal__body")) ov.querySelectorAll(".naowee-dropdown--open").forEach((d) => d.classList.remove("naowee-dropdown--open"));
+            sincronizarListas();
+          }, true);
           ov.addEventListener("click", (e) => {
             if (e.target === ov || e.target.closest("[data-close]")) {
               cerrar();
@@ -2762,7 +2767,8 @@
             const opt = e.target.closest(".naowee-dropdown__opt");
             const trg = e.target.closest(".naowee-dropdown__trigger");
             if (opt) {
-              const key = opt.closest("[data-dd]").getAttribute("data-dd");
+              const host = opt.closest("[data-dd]");
+              const key = host ? host.getAttribute("data-dd") : opt.closest("[data-dd-menu]").getAttribute("data-dd-menu");
               const v = opt.getAttribute("data-value");
               if (key === "deporte") st.d.deporte = v;
               else if (key === "clubOpc") {
@@ -2792,7 +2798,7 @@
               const abre = trg && d.contains(trg) && !d.classList.contains("naowee-dropdown--open");
               d.classList.toggle("naowee-dropdown--open", !!abre);
             });
-            reservarEspacio(trg);
+            sincronizarListas();
             if (e.target.closest("#rdOk")) avanzar();
           });
           ov.addEventListener("input", (e) => {
@@ -2805,22 +2811,32 @@
             (_a = f.querySelector(".naowee-textfield")) == null ? void 0 : _a.classList.remove("naowee-textfield--error");
             (_b = f.querySelector("[data-err]")) == null ? void 0 : _b.remove();
           });
-          function reservarEspacio(trg) {
-            const body = ov.querySelector(".reg-modal__body");
-            if (!body) return;
-            body.style.paddingBottom = "";
-            const d = trg && trg.closest(".naowee-dropdown");
-            if (!d || !d.classList.contains("naowee-dropdown--open")) return;
-            const need = Math.min(320, d.querySelectorAll(".naowee-dropdown__opt").length * 38 + 14) + 8;
-            const bd = body.getBoundingClientRect(), tr = trg.getBoundingClientRect();
-            const falta = need - (bd.bottom - tr.bottom - 6);
-            if (falta > 0) {
-              body.style.paddingBottom = `${22 + falta}px`;
-              setTimeout(() => {
-                var _a;
-                return (_a = d.querySelector(".naowee-dropdown__menu")) == null ? void 0 : _a.scrollIntoView({ block: "nearest", behavior: "smooth" });
-              }, 240);
-            }
+          function sincronizarListas() {
+            ov.querySelectorAll(".naowee-dropdown").forEach((d) => {
+              const m = d._menu || d.querySelector(".naowee-dropdown__menu");
+              if (!m) return;
+              const abierta = d.classList.contains("naowee-dropdown--open");
+              if (abierta) abrioEn = performance.now();
+              if (abierta && !d._menu) {
+                m.setAttribute("data-dd-menu", d.getAttribute("data-dd"));
+                ov.appendChild(m);
+                d._menu = m;
+              }
+              if (abierta) {
+                const tr = d.querySelector(".naowee-dropdown__trigger").getBoundingClientRect();
+                m.style.position = "fixed";
+                m.style.right = "auto";
+                m.style.zIndex = "60";
+                m.style.left = "0px";
+                m.style.top = "0px";
+                m.style.width = `${tr.width}px`;
+                const o = m.getBoundingClientRect();
+                m.style.left = `${tr.left - o.left}px`;
+                m.style.top = `${tr.bottom + 6 - o.top}px`;
+                m.style.setProperty("--dd-max", `${Math.max(96, Math.min(320, window.innerHeight - tr.bottom - 24))}px`);
+              }
+              m.classList.toggle("dp-menu--open", abierta);
+            });
           }
           const leer = () => {
             var _a, _b, _c, _d, _e, _f;
