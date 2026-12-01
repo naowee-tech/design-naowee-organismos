@@ -2681,8 +2681,12 @@
             }).join('<li class="dp-step__sep" aria-hidden="true"></li>');
             const nombre = st.existente ? st.existente.nombre : st.d.nombre;
             const okLbl = st.step === 1 ? abajo.length ? "Continuar" : st.existente ? "Asociar a mi club" : "Registrar" : terr && !st.existente ? "Registrar" : st.sinClub ? "Registrar sin club" : st.existente ? "Proponer club" : "Registrar y proponer club";
+            if (st.prevStep != null && st.prevStep !== st.step) st.anim = "step";
+            st.prevStep = st.step;
+            const animCls = st.anim ? ` is-anim-${st.anim}` : "";
+            st.anim = null;
             ov.innerHTML = `
-      <div class="reg-modal bj-modal bj-modal--overflow dp-desv${terr && !st.soloProponer ? " dp-desv--wide" : ""}">
+      <div class="reg-modal bj-modal bj-modal--overflow dp-desv${terr && !st.soloProponer ? " dp-desv--wide" : ""}${animCls}">
         <div class="reg-modal__head">
           <h3 class="reg-modal__title">${st.soloProponer ? "Proponer club" : "Registrar deportista"}</h3>
           <button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button>
@@ -2861,6 +2865,7 @@
                 if (Object.keys(e).length) {
                   st.errs = e;
                   st.err = "";
+                  st.anim = "err";
                   draw();
                   return;
                 }

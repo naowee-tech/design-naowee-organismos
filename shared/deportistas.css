@@ -194,8 +194,21 @@
 .dp-desv--wide .dp-step--on .dp-step__n { background: var(--accent); border-color: var(--accent); }
 .dp-desv--wide .dp-step--done .dp-step__n { background: var(--naowee-color-green-700, #438a2f); border-color: var(--naowee-color-green-700, #438a2f); }
 .dp-desv--wide .dp-step__sep { height: 5px; border-radius: 99px; background: #d4d7ec; transition: background .3s; }
-.dp-desv--wide .dp-step--done + .dp-step__sep { background: var(--naowee-color-green-700, #438a2f); }
+.dp-desv--wide .dp-step__sep { position: relative; overflow: hidden; }
+.dp-desv--wide .dp-step--done + .dp-step__sep::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--naowee-color-green-700, #438a2f); transform-origin: left; }
 /* Campo con error: borde rojo + halo rosado. */
 .dp-desv--wide .naowee-textfield--error .naowee-textfield__input-wrap,
 .dp-desv--wide .naowee-dropdown--error .naowee-dropdown__trigger,
 .dp-desv--wide .naowee-datepicker-field.naowee-textfield--error .naowee-datepicker-field__input { border-color: #ed314a; box-shadow: 0 0 0 3px rgba(237, 49, 74, .15); }
+
+/* Animaciones suaves: cambio de paso y aparición de errores. */
+@keyframes dp-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dp-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes dp-err { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dp-desv--wide.is-anim-step .reg-modal__body > :not(.dp-steps) { animation: dp-in .28s cubic-bezier(.22, .61, .36, 1) both; }
+.dp-desv--wide.is-anim-step .dp-step--done + .dp-step__sep::after { animation: dp-fill .5s .08s cubic-bezier(.22, .61, .36, 1) both; }
+.dp-desv--wide.is-anim-step .dp-step--done .dp-step__n, .dp-desv--wide.is-anim-step .dp-step--on .dp-step__n { animation: dp-pop .38s cubic-bezier(.22, .61, .36, 1); }
+.dp-desv--wide.is-anim-err [data-err] { animation: dp-err .22s ease both; }
+.dp-desv--wide .dp-step__n { transition: background .3s, border-color .3s; }
+@media (prefers-reduced-motion: reduce) { .dp-desv--wide.is-anim-step .reg-modal__body > :not(.dp-steps), .dp-desv--wide.is-anim-step .dp-step__sep::after, .dp-desv--wide.is-anim-step .dp-step__n, .dp-desv--wide.is-anim-err [data-err] { animation: none; } }

@@ -602,8 +602,13 @@ if (root) {
       const okLbl = st.step === 1
         ? (abajo.length ? 'Continuar' : (st.existente ? 'Asociar a mi club' : 'Registrar'))
         : (terr && !st.existente ? 'Registrar' : (st.sinClub ? 'Registrar sin club' : (st.existente ? 'Proponer club' : 'Registrar y proponer club')));
+      /* Animación suave solo cuando cambia el paso (entra el contenido y se llena la barra) o aparecen errores. */
+      if (st.prevStep != null && st.prevStep !== st.step) st.anim = 'step';
+      st.prevStep = st.step;
+      const animCls = st.anim ? ` is-anim-${st.anim}` : '';
+      st.anim = null;
       ov.innerHTML = `
-      <div class="reg-modal bj-modal bj-modal--overflow dp-desv${terr && !st.soloProponer ? ' dp-desv--wide' : ''}">
+      <div class="reg-modal bj-modal bj-modal--overflow dp-desv${terr && !st.soloProponer ? ' dp-desv--wide' : ''}${animCls}">
         <div class="reg-modal__head">
           <h3 class="reg-modal__title">${st.soloProponer ? 'Proponer club' : 'Registrar deportista'}</h3>
           <button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button>
@@ -717,7 +722,7 @@ if (root) {
           if (!st.d.sexo) e.sexo = O;
           if (!st.d.depto) e.depto = O;
           if (!st.d.ciudad) e.ciudad = O;
-          if (Object.keys(e).length) { st.errs = e; st.err = ''; draw(); return; }
+          if (Object.keys(e).length) { st.errs = e; st.err = ''; st.anim = 'err'; draw(); return; }
           st.errs = {};
         }
         if (!st.d.nombre || !st.d.numDoc || !/.+@.+\..+/.test(st.d.correo)) { st.err = 'Completa documento, nombre y un correo válido.'; draw(); return; }
