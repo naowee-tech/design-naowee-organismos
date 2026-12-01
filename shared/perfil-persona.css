@@ -629,3 +629,51 @@
 .mp-empty-mini { padding: 40px 24px; text-align: center; display: flex; flex-direction: column; gap: 4px; color: var(--c-sub); }
 .mp-empty-mini strong { color: var(--c-text); font-size: 15px; }
 @media (max-width: 640px) { .mp-tl li { grid-template-columns: 28px minmax(0, 1fr); } .mp-tl__who { grid-column: 2; justify-content: flex-start; text-align: left; } .mp-tl { padding: 16px; } }
+
+/* Encargado municipal: los datos van en 3 columnas, como en la plataforma publicada. */
+.mp-layout--tres .mp-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .mp-layout--tres .mp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* «Agregar rol»: diálogo amplio con fondo desenfocado, opciones en tarjetas redondeadas y «Cancelar» como texto naranja. */
+.mp-dlg--rol { width: min(620px, calc(100vw - 32px)); border-radius: 32px; border: 1px solid var(--naowee-color-border-primary); }
+.mp-dlg--rol::backdrop { background: rgba(215, 64, 9, .10); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.mp-dlg--rol .mp-dlg__h { padding: 32px 36px 8px; }
+.mp-dlg--rol .mp-dlg__h h2 { font-size: 28px; line-height: 34px; font-weight: 700; color: #000; }
+.mp-dlg--rol .mp-dlg__h p { font-size: 16px; font-weight: 600; color: var(--naowee-color-text-secondary); margin-top: 6px; }
+.mp-dlg--rol .mp-opts { padding: 20px 36px 8px; gap: 16px; }
+.mp-dlg--rol .mp-opt { padding: 18px 20px; gap: 20px; border-radius: 22px; border-color: var(--naowee-color-border-primary); }
+.mp-dlg--rol .mp-opt:hover { background: var(--naowee-color-background-secondary); border-color: var(--naowee-color-interactive-border-hover); }
+.mp-dlg--rol .mp-opt .mp-tile { width: 56px; height: 56px; border-radius: 16px; background: #fdf0e3; color: var(--naowee-color-interactive-fill-loud-idle, #d74009); }
+.mp-dlg--rol .mp-opt .mp-tile svg.i { width: 26px; height: 26px; }
+.mp-dlg--rol .mp-opt strong { font-size: 20px; line-height: 26px; font-weight: 700; color: #26262f; }
+.mp-dlg--rol .mp-opt span.mp-opt__d { font-size: 16px; line-height: 22px; }
+.mp-dlg--rol p.mp-dlg__rule { margin: 12px 36px 0; padding: 0; background: none; border-radius: 0; font-size: 14px; line-height: 20px; color: var(--naowee-color-text-secondary); }
+.mp-dlg--rol .mp-dlg__f { padding: 20px 36px 28px; }
+.mp-dlg--rol .mp-btn--text { border: 0; background: none; color: var(--naowee-color-interactive-fill-loud-idle, #d74009); font-size: 18px; font-weight: 700; padding: 0 12px; }
+.mp-dlg--rol .mp-btn--text:hover { background: none; text-decoration: underline; }
+@media (max-width: 480px) { .mp-dlg--rol .mp-dlg__h, .mp-dlg--rol .mp-opts { padding-left: 20px; padding-right: 20px; } .mp-dlg--rol p.mp-dlg__rule { margin-left: 20px; margin-right: 20px; } .mp-dlg--rol .mp-dlg__f { padding-left: 20px; padding-right: 20px; } }
+.mp-dlg--rol { width: min(700px, calc(100vw - 32px)); }
+.mp-dlg--rol .mp-opt span.mp-opt__d { font-size: 15px; }
+/* Botón «Agregar rol»: píldora con borde naranja punteado, «+» grande y texto naranja oscuro en negrita. */
+.mp button.mp-addrole { height: 52px; padding: 0 26px; gap: 14px; border: 2px dashed #eeab6b; background: #fff; color: #b8431a; font-size: 18px; font-weight: 700; }
+.mp .mp-addrole svg.i { width: 26px; height: 26px; stroke-width: 1.8; }
+.mp-addrole:hover { background: #fdf3ea; }
+@media (max-width: 480px) { .mp-addrole { height: auto; font-size: 14px; } }
+/* Ajuste de tamaño: botón «Agregar rol» más contenido y fondo azul en el popup. */
+.mp button.mp-addrole { height: 40px; padding: 0 18px; gap: 10px; font-size: 15px; border-width: 1.5px; }
+.mp .mp-addrole svg.i { width: 20px; height: 20px; stroke-width: 2; }
+.mp-dlg--rol::backdrop { background: rgba(40, 58, 130, .32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* «Agregar rol»: tamaño más compacto. */
+.mp-dlg--rol { width: min(540px, calc(100vw - 32px)); border-radius: 24px; }
+.mp-dlg--rol .mp-dlg__h { padding: 24px 28px 4px; }
+.mp-dlg--rol .mp-dlg__h h2 { font-size: 22px; line-height: 28px; }
+.mp-dlg--rol .mp-dlg__h p { font-size: 14px; margin-top: 2px; }
+.mp-dlg--rol .mp-opts { padding: 16px 28px 4px; gap: 10px; }
+.mp-dlg--rol .mp-opt { padding: 12px 16px; gap: 14px; border-radius: 16px; }
+.mp-dlg--rol .mp-opt .mp-tile { width: 42px; height: 42px; border-radius: 12px; }
+.mp-dlg--rol .mp-opt .mp-tile svg.i { width: 20px; height: 20px; }
+.mp-dlg--rol .mp-opt strong { font-size: 16px; line-height: 22px; }
+.mp-dlg--rol .mp-opt span.mp-opt__d { font-size: 13px; line-height: 18px; }
+.mp-dlg--rol p.mp-dlg__rule { margin: 12px 28px 0; font-size: 12px; line-height: 17px; }
+.mp-dlg--rol .mp-dlg__f { padding: 12px 28px 20px; }
+.mp-dlg--rol .mp-btn--text { font-size: 15px; }

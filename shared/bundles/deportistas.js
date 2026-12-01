@@ -1,7 +1,12 @@
 (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __esm = (fn, res) => function __init() {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  var __esm = (fn, res, err) => function __init() {
+    if (err) throw err[0];
+    try {
+      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+    } catch (e) {
+      throw err = [e], e;
+    }
   };
 
   // shared/estados.js
@@ -63,13 +68,13 @@
     }
   }
   function seedDemoData() {
-    const seeded = function() {
+    const seeded = (function() {
       try {
         return localStorage.getItem(SEED_FLAG);
       } catch (_) {
         return null;
       }
-    }();
+    })();
     seedTrazabilidadDemo();
     if (seeded === SEED_VERSION) {
       return { seeded: false, version: SEED_VERSION };
@@ -295,13 +300,13 @@
     return orgId ? list.filter((a) => a.orgId === orgId) : list;
   }
   function seedTrazabilidadDemo() {
-    const mode = function() {
+    const mode = (function() {
       try {
         return localStorage.getItem("naowee-organismos-demo-mode");
       } catch (_) {
         return null;
       }
-    }();
+    })();
     if (mode === "blank") return;
     seedCicloDemo();
     if (allAudit("FED-040").length) return;
@@ -534,7 +539,9 @@
         { id: "LIG-005", tipo: "liga", nombre: "Liga de F\xFAtbol de Antioquia", nit: "805010005-5", sector: "Ol\xEDmpico", deporte: "F\xFAtbol", parentId: "FED-026", estado: "Preinscrito", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000305", nombre: "Mariana", apellido: "Ospina Cano", correo: "direccion@ligafutbolant.demo.co" }, ubicacion: { depto: "Antioquia", ciudad: "Medell\xEDn", zona: "Urbana", direccion: "Cra. 74 # 48-10" }, contacto: { telefono: "6044050505", correo: "contacto@ligafutbolant.demo.co" }, fechaRegistro: "2026-06-01" },
         { id: "LIG-006", tipo: "liga", nombre: "Liga de Nataci\xF3n del Valle", nit: "805010006-6", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", parentId: "FED-038", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000306", nombre: "Diego", apellido: "Ospina Mar\xEDn", correo: "direccion@liganatacionvalle.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Cali", zona: "Urbana", direccion: "Calle 5 # 42-40 Complejo Acu\xE1tico" }, contacto: { telefono: "6024060606", correo: "contacto@liganatacionvalle.demo.co" }, fechaRegistro: "2026-02-28" },
         { id: "LIG-007", tipo: "liga", nombre: "Liga de Ciclismo de Antioquia", nit: "805010007-7", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Rechazado", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000307", nombre: "Juli\xE1n", apellido: "C\xE1rdenas V\xE9lez", correo: "direccion@ligaciclismoant.demo.co" }, ubicacion: { depto: "Antioquia", ciudad: "Medell\xEDn", zona: "Urbana", direccion: "Vel\xF3dromo Mart\xEDn Emilio Cochise Rodr\xEDguez" }, contacto: { telefono: "6044070707", correo: "contacto@ligaciclismoant.demo.co" }, fechaRegistro: "2026-04-11" },
-        { id: "LIG-008", tipo: "liga", nombre: "Liga de Ciclismo de Bogot\xE1", nit: "805010008-8", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Suspendido", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000308", nombre: "Natalia", apellido: "Pe\xF1a Rojas", correo: "direccion@ligaciclismobogota.demo.co" }, ubicacion: { depto: "Cundinamarca", ciudad: "Bogot\xE1", zona: "Urbana", direccion: "Cra. 60 # 57-00 Unidad Deportiva El Salitre" }, contacto: { telefono: "6014080808", correo: "contacto@ligaciclismobogota.demo.co" }, fechaRegistro: "2026-01-30" }
+        { id: "LIG-008", tipo: "liga", nombre: "Liga de Ciclismo de Bogot\xE1", nit: "805010008-8", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Suspendido", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000308", nombre: "Natalia", apellido: "Pe\xF1a Rojas", correo: "direccion@ligaciclismobogota.demo.co" }, ubicacion: { depto: "Cundinamarca", ciudad: "Bogot\xE1", zona: "Urbana", direccion: "Cra. 60 # 57-00 Unidad Deportiva El Salitre" }, contacto: { telefono: "6014080808", correo: "contacto@ligaciclismobogota.demo.co" }, fechaRegistro: "2026-01-30" },
+        /* v1.11.0 · encargado municipal (Arauca): su territorio tiene un club activo. */
+        { id: "LIG-009", tipo: "liga", nombre: "Liga de Voleibol de Arauca", nit: "805010009-9", sector: "Ol\xEDmpico", deporte: "Voleibol", parentId: "FED-055", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000309", nombre: "Ximena", apellido: "Rangel Duarte", correo: "direccion@ligavoleiaraucana.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Calle 20 # 21-30" }, contacto: { telefono: "6078851009", correo: "contacto@ligavoleiaraucana.demo.co" }, fechaRegistro: "2026-02-10" }
       ];
       CLUBES = [
         { id: "CLU-001", tipo: "club", nombre: "Club Pat\xEDn Cali", nit: "805020001-1", sector: "Ol\xEDmpico", deporte: "Patinaje", tipoClub: "profesional", parentId: "LIG-001", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000401", nombre: "\xD3scar", apellido: "Cardona", correo: "admin@clubpatincali.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Cali", zona: "Urbana", direccion: "Cra. 39 # 5-20 Barrio San Fernando" }, contacto: { telefono: "6025010101", correo: "contacto@clubpatincali.demo.co" }, fechaRegistro: "2026-04-02" },
@@ -550,7 +557,9 @@
         /* Devuelto a corrección por la Liga del Valle (ciclo del organismo, Fase 1). */
         { id: "CLU-012", tipo: "club", nombre: "Club Halcones de Tulu\xE1", nit: "805020012-3", sector: "Ol\xEDmpico", deporte: "Patinaje", tipoClub: "promotor", parentId: "LIG-001", estado: "En correcci\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000412", nombre: "Mauricio", apellido: "Gil Restrepo", correo: "admin@halconestulua.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Tulu\xE1", zona: "Urbana", direccion: "Cra. 26 # 30-12" }, contacto: { telefono: "6022240012", correo: "contacto@halconestulua.demo.co" }, fechaRegistro: "2026-09-20" },
         /* Bandeja de la segunda liga de Sandra Mejía (selector de contexto, P-15). */
-        { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" }
+        { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" },
+        /* v1.11.0 · el club del territorio del encargado municipal (Arauca). */
+        { id: "CLU-013", tipo: "club", nombre: "Club Uno", nit: "805020013-4", sector: "Ol\xEDmpico", deporte: "Voleibol", modalidad: "Mini Voleibol", tipoClub: "promotor", parentId: "LIG-009", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000413", nombre: "Heriberto", apellido: "Sandoval P\xE9rez", correo: "admin@cluburno.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Carrera 22 # 19-15" }, contacto: { telefono: "6078852013", correo: "contacto@cluburno.demo.co" }, fechaRegistro: "2026-03-02" }
       ];
       DEPORTISTAS = [
         { id: "DEP-001", nombre: "Valentina Ortiz", tipoDoc: "CC", numDoc: "1144556778", deporte: "Patinaje", modalidad: "Carreras", correo: "valentina.ortiz@correo.demo.co", clubId: "CLU-001", estado: "vinculado" },
@@ -591,6 +600,20 @@
         /* v1.10.0 · menor cuyo documento de parentesco espera al club (lo siembra seedAfiliacionesDemo). */
         { id: "DEP-025", nombre: "Mateo G\xF3mez", tipoDoc: "TI", numDoc: "1098765003", deporte: "Patinaje", modalidad: "Carreras", correo: "", fechaNac: "2015-09-04", sexo: "Hombre", tutorId: "DEP-022", parentesco: "Padre/Madre", clubId: null, estado: "autodeclarado" }
       ];
+      DEPORTISTAS.push({ id: "DEP-032", nombre: "Jose Mar\xEDa Suarez Arias", tipoDoc: "CC", numDoc: "7541284", deporte: "Voleibol", modalidad: "", correo: "jsuarez@arauca.demo.gov.co", esDeportista: false, rolInterno: "Encargado municipal", clubId: null, estado: "autodeclarado" });
+      (function sembrarArauca() {
+        const NOM = ["adrian", "alvaro", "anderson", "andrea", "angie", "brayan", "camila", "daniela", "david", "diego", "dilan", "duvan", "edison", "erika", "fabian", "gisela", "hector", "ingrid", "jhon", "karen", "laura", "luis", "maria", "nicolas", "paola"];
+        const NOM2 = ["ariel", "francisco", "rosbiro", "santiago", "nayaraxi", "jose", "camilo", "andres", "yuliana", "stiven"];
+        const AP = ["farfan", "martinez", "gaviria", "hidalgo", "nieves", "dajil", "rodriguez", "sanchez", "torres", "vargas", "rincon", "ochoa"];
+        const AP2 = ["filomena", "medina", "ria\xF1o", "hernandez", "villafa\xF1ez", "villegas", "perez", "castro", "mejia", "bonilla"];
+        const out = [{ id: "DEP-R000", nombre: "Laura Sof\xEDa P\xE9rez", tipoDoc: "TI", numDoc: "1116700001", fechaNac: "2010-03-12", sexo: "Mujer" }];
+        for (let i = 1; i < 100; i++) {
+          const nombre = [NOM[i * 7 % NOM.length], NOM2[i * 3 % NOM2.length], AP[i * 5 % AP.length], AP2[i * 11 % AP2.length]].join(" ");
+          const menor = i % 9 === 0, anio2 = menor ? 2010 + i % 2 : 2008 - (i % 3 === 0 ? 1 : 0);
+          out.push({ id: `DEP-R${String(i).padStart(3, "0")}`, nombre, tipoDoc: menor || i % 3 !== 0 ? "TI" : "CC", numDoc: String(1116786e3 + i * 37), fechaNac: `${anio2}-${String(i % 12 + 1).padStart(2, "0")}-${String(i % 27 + 1).padStart(2, "0")}`, sexo: i % 2 ? "Mujer" : "Hombre" });
+        }
+        out.sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).forEach((d, k) => DEPORTISTAS.push({ ...d, id: `DEP-R${String(k + 1).padStart(3, "0")}`, deporte: "Voleibol", modalidad: "Mini Voleibol", correo: "", clubId: null, estado: "autodeclarado", registradoPor: "TER:Arauca/Arauca", origen: "organismo", ubicacion: { depto: "ARAUCA", ciudad: "ARAUCA" } }));
+      })();
       SEED_ORGANISMOS = [
         ...COMITES,
         ...FEDERACIONES_COC,
@@ -625,7 +648,7 @@
       ];
       STORE_PREFIX = "naowee-organismos-";
       SEED_FLAG = STORE_PREFIX + "demo-seeded";
-      SEED_VERSION = "0.6.4";
+      SEED_VERSION = "0.7.0";
       esDeportista = (d) => d && d.esDeportista !== false;
       _todayISO = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
       _nowISO = () => (/* @__PURE__ */ new Date()).toISOString();
@@ -641,7 +664,7 @@
   function can(role2, accion, recurso) {
     const fila = PERMS[recurso];
     if (!fila) return false;
-    const concedidas = fila[role2] || "";
+    const concedidas = fila[permRol(role2)] || "";
     return concedidas.includes(accion);
   }
   function contextoDe(role2) {
@@ -674,6 +697,7 @@
     return role2 in SCOPE ? SCOPE[role2] : null;
   }
   function territorioDe(role2) {
+    if (role2 === "MUNICIPAL") return { ...TER_MUNICIPAL };
     if (role2 !== "TERRITORIAL") return null;
     let mun = null;
     try {
@@ -695,7 +719,7 @@
     }
     return null;
   }
-  var ACCIONES, RECURSOS, PERMS, SCOPE, TIPO_DE_ROL, CTX_KEY, TER_DEFAULT;
+  var ACCIONES, RECURSOS, PERMS, permRol, SCOPE, TIPO_DE_ROL, CTX_KEY, TER_DEFAULT, TER_MUNICIPAL;
   var init_permissions = __esm({
     "shared/permissions.js"() {
       init_organismos_data();
@@ -833,6 +857,7 @@
           MINISTRO: "R"
         }
       };
+      permRol = (role2) => role2 === "MUNICIPAL" ? "TERRITORIAL" : role2;
       SCOPE = {
         MINDEPORTE: null,
         COMITE: "COC",
@@ -846,6 +871,7 @@
       TIPO_DE_ROL = { COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club" };
       CTX_KEY = "naowee-organismos-ctx-";
       TER_DEFAULT = { depto: "Valle del Cauca" };
+      TER_MUNICIPAL = { depto: "Arauca", municipio: "Arauca" };
     }
   });
 
@@ -854,6 +880,7 @@
     return ICONS[name] || "";
   }
   function nivelesForRole(code) {
+    if (code === "MUNICIPAL") return [{ id: "club", label: "Clubes" }];
     const nivel = code === "TERRITORIAL" && (territorioDe(code) || {}).municipio ? "liga" : NIVEL_PROPIO[code];
     const propio = NIVEL_JERARQUIA_IDX(nivel);
     return NIVELES_JERARQUIA.slice(propio + 1).map(([n, label]) => ({ id: n, label }));
@@ -890,6 +917,7 @@
     if (organismoNoActivo(code)) return "organismo-detalle.html";
     if (code === "CLUB") return "bandeja.html";
     if (code === "REVISOR_DOC") return "documentos.html";
+    if (code === "MUNICIPAL") return "perfil.html";
     if (code === "DEPORTISTA") return "perfil.html";
     if (code === "PERSONA") return "perfil.html";
     return "jerarquia.html";
@@ -917,7 +945,7 @@
   `;
   }
   function renderRow(item, activeId, roleCode2) {
-    const isActive = item.id === activeId || item.id === "jerarquia" && String(activeId).startsWith("jerarquia-");
+    const isActive = item.id === activeId || item.id === "jerarquia" && roleCode2 !== "MUNICIPAL" && String(activeId).startsWith("jerarquia-");
     const href = hrefForItem(item, roleCode2);
     const tag = href ? "a" : "div";
     const hrefAttr = href ? ` href="${href}"` : "";
@@ -926,8 +954,8 @@
       item = { ...item, badge: n || "" };
     }
     return `
-    <${tag} class="nav-row ${item.child ? "nav-row--child" : ""} ${isActive ? "active" : ""}" data-id="${item.id}"${hrefAttr}>
-      ${isActive && !item.child ? '<span class="active-bar" aria-hidden="true"></span>' : ""}
+    <${tag} class="nav-row ${item.child ? "nav-row--child" : ""} ${isActive ? "active" : ""} ${isActive && item.child && roleCode2 === "MUNICIPAL" ? "nav-row--bar" : ""}" data-id="${item.id}"${hrefAttr}>
+      ${isActive && (!item.child || roleCode2 === "MUNICIPAL") ? '<span class="active-bar" aria-hidden="true"></span>' : ""}
       <span class="icon">${getIcon(item.icon)}</span>
       <span class="lbl">${item.label}</span>
       ${item.badge ? `<span class="nav-badge${item.id === "documentos" ? " nav-badge--count" : ""}">${item.badge}</span>` : ""}
@@ -1247,7 +1275,7 @@
     });
   }
   function perfilesDemoHtml(actual) {
-    const codes = ["MINDEPORTE", "MINISTRO", "TERRITORIAL", "COMITE", "FEDERACION", "LIGA", "CLUB", "DEPORTISTA", ...esLocal() ? ["PERSONA"] : []];
+    const codes = ["MINDEPORTE", "MINISTRO", "TERRITORIAL", "MUNICIPAL", "COMITE", "FEDERACION", "LIGA", "CLUB", "DEPORTISTA", ...esLocal() ? ["PERSONA"] : []];
     return `<div class="profile-dd__sep"></div>
     <div class="profile-dd__demo"><span class="naowee-badge naowee-badge--caution naowee-badge--quiet naowee-badge--small">Solo demo</span> Cambiar de perfil</div>
     ${codes.map((c) => {
@@ -1586,6 +1614,20 @@
           short: "Consulta los organismos y deportistas de su territorio y registra deportistas autodeclarados",
           group: "Territorio"
         },
+        /* v1.11.0 · encargado municipal: el mismo rol territorial anclado a un municipio (en la demo, Arauca).
+           Tiene «Mi perfil»; el departamento de su formulario de registro viene asignado y bloqueado. */
+        MUNICIPAL: {
+          code: "MUNICIPAL",
+          label: "Encargado municipal",
+          userName: "Jose Mar\xEDa Suarez Arias",
+          userEmail: "jsuarez@arauca.demo.gov.co",
+          userDoc: "CC 7.541.284",
+          org: "Arauca (Arauca)",
+          avatar: "JS",
+          color: "#b45309",
+          short: "Consulta los clubes y deportistas de su municipio y registra deportistas autodeclarados",
+          group: "Territorio"
+        },
         /* v1.6.0 · perfil multi-rol: una persona con varias facetas
            (deportista + tutora legal + personal de apoyo) en un solo perfil. */
         PERSONA: {
@@ -1603,10 +1645,10 @@
       };
       NIVELES_JERARQUIA = [["comite", "Comit\xE9s"], ["federacion", "Federaciones"], ["liga", "Ligas"], ["club", "Clubes"], ["deportista", "Deportistas"]];
       NIVEL_JERARQUIA_IDX = (n) => NIVELES_JERARQUIA.findIndex(([x]) => x === n);
-      NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club", DEPORTISTA: "deportista", TERRITORIAL: "federacion" };
+      NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club", DEPORTISTA: "deportista", TERRITORIAL: "federacion", MUNICIPAL: "liga" };
       jerarquiaItems = (code) => {
         const hijos = nivelesForRole(code);
-        if (hijos.length === 1) return [];
+        if (hijos.length === 1 && code !== "MUNICIPAL") return [];
         return [
           { id: "jerarquia", label: "Jerarqu\xEDa SND", icon: "sitemap", route: "jerarquia.html" },
           ...hijos.map(({ id, label }) => ({ id: `jerarquia-${id}`, label, icon: "level", route: `jerarquia.html?nivel=${id}`, child: true }))
@@ -1687,6 +1729,12 @@
             { id: "deportistas", label: "Deportistas", icon: "users", route: "deportistas.html" }
           ] }
         ],
+        MUNICIPAL: [
+          { section: null, items: [{ id: "perfil", label: "Mi perfil", icon: "user", route: "perfil.html?persona=DEP-032" }, ...jerarquiaItems("MUNICIPAL")] },
+          { section: "MI TERRITORIO", items: [
+            { id: "deportistas", label: "Deportistas", icon: "users", route: "deportistas.html" }
+          ] }
+        ],
         TERRITORIAL: [
           { section: null, items: jerarquiaItems("TERRITORIAL") },
           { section: "MI TERRITORIO", items: [
@@ -1764,7 +1812,7 @@
       esLocal = () => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
       ROLE_GROUPS = [
         { label: "Rector\xEDa", codes: ["MINDEPORTE", "MINISTRO"] },
-        { label: "Territorio", codes: ["TERRITORIAL"] },
+        { label: "Territorio", codes: ["TERRITORIAL", "MUNICIPAL"] },
         { label: "Cabezas de sector", codes: ["COMITE"] },
         { label: "Organismos", codes: ["FEDERACION", "LIGA", "CLUB"] },
         { label: "Personas", codes: ["DEPORTISTA", "PERSONA"] }
@@ -1795,14 +1843,88 @@
     }
   });
 
+  // shared/municipal.js
+  function pager(page, total) {
+    return `<div class="mn-pg">P\xE1gina <input value="${page}" aria-label="P\xE1gina actual" readonly> de <b>${total}</b>
+    <span class="mn-pg__b"><button type="button" data-pg="-1" aria-label="Anterior"${page <= 1 ? " disabled" : ""}>${IC.chl}</button><button type="button" data-pg="1" aria-label="Siguiente"${page >= total ? " disabled" : ""}>${IC.chr}</button></span></div>`;
+  }
+  function montarDeportistasMunicipal({ root: root2, info }) {
+    const inner = root2.closest(".page-inner");
+    if (inner) inner.style.maxWidth = "none";
+    const PAGE = 10;
+    let q = "", page = 1;
+    const rows = deportistasDeTerritorio(TER_MUNICIPAL).map((d) => {
+      const edad = d.fechaNac ? edadDe(d.fechaNac) : null;
+      const club = d.clubIds && d.clubIds.length ? getOrganismo(d.clubIds[0]) : null;
+      return {
+        id: d.id,
+        nombre: d.nombre,
+        edad,
+        doc: edad != null && edad < 18 ? "Documento oculto (menor de edad)" : `${d.tipoDoc} ${d.numDoc}`,
+        ubic: d.ubicacion ? ubic(d.ubicacion) : d.depto ? ubic({ depto: d.depto, ciudad: d.ciudad || d.depto }) : club && club.ubicacion ? ubic({ depto: club.ubicacion.depto, ciudad: club.ubicacion.ciudad }) : "\u2014",
+        club
+      };
+    }).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+    const ini = (n) => n.split(/\s+/).slice(0, 2).map((w) => (w[0] || "").toUpperCase()).join("");
+    function draw() {
+      const view = rows.filter((r) => !q || norm(`${r.nombre} ${r.doc}`).includes(norm(q)));
+      const total = Math.max(1, Math.ceil(view.length / PAGE));
+      if (page > total) page = total;
+      const pr = view.slice((page - 1) * PAGE, page * PAGE);
+      root2.innerHTML = `${info}
+      <div class="naowee-card mn-list">
+        <div class="mn-bar"><label class="mn-search">${IC.search}<input id="mnQ" placeholder="Buscar por nombre" aria-label="Buscar por nombre" value="${esc(q)}"></label><span class="mn-count">${view.length} deportistas</span></div>
+        ${pr.length ? `<table class="mn-t"><thead><tr><th>Deportista</th><th>Edad</th><th>Ubicaci\xF3n</th><th>Estado y club</th></tr></thead><tbody>${pr.map((r) => `<tr>
+          <td><div class="mn-who"><span class="mn-av">${esc(ini(r.nombre))}</span><div><strong>${esc(r.nombre)}</strong><span class="mn-sub">${esc(r.doc)}</span></div></div></td>
+          <td>${r.edad != null ? `${r.edad} a\xF1os` : "\u2014"}</td><td>${esc(r.ubic)}</td>
+          <td>${r.club ? `<span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--small">Vinculado</span><span class="mn-sub">${esc(r.club.nombre)}</span>` : '<span class="naowee-badge naowee-badge--neutral naowee-badge--quiet naowee-badge--small">Autodeclarado</span>'}</td></tr>`).join("")}</tbody></table>` : '<div class="mn-empty"><strong>Sin deportistas</strong>No hay deportistas que coincidan con la b\xFAsqueda.</div>'}
+        ${pager(page, total)}
+      </div>`;
+      const i = root2.querySelector("#mnQ");
+      i.addEventListener("input", () => {
+        q = i.value;
+        page = 1;
+        const p = i.selectionStart;
+        draw();
+        const n = root2.querySelector("#mnQ");
+        n.focus();
+        n.setSelectionRange(p, p);
+      });
+      root2.querySelectorAll("[data-pg]").forEach((b) => b.addEventListener("click", () => {
+        page += Number(b.dataset.pg);
+        draw();
+      }));
+    }
+    draw();
+  }
+  var esc, norm, svg, IC, ubic;
+  var init_municipal = __esm({
+    "shared/municipal.js"() {
+      init_organismos_data();
+      init_permissions();
+      esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      norm = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      svg = (b, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+      IC = {
+        search: svg('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>'),
+        eye: svg('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),
+        flag: svg('<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'),
+        shield: svg('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/>'),
+        chl: svg('<polyline points="15 18 9 12 15 6"/>', 2),
+        chr: svg('<polyline points="9 18 15 12 9 6"/>', 2)
+      };
+      ubic = (u) => u ? `${u.depto} \xB7 ${u.ciudad}`.toUpperCase() : "\u2014";
+    }
+  });
+
   // shared/datepicker.js
   function dateFieldHtml({ id, label, value, required, error }) {
-    return `<div class="naowee-datepicker-field${error ? " naowee-textfield--error" : ""}" data-datefield="${esc(id)}" id="${esc(id)}">
-    <label class="naowee-datepicker-field__label${required ? " naowee-datepicker-field__label--required" : ""}">${esc(label)}</label>
+    return `<div class="naowee-datepicker-field${error ? " naowee-textfield--error" : ""}" data-datefield="${esc2(id)}" id="${esc2(id)}">
+    <label class="naowee-datepicker-field__label${required ? " naowee-datepicker-field__label--required" : ""}">${esc2(label)}</label>
     <div class="naowee-datepicker-field__input" role="button" tabindex="0" aria-haspopup="dialog">
-      <span class="naowee-datepicker-field__icon">${IC.cal}</span>
-      <span class="naowee-datepicker-field__value${value ? "" : " is-placeholder"}">${value ? esc(fmt(value)) : "DD/MM/AAAA"}</span>
-      <span class="naowee-datepicker-field__chevron">${IC.chev}</span>
+      <span class="naowee-datepicker-field__icon">${IC2.cal}</span>
+      <span class="naowee-datepicker-field__value${value ? "" : " is-placeholder"}">${value ? esc2(fmt(value)) : "DD/MM/AAAA"}</span>
+      <span class="naowee-datepicker-field__chevron">${IC2.chev}</span>
     </div>${error || ""}</div>`;
   }
   function closeDatePicker() {
@@ -1837,7 +1959,7 @@
         pop.style.top = r.bottom + 6 + "px";
       }
     };
-    const nav = (a, b, la, lb) => `<div class="naowee-datepicker__controls"><button type="button" class="naowee-datepicker__nav" ${a} aria-label="${la}">${IC.l}</button><button type="button" class="naowee-datepicker__nav" ${b} aria-label="${lb}">${IC.r}</button></div>`;
+    const nav = (a, b, la, lb) => `<div class="naowee-datepicker__controls"><button type="button" class="naowee-datepicker__nav" ${a} aria-label="${la}">${IC2.l}</button><button type="button" class="naowee-datepicker__nav" ${b} aria-label="${lb}">${IC2.r}</button></div>`;
     const days = () => {
       const start = (new Date(view.y, view.m, 1).getDay() + 6) % 7, dim = new Date(view.y, view.m + 1, 0).getDate();
       let cells = "".padEnd(0);
@@ -1846,10 +1968,10 @@
         const dt = new Date(view.y, view.m, d), iso = isoFecha(dt), isSel = sel && isoFecha(sel) === iso, dis = dt > HOY;
         cells += `<button type="button" class="naowee-datepicker__day${isSel ? " naowee-datepicker__day--selected" : ""}${isoFecha(HOY) === iso && !isSel ? " naowee-datepicker__day--today" : ""}${dis ? " naowee-datepicker__day--disabled" : ""}" data-day="${iso}"${dis ? " disabled" : ""}>${d}</button>`;
       }
-      return `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><button type="button" class="naowee-datepicker__month-selector" data-view="months"><span class="naowee-datepicker__month">${MESES[view.m]} ${view.y}</span><span class="naowee-datepicker__month-chevron">${IC.chev}</span></button>${nav('data-mo="-1"', 'data-mo="1"', "Mes anterior", "Mes siguiente")}</div>
+      return `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><button type="button" class="naowee-datepicker__month-selector" data-view="months"><span class="naowee-datepicker__month">${MESES[view.m]} ${view.y}</span><span class="naowee-datepicker__month-chevron">${IC2.chev}</span></button>${nav('data-mo="-1"', 'data-mo="1"', "Mes anterior", "Mes siguiente")}</div>
       <div class="naowee-datepicker__grid">${DIAS.map((d) => `<span class="naowee-datepicker__weekday">${d}</span>`).join("")}</div><div class="naowee-datepicker__grid">${cells}</div></div>`;
     };
-    const months = () => `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><button type="button" class="naowee-datepicker__month-selector" data-view="years"><span class="naowee-datepicker__month">${view.y}</span><span class="naowee-datepicker__month-chevron">${IC.chev}</span></button>${nav('data-yr="-1"', 'data-yr="1"', "A\xF1o anterior", "A\xF1o siguiente")}</div>
+    const months = () => `<div class="naowee-datepicker__calendar"><div class="naowee-datepicker__header"><button type="button" class="naowee-datepicker__month-selector" data-view="years"><span class="naowee-datepicker__month">${view.y}</span><span class="naowee-datepicker__month-chevron">${IC2.chev}</span></button>${nav('data-yr="-1"', 'data-yr="1"', "A\xF1o anterior", "A\xF1o siguiente")}</div>
     <div class="naowee-datepicker__month-grid">${MESES.map((mm, i) => `<button type="button" class="naowee-datepicker__month-item${i === view.m ? " naowee-datepicker__month-item--selected" : ""}" data-month="${i}">${mm.slice(0, 3)}</button>`).join("")}</div></div>`;
     const years = () => {
       const base = view.y - view.y % 12;
@@ -1924,7 +2046,7 @@
       window.removeEventListener("resize", anchor);
     };
   }
-  var MESES, DIAS, HOY, svg, IC, esc, isoFecha, parse, fmt, cleanup;
+  var MESES, DIAS, HOY, svg2, IC2, esc2, isoFecha, parse, fmt, cleanup;
   var init_datepicker = __esm({
     "shared/datepicker.js"() {
       MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -1933,14 +2055,14 @@
         const n = /* @__PURE__ */ new Date();
         return new Date(n.getFullYear(), n.getMonth(), n.getDate());
       })();
-      svg = (b, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 1.9}" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
-      IC = {
-        cal: svg('<rect x="3" y="4.5" width="18" height="17" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/>', 1.7),
-        chev: svg('<polyline points="6 9 12 15 18 9"/>'),
-        l: svg('<polyline points="15 18 9 12 15 6"/>', 2),
-        r: svg('<polyline points="9 18 15 12 9 6"/>', 2)
+      svg2 = (b, w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w || 1.9}" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+      IC2 = {
+        cal: svg2('<rect x="3" y="4.5" width="18" height="17" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/>', 1.7),
+        chev: svg2('<polyline points="6 9 12 15 18 9"/>'),
+        l: svg2('<polyline points="15 18 9 12 15 6"/>', 2),
+        r: svg2('<polyline points="9 18 15 12 9 6"/>', 2)
       };
-      esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      esc2 = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
       isoFecha = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
       parse = (iso) => {
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
@@ -1959,6 +2081,7 @@
   var init_geo_co = __esm({
     "shared/geo-co.js"() {
       MUNICIPIOS = {
+        "Arauca": ["Arauca", "Arauquita", "Cravo Norte", "Fortul", "Puerto Rond\xF3n", "Saravena", "Tame"],
         "Antioquia": ["Medell\xEDn", "Bello", "Itag\xFC\xED", "Envigado", "Rionegro", "Apartad\xF3"],
         "Atl\xE1ntico": ["Barranquilla", "Soledad", "Malambo", "Puerto Colombia"],
         "Bogot\xE1 D.C.": ["Bogot\xE1"],
@@ -2239,6 +2362,7 @@
     "shared/deportistas.js"() {
       init_organismos_data();
       init_permissions();
+      init_municipal();
       init_datepicker();
       init_geo_co();
       init_deportista_detalle();
@@ -2276,8 +2400,8 @@
           if (fModalidad !== "Todas") v = v.filter((r) => r.modalidad === fModalidad);
           if (fCategoria !== "Todas") v = v.filter((r) => r.cat === fCategoria);
           if (query) {
-            const q = norm(query);
-            v = v.filter((r) => norm(r.nombre).includes(q) || norm(r.numDoc).includes(q) || norm(r.modalidad).includes(q) || norm(r.deporte).includes(q));
+            const q = norm2(query);
+            v = v.filter((r) => norm2(r.nombre).includes(q) || norm2(r.numDoc).includes(q) || norm2(r.modalidad).includes(q) || norm2(r.deporte).includes(q));
           }
           return v;
         }, kpis = function(rows) {
@@ -2315,28 +2439,28 @@
         <span class="dp-kpi__ico dp-kpi__ico--${t.k}">${t.ico}</span>
         <span class="dp-kpi__body">
           <span class="dp-kpi__val">${t.val}</span>
-          <span class="dp-kpi__lbl">${esc2(t.lbl)}</span>
-          ${t.sub ? `<span class="dp-kpi__sub">${esc2(t.sub)}</span>` : ""}
+          <span class="dp-kpi__lbl">${esc3(t.lbl)}</span>
+          ${t.sub ? `<span class="dp-kpi__sub">${esc3(t.sub)}</span>` : ""}
         </span>`;
-            return t.href ? `<a class="dp-kpi dp-kpi--link" href="${esc2(t.href)}">${inner}</a>` : `<div class="dp-kpi">${inner}</div>`;
+            return t.href ? `<a class="dp-kpi dp-kpi--link" href="${esc3(t.href)}">${inner}</a>` : `<div class="dp-kpi">${inner}</div>`;
           }).join("")}</div>`;
         }, filtroDropdown = function(key, label, vals, cur) {
           if (vals.length <= 1) return "";
           const opts = ["Todas", ...vals];
           return `
       <span class="bj-filter dp-filter">
-        <span class="bj-filter__lbl" id="dpLbl-${key}">${esc2(label)}</span>
+        <span class="bj-filter__lbl" id="dpLbl-${key}">${esc3(label)}</span>
         <div class="naowee-dropdown dp-dd" data-dd="${key}">
           <button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox"
                   aria-expanded="false" aria-labelledby="dpLbl-${key}">
-            <span class="naowee-dropdown__value">${esc2(cur)}</span>
+            <span class="naowee-dropdown__value">${esc3(cur)}</span>
             <span class="naowee-dropdown__chevron">${I.chevron}</span>
           </button>
           <div class="naowee-dropdown__menu" role="listbox">
             ${opts.map((v) => `
               <div class="naowee-dropdown__opt${v === cur ? " is-selected" : ""}" role="option"
-                   aria-selected="${v === cur}" data-value="${esc2(v)}">
-                ${esc2(v)}<span class="naowee-dropdown__opt-check">${I.check}</span>
+                   aria-selected="${v === cur}" data-value="${esc3(v)}">
+                ${esc3(v)}<span class="naowee-dropdown__opt-check">${I.check}</span>
               </div>`).join("")}
           </div>
         </div>
@@ -2387,6 +2511,11 @@
             );
             return;
           }
+          if (roleCode2 === "MUNICIPAL") {
+            montarDeportistasMunicipal({ root, info: msg("informative", I.info, "Puedes registrar deportistas y proponerles un club de tu territorio; el club lo confirma. No apruebas organismos ni afiliaciones.", "margin-bottom:16px") });
+            pintarAcciones();
+            return;
+          }
           const rows = plantel();
           const modalidades = [...new Set(rows.map((r) => r.modalidad).filter((m) => m && m !== "\u2014"))].sort(sortEs);
           const categorias = [...new Set(rows.map((r) => r.cat).filter((c) => c && c !== "\u2014"))].sort(sortEs);
@@ -2400,7 +2529,7 @@
       ${msg(
             "informative",
             I.info,
-            esClub ? `Deportistas con afiliaci\xF3n <strong>confirmada</strong> a <strong>${esc2(club ? club.nombre : "tu club")}</strong>. Cada ficha muestra la <strong>cadena heredada</strong> (club \u2192 liga \u2192 federaci\xF3n \u2192 comit\xE9) que el deportista recibi\xF3 al ser aprobado (ORG-05). Registra deportistas con <strong>Registrar deportista</strong>; las solicitudes de afiliaci\xF3n y bajas se confirman en <a href="bandeja.html?role=${encodeURIComponent(roleCode2)}">Solicitudes de deportistas</a>.` : terr ? `Deportistas vinculados a clubes ubicados en <strong>${esc2(nombreTerritorio(terr))}</strong> y los autodeclarados que registraste. Puedes registrar deportistas y proponerles un club de tu territorio; el club lo confirma. No apruebas organismos ni afiliaciones.` : `Deportistas vinculados a clubes de tu jurisdicci\xF3n${club ? ` (<strong>${esc2(club.nombre)}</strong> y su sub\xE1rbol)` : ""}. Tambi\xE9n ves los autodeclarados que registraste: prop\xF3nles un club y ese club confirma.`,
+            esClub ? `Deportistas con afiliaci\xF3n <strong>confirmada</strong> a <strong>${esc3(club ? club.nombre : "tu club")}</strong>. Cada ficha muestra la <strong>cadena heredada</strong> (club \u2192 liga \u2192 federaci\xF3n \u2192 comit\xE9) que el deportista recibi\xF3 al ser aprobado (ORG-05). Registra deportistas con <strong>Registrar deportista</strong>; las solicitudes de afiliaci\xF3n y bajas se confirman en <a href="bandeja.html?role=${encodeURIComponent(roleCode2)}">Solicitudes de deportistas</a>.` : terr ? `Deportistas vinculados a clubes ubicados en <strong>${esc3(nombreTerritorio(terr))}</strong> y los autodeclarados que registraste. Puedes registrar deportistas y proponerles un club de tu territorio; el club lo confirma. No apruebas organismos ni afiliaciones.` : `Deportistas vinculados a clubes de tu jurisdicci\xF3n${club ? ` (<strong>${esc3(club.nombre)}</strong> y su sub\xE1rbol)` : ""}. Tambi\xE9n ves los autodeclarados que registraste: prop\xF3nles un club y ese club confirma.`,
             "margin-bottom:16px"
           )}
 
@@ -2422,7 +2551,7 @@
             <div class="naowee-searchbox__input-wrap">
               <span class="naowee-searchbox__icon">${I.search}</span>
               <input class="naowee-searchbox__input" id="dpSearch" type="text"
-                     placeholder="Buscar por nombre, documento o modalidad\u2026" value="${esc2(query)}"
+                     placeholder="Buscar por nombre, documento o modalidad\u2026" value="${esc3(query)}"
                      aria-label="Buscar deportista">
               <button type="button" class="naowee-searchbox__clear" id="dpClear" aria-label="Limpiar b\xFAsqueda">${I.close}</button>
             </div>
@@ -2448,22 +2577,22 @@
                       <div class="bj-org">
                         <span class="bj-org__emoji">${r.emoji}</span>
                         <div>
-                          <div class="bj-org__name">${esc2(r.nombre)}</div>
-                          <div class="bj-org__sub">${esc2(r.tipoDoc)} ${esc2(r.numDoc)}</div>
+                          <div class="bj-org__name">${esc3(r.nombre)}</div>
+                          <div class="bj-org__sub">${esc3(r.tipoDoc)} ${esc3(r.numDoc)}</div>
                         </div>
                       </div>
                     </td>
                     <td data-label="Modalidad">
-                      <div class="bj-org__name" style="font-weight:500">${esc2(r.modalidad)}</div>
-                      <div class="bj-org__sub">${esc2(r.deporte)}</div>
+                      <div class="bj-org__name" style="font-weight:500">${esc3(r.modalidad)}</div>
+                      <div class="bj-org__sub">${esc3(r.deporte)}</div>
                     </td>
                     <td data-label="Categor\xEDa">${catBadge(r.cat)}</td>
                     <td class="cg-table__nit" data-label="Edad">${r.edad != null ? `${r.edad} a\xF1os` : "\u2014"}${r.edad != null && r.edad < 18 ? ` <span class="dp-minor" title="Menor de edad \u2014 requiere consentimiento del tutor">menor</span>` : ""}</td>
-                    <td data-label="Estado">${estBadge(r.estado)}${r.propuesta ? `<div class="bj-org__sub dp-falta">Club propuesto: ${esc2((getOrganismo(r.propuesta.clubId) || {}).nombre || r.propuesta.clubId)} \xB7 espera al club</div>` : ""}${esClub && r.otrosClubes ? `<div class="bj-org__sub">Tambi\xE9n en ${r.otrosClubes} club${r.otrosClubes > 1 ? "es" : ""} m\xE1s</div>` : ""}</td>
+                    <td data-label="Estado">${estBadge(r.estado)}${r.propuesta ? `<div class="bj-org__sub dp-falta">Club propuesto: ${esc3((getOrganismo(r.propuesta.clubId) || {}).nombre || r.propuesta.clubId)} \xB7 espera al club</div>` : ""}${esClub && r.otrosClubes ? `<div class="bj-org__sub">Tambi\xE9n en ${r.otrosClubes} club${r.otrosClubes > 1 ? "es" : ""} m\xE1s</div>` : ""}</td>
                     <td class="bj-row-action" data-label="">
-                      ${r.sinClub && !r.propuesta && puedeCrear && !esClub ? `<button type="button" class="naowee-btn naowee-btn--small" data-asoc="${esc2(r.id)}">Proponer club</button>` : ""}
-                      <button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ficha="${esc2(r.id)}">Ver ficha</button>
-                      ${puedeDesvincular && r.estado === "vinculado" ? `<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small dp-btn-danger" data-desv="${esc2(r.id)}">Desvincular</button>` : ""}
+                      ${r.sinClub && !r.propuesta && puedeCrear && !esClub ? `<button type="button" class="naowee-btn naowee-btn--small" data-asoc="${esc3(r.id)}">Proponer club</button>` : ""}
+                      <button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small" data-ficha="${esc3(r.id)}">Ver ficha</button>
+                      ${puedeDesvincular && r.estado === "vinculado" ? `<button type="button" class="naowee-btn naowee-btn--mute naowee-btn--small dp-btn-danger" data-desv="${esc3(r.id)}">Desvincular</button>` : ""}
                     </td>
                   </tr>`).join("")}
               </tbody>
@@ -2495,7 +2624,7 @@
           const box = document.getElementById("dpActions");
           if (!box || !puedeCrear || box.querySelector("#dpNuevo")) return;
           box.insertAdjacentHTML("beforeend", `
-      ${terr ? "" : `<a class="naowee-btn naowee-btn--mute" id="dpMasivo" href="${esc2(urlCon({ vista: "cargue" }))}">${I.upload}Cargue masivo de deportistas</a>`}
+      ${terr ? "" : `<a class="naowee-btn naowee-btn--mute" id="dpMasivo" href="${esc3(urlCon({ vista: "cargue" }))}">${I.upload}Cargue masivo de deportistas</a>`}
       ${esClub ? `<button type="button" class="naowee-btn naowee-btn--quiet" id="dpBuscar">${I.search}Asociar autodeclarado</button>` : ""}
       <button type="button" class="naowee-btn naowee-btn--loud" id="dpNuevo">${I.plus}Registrar deportista</button>`);
           document.getElementById("dpNuevo").addEventListener("click", () => openRegistro());
@@ -2519,7 +2648,7 @@
           <button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button>
         </div>
         <div class="reg-modal__body">
-          ${msg("caution", I.info, `Vas a desvincular a <strong>${esc2(dep.nombre)}</strong> de <strong>${esc2(club ? club.nombre : "tu club")}</strong>. Quedar\xE1 <strong>autodeclarado</strong> y perder\xE1 la cadena heredada (${esc2(p && p.ligaNombre ? p.ligaNombre : "liga")} \xB7 ${esc2(p && p.federacionNombre ? p.federacionNombre : "federaci\xF3n")}). No tiene apelaci\xF3n: le avisamos a la persona y a todas las ligas con las que el club tiene v\xEDnculo vigente. Podr\xE1 volver a solicitar afiliaci\xF3n cuando quiera.`)}
+          ${msg("caution", I.info, `Vas a desvincular a <strong>${esc3(dep.nombre)}</strong> de <strong>${esc3(club ? club.nombre : "tu club")}</strong>. Quedar\xE1 <strong>autodeclarado</strong> y perder\xE1 la cadena heredada (${esc3(p && p.ligaNombre ? p.ligaNombre : "liga")} \xB7 ${esc3(p && p.federacionNombre ? p.federacionNombre : "federaci\xF3n")}). No tiene apelaci\xF3n: le avisamos a la persona y a todas las ligas con las que el club tiene v\xEDnculo vigente. Podr\xE1 volver a solicitar afiliaci\xF3n cuando quiera.`)}
           <div class="dp-desv__field">
             <span class="bj-filter__lbl" id="dpDesvLbl">Motivo de la desvinculaci\xF3n <span aria-hidden="true">*</span></span>
             <div class="naowee-dropdown dp-desv__dd" id="dpDesvDd">
@@ -2530,8 +2659,8 @@
               </button>
               <div class="naowee-dropdown__menu" role="listbox">
                 ${MOTIVOS_DESV.map((m) => `
-                  <div class="naowee-dropdown__opt" role="option" data-value="${esc2(m)}">
-                    ${esc2(m)}<span class="naowee-dropdown__opt-check">${I.check}</span>
+                  <div class="naowee-dropdown__opt" role="option" data-value="${esc3(m)}">
+                    ${esc3(m)}<span class="naowee-dropdown__opt-check">${I.check}</span>
                   </div>`).join("")}
               </div>
             </div>
@@ -2614,6 +2743,7 @@
           const fijos = terr ? [] : [...ancestorsOf(actor.id).reverse(), actor];
           const delActor = terr ? [] : actor.tipo === "comite" ? [...new Set(childrenOf(actor.id).filter((o) => o.tipo === "federacion").flatMap((o) => deportesDe(o)))] : deportesDe(actor);
           const deportesActor = delActor.length ? delActor : DEPORTES;
+          const deptoAsignado = terr && terr.municipio ? terr.depto : null;
           const st = {
             step: depId ? 2 : 1,
             err: "",
@@ -2621,7 +2751,7 @@
             soloProponer: !!depId,
             existente: depId ? getDeportista(depId) : null,
             /* Territorio: el formulario es el de la plataforma publicada (datos completos, sin deporte). */
-            d: { nombre: "", tipoDoc: "CC", numDoc: "", deporte: terr ? "" : deportesActor[0], correo: "", pn: "", sn: "", pa: "", sa: "", fechaNac: "", sexo: "", depto: "", ciudad: "" },
+            d: { nombre: "", tipoDoc: "CC", numDoc: "", deporte: terr ? "" : deportesActor[0], correo: "", pn: "", sn: "", pa: "", sa: "", fechaNac: "", sexo: "", depto: deptoAsignado || "", ciudad: "" },
             sel: {},
             errs: {}
           };
@@ -2653,26 +2783,26 @@
         <span class="bj-filter__lbl">${TIPO_LBL[tipo]} <span aria-hidden="true">*</span></span>
         <div class="naowee-dropdown dp-desv__dd" data-dd="${tipo}">
           <button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${off ? " disabled" : ""}>
-            <span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc2(cur ? cur.nombre : ops.length ? "Seleccione\u2026" : "Elige primero el nivel anterior")}</span>
+            <span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc3(cur ? cur.nombre : ops.length ? "Seleccione\u2026" : "Elige primero el nivel anterior")}</span>
             <span class="naowee-dropdown__chevron">${I.chevron}</span>
           </button>
           <div class="naowee-dropdown__menu" role="listbox">
-            ${ops.map((o) => `<div class="naowee-dropdown__opt${cur && cur.id === o.id ? " is-selected" : ""}" role="option" data-value="${esc2(o.id)}">${esc2(o.nombre)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}
+            ${ops.map((o) => `<div class="naowee-dropdown__opt${cur && cur.id === o.id ? " is-selected" : ""}" role="option" data-value="${esc3(o.id)}">${esc3(o.nombre)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}
           </div>
         </div></div>`;
           };
           const BANG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 6v7M12 17.5h.01"/></svg>';
-          const errHtml = (k) => st.errs[k] ? `<div class="naowee-helper naowee-helper--negative" data-err="${k}"><span class="naowee-helper__text"><span class="naowee-helper__badge">${BANG}</span><span>${esc2(st.errs[k])}</span></span></div>` : "";
+          const errHtml = (k) => st.errs[k] ? `<div class="naowee-helper naowee-helper--negative" data-err="${k}"><span class="naowee-helper__text"><span class="naowee-helper__badge">${BANG}</span><span>${esc3(st.errs[k])}</span></span></div>` : "";
           const campo = (id, label, val, type, o = {}) => `<div class="dp-desv__field">
       <label class="bj-filter__lbl" for="${id}">${label}${o.opt ? "" : ' <span aria-hidden="true">*</span>'}</label>
-      <div class="naowee-textfield${st.errs[id] ? " naowee-textfield--error" : ""}"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || "text"}" value="${esc2(val)}"${o.ph ? ` placeholder="${esc2(o.ph)}"` : ""}></div></div>${errHtml(id)}</div>`;
+      <div class="naowee-textfield${st.errs[id] ? " naowee-textfield--error" : ""}"><div class="naowee-textfield__input-wrap"><input class="naowee-textfield__input" id="${id}" type="${type || "text"}" value="${esc3(val)}"${o.ph ? ` placeholder="${esc3(o.ph)}"` : ""}></div></div>${errHtml(id)}</div>`;
           const ddG = (key, label, ops, val, o = {}) => {
             const cur = ops.find((x) => x[0] === val);
             return `<div class="dp-desv__field"><span class="bj-filter__lbl">${label}${o.opt ? "" : ' <span aria-hidden="true">*</span>'}</span>
-        <div class="naowee-dropdown dp-desv__dd${st.errs[key] ? " naowee-dropdown--error" : ""}" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? " disabled" : ""}><span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc2(cur ? cur[1] : "")}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
-        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? " is-selected" : ""}" role="option" data-value="${esc2(x[0])}">${esc2(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div>${errHtml(key)}</div>`;
+        <div class="naowee-dropdown dp-desv__dd${st.errs[key] ? " naowee-dropdown--error" : ""}" data-dd="${key}"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"${o.off ? " disabled" : ""}><span class="naowee-dropdown__value${cur ? "" : " is-placeholder"}">${esc3(cur ? cur[1] : "")}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+        <div class="naowee-dropdown__menu" role="listbox">${ops.map((x) => `<div class="naowee-dropdown__opt${x[0] === val ? " is-selected" : ""}" role="option" data-value="${esc3(x[0])}">${esc3(x[1])}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div>${errHtml(key)}</div>`;
           };
-          const avisoExistente = (dep) => msg("caution", I.info, `<strong>${esc2(dep.nombre)}</strong> (${esc2(dep.tipoDoc)} ${esc2(dep.numDoc)}) ya est\xE1 registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? "Solo le propones el club." : "Puedes asociarlo a tu club."}`);
+          const avisoExistente = (dep) => msg("caution", I.info, `<strong>${esc3(dep.nombre)}</strong> (${esc3(dep.tipoDoc)} ${esc3(dep.numDoc)}) ya est\xE1 registrado en el SUID. No se crea de nuevo: conserva sus datos y su correo. ${abajo.length ? "Solo le propones el club." : "Puedes asociarlo a tu club."}`);
           function draw() {
             const pasos = (abajo.length ? ["Datos", "Club"] : ["Datos"]).map((t, i) => {
               const n = i + 1;
@@ -2704,25 +2834,25 @@
               <div class="dp-span2">${campo("rdCorreo", "Correo electr\xF3nico", st.d.correo, "email", { ph: "nombre@dominio.co" })}</div>
               ${dateFieldHtml({ id: "rdNac", label: "Fecha de nacimiento", value: st.d.fechaNac, required: true, error: st.errs.rdNac ? errHtml("rdNac") : "" })}
               ${ddG("sexo", "Sexo", REG_SEXOS, st.d.sexo)}
-              ${ddG("depto", "Departamento", DEPTOS.map((x) => [x, x]), st.d.depto)}
+              ${ddG("depto", "Departamento", DEPTOS.map((x) => [x, x]), st.d.depto, { off: !!deptoAsignado })}
               ${ddG("ciudad", "Municipio", (MUNICIPIOS[st.d.depto] || []).map((x) => [x, x]), st.d.ciudad, { off: !st.d.depto })}
             </div>` : `
             ${campo("rdDoc", "N\xFAmero de documento", st.d.numDoc)}
             ${campo("rdNombre", "Nombre completo", st.d.nombre)}
             ${campo("rdCorreo", "Correo electr\xF3nico", st.d.correo, "email")}
             <div class="dp-desv__field"><span class="bj-filter__lbl">Deporte</span>
-              <div class="naowee-dropdown dp-desv__dd" data-dd="deporte"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"><span class="naowee-dropdown__value">${esc2(st.d.deporte)}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
-              <div class="naowee-dropdown__menu" role="listbox">${deportesActor.map((x) => `<div class="naowee-dropdown__opt${x === st.d.deporte ? " is-selected" : ""}" role="option" data-value="${esc2(x)}">${esc2(x)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div></div>
+              <div class="naowee-dropdown dp-desv__dd" data-dd="deporte"><button type="button" class="naowee-dropdown__trigger" aria-haspopup="listbox" aria-expanded="false"><span class="naowee-dropdown__value">${esc3(st.d.deporte)}</span><span class="naowee-dropdown__chevron">${I.chevron}</span></button>
+              <div class="naowee-dropdown__menu" role="listbox">${deportesActor.map((x) => `<div class="naowee-dropdown__opt${x === st.d.deporte ? " is-selected" : ""}" role="option" data-value="${esc3(x)}">${esc3(x)}<span class="naowee-dropdown__opt-check">${I.check}</span></div>`).join("")}</div></div></div>
             <p class="bj-detail__note">${abajo.length ? "Paso 1 de 2. Si el documento ya est\xE1 en el SUID no se crea otra persona. Al deportista nuevo le llega un correo para completar su perfil." : "El deportista queda vinculado a tu club. Al deportista nuevo le llega un correo para completar su perfil."}</p>`}` : `
             ${terr ? `${st.existente && !st.soloProponer ? avisoExistente(st.existente) : ""}
-            <p class="bj-detail__note">Puedes proponerle un club de tu territorio a <strong>${esc2(nombre)}</strong>; el club lo confirma. Si no eliges uno, queda autodeclarado.</p>
+            <p class="bj-detail__note">Puedes proponerle un club de tu territorio a <strong>${esc3(nombre)}</strong>; el club lo confirma. Si no eliges uno, queda autodeclarado.</p>
             ${ddG("clubOpc", "Club (opcional)", [["", "Sin club: queda autodeclarado"], ...opciones("club").map((o) => [o.id, o.nombre])], st.sel.clubId || "", { opt: 1 })}` : `
             ${st.existente && !st.soloProponer ? avisoExistente(st.existente) : ""}
-            ${msg("informative", I.info, `Indica el club de <strong>${esc2(nombre)}</strong>${actor.tipo === "federacion" ? " (primero su liga)" : actor.tipo === "comite" ? " (primero su federaci\xF3n y su liga)" : ""}. El club recibe la propuesta en su bandeja y es quien la confirma; mientras tanto sigue autodeclarado.`)}
-            ${fijos.length ? `<div class="dp-chain">${fijos.map((o) => `<span class="dp-chain__chip" title="Fijo: seg\xFAn tu organismo">${esc2(TIPO_LBL[o.tipo])} \xB7 ${esc2(o.nombre)}</span>`).join("")}</div>` : ""}
+            ${msg("informative", I.info, `Indica el club de <strong>${esc3(nombre)}</strong>${actor.tipo === "federacion" ? " (primero su liga)" : actor.tipo === "comite" ? " (primero su federaci\xF3n y su liga)" : ""}. El club recibe la propuesta en su bandeja y es quien la confirma; mientras tanto sigue autodeclarado.`)}
+            ${fijos.length ? `<div class="dp-chain">${fijos.map((o) => `<span class="dp-chain__chip" title="Fijo: seg\xFAn tu organismo">${esc3(TIPO_LBL[o.tipo])} \xB7 ${esc3(o.nombre)}</span>`).join("")}</div>` : ""}
             ${abajo.map((t) => dd(t)).join("")}
             ${st.soloProponer ? "" : `<label class="naowee-checkbox dp-sinclub"><input type="checkbox" id="rdSinClub"${st.sinClub ? " checked" : ""}${st.existente ? " disabled" : ""}><span class="naowee-checkbox__box" aria-hidden="true">${I.check}</span><span class="naowee-checkbox__label">El club todav\xEDa no est\xE1 en el SUID: registrarlo sin club por ahora. Queda autodeclarado y le propones el club cuando se cree.</span></label>`}`}`}
-          ${st.err ? `<p class="naowee-helper dp-desv__err">${esc2(st.err)}</p>` : ""}
+          ${st.err ? `<p class="naowee-helper dp-desv__err">${esc3(st.err)}</p>` : ""}
         </div>
         <div class="reg-modal__foot bj-modal__foot">
           <button type="button" class="naowee-btn naowee-btn--mute" ${st.step === 2 && !st.soloProponer ? 'id="rdBack"' : "data-close"}>${st.step === 2 && !st.soloProponer ? terr ? "Volver" : "Atr\xE1s" : "Cancelar"}</button>
@@ -2960,7 +3090,7 @@
           ov.innerHTML = `<div class="reg-modal bj-modal dp-desv">
       <div class="reg-modal__head"><h3 class="reg-modal__title">Asociar un deportista autodeclarado</h3><button type="button" class="reg-modal__close" data-close aria-label="Cerrar">${I.close}</button></div>
       <div class="reg-modal__body">
-        ${msg("informative", I.info, `Busca a la persona que ya se registr\xF3 en el SUID y a\xFAn no tiene club. Al asociarla queda vinculada a <strong>${esc2(club ? club.nombre : "tu club")}</strong> y hereda tu liga y tu federaci\xF3n. A los menores los afilia su tutor.`)}
+        ${msg("informative", I.info, `Busca a la persona que ya se registr\xF3 en el SUID y a\xFAn no tiene club. Al asociarla queda vinculada a <strong>${esc3(club ? club.nombre : "tu club")}</strong> y hereda tu liga y tu federaci\xF3n. A los menores los afilia su tutor.`)}
         <div class="naowee-searchbox" style="margin-top:12px"><div class="naowee-searchbox__input-wrap"><span class="naowee-searchbox__icon">${I.search}</span><input class="naowee-searchbox__input" id="asBusca" placeholder="Nombre o documento (m\xEDn. 3 caracteres)" autocomplete="off"></div></div>
         <div id="asRes" class="dp-as-res"></div>
       </div>
@@ -2971,7 +3101,7 @@
           const pinta = () => {
             const q = inp.value.trim();
             const items = buscarAutodeclarados(q, club ? club.deportes : null).slice(0, 8);
-            res.innerHTML = q.length < 3 ? '<p class="bj-detail__note">Escribe al menos 3 caracteres.</p>' : items.length ? items.map((d) => `<button type="button" class="dp-as-opt${sel === d.id ? " is-sel" : ""}" data-id="${esc2(d.id)}"><strong>${esc2(d.nombre)}</strong><span>${esc2(d.tipoDoc)} ${esc2(d.numDoc)} \xB7 ${esc2(d.deporte)}</span></button>`).join("") : `<p class="bj-detail__note">No hay autodeclarados de ${esc2(club ? club.deporte : "tus deportes")} con ese nombre o documento.</p>`;
+            res.innerHTML = q.length < 3 ? '<p class="bj-detail__note">Escribe al menos 3 caracteres.</p>' : items.length ? items.map((d) => `<button type="button" class="dp-as-opt${sel === d.id ? " is-sel" : ""}" data-id="${esc3(d.id)}"><strong>${esc3(d.nombre)}</strong><span>${esc3(d.tipoDoc)} ${esc3(d.numDoc)} \xB7 ${esc3(d.deporte)}</span></button>`).join("") : `<p class="bj-detail__note">No hay autodeclarados de ${esc3(club ? club.deporte : "tus deportes")} con ese nombre o documento.</p>`;
             res.querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => {
               sel = b.dataset.id;
               ok.disabled = false;
@@ -3077,7 +3207,7 @@
               if (!d.nombres || !d.apellidos) errores.push("Nombres o apellidos vac\xEDos");
               if (!/^\d{4}-\d{2}-\d{2}$/.test(d.fechaNac)) errores.push("Fecha de nacimiento inv\xE1lida (AAAA-MM-DD)");
               else if (edadDe(d.fechaNac) < 18) errores.push("Menor de edad: lo registra su tutor desde su perfil");
-              if (!SEXOS.map(norm).includes(norm(d.sexo))) errores.push("Sexo inv\xE1lido");
+              if (!SEXOS.map(norm2).includes(norm2(d.sexo))) errores.push("Sexo inv\xE1lido");
               if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) errores.push("Correo vac\xEDo o inv\xE1lido");
             } else if (ya.tutorId) errores.push("Menor de edad: lo afilia su tutor");
             if (!d.deporte) errores.push("Deporte vac\xEDo");
@@ -3167,8 +3297,8 @@
           renderCargue();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }, cgDetalle = function(r, actor) {
-          if (r.tipo === "error") return `<span class="cg-errs">${esc2(r.errores.join(" \xB7 "))}</span>`;
-          const clubTxt = actor.tipo === "club" ? "Se vincula a tu club" : r.club ? `Se propone a ${esc2(r.club.nombre)}; el club confirma` : "Queda autodeclarado: el club a\xFAn no est\xE1 en el SUID";
+          if (r.tipo === "error") return `<span class="cg-errs">${esc3(r.errores.join(" \xB7 "))}</span>`;
+          const clubTxt = actor.tipo === "club" ? "Se vincula a tu club" : r.club ? `Se propone a ${esc3(r.club.nombre)}; el club confirma` : "Queda autodeclarado: el club a\xFAn no est\xE1 en el SUID";
           const extra = r.tipo === "existente" ? `No se crea de nuevo: conserva sus datos y su correo.${actor.tipo === "club" ? " Le avisamos a la persona y a la liga." : ""}` : "Le llega la invitaci\xF3n de Naowee para activar su cuenta.";
           return `<span class="dp-cg-det">${clubTxt}. ${extra}</span>`;
         }, renderCargue = function() {
@@ -3180,7 +3310,7 @@
           if (sub) sub.textContent = actor ? `Carga en lote los deportistas de ${actor.nombre} con una plantilla .xlsx.` : "";
           const box = document.getElementById("dpActions");
           if (box && !box.querySelector("#dpVolver")) {
-            box.insertAdjacentHTML("beforeend", `<a class="naowee-btn naowee-btn--mute" id="dpVolver" href="${esc2(urlCon({ vista: null }))}">Volver a deportistas</a>`);
+            box.insertAdjacentHTML("beforeend", `<a class="naowee-btn naowee-btn--mute" id="dpVolver" href="${esc3(urlCon({ vista: null }))}">Volver a deportistas</a>`);
           }
           const dn = document.querySelector('[data-devnote="clubTitulo"]');
           if (dn && dn.dataset.devnote !== "cargueDep") {
@@ -3194,7 +3324,7 @@
             return;
           }
           const activo = actor.estado === "Activo";
-          const intro = actor.tipo === "club" ? `Como <strong>${esc2(actor.nombre)}</strong> cargas tus deportistas: quedan <strong>vinculados a tu club</strong>.` : `Como <strong>${esc2(actor.nombre)}</strong> cargas deportistas con el <strong>NIT de su club</strong>; la liga y la federaci\xF3n salen del club. El club queda como <strong>propuesta</strong> y lo confirma desde su bandeja; mientras tanto el deportista sigue autodeclarado. Si el club a\xFAn no est\xE1 en el SUID, deja el NIT vac\xEDo: queda autodeclarado.`;
+          const intro = actor.tipo === "club" ? `Como <strong>${esc3(actor.nombre)}</strong> cargas tus deportistas: quedan <strong>vinculados a tu club</strong>.` : `Como <strong>${esc3(actor.nombre)}</strong> cargas deportistas con el <strong>NIT de su club</strong>; la liga y la federaci\xF3n salen del club. El club queda como <strong>propuesta</strong> y lo confirma desde su bandeja; mientras tanto el deportista sigue autodeclarado. Si el club a\xFAn no est\xE1 en el SUID, deja el NIT vac\xEDo: queda autodeclarado.`;
           if (cg.hecho) {
             const h = cg.hecho;
             const clubes = [...new Set(h.propuestas.map((p) => p.clubId))];
@@ -3202,7 +3332,7 @@
             root.innerHTML = `
         <div class="naowee-card cg-success">
           <div class="cg-success__check">${I.check}</div>
-          <h2 class="cg-success__title">Cargue completado \xB7 ${esc2(h.radicado)}</h2>
+          <h2 class="cg-success__title">Cargue completado \xB7 ${esc3(h.radicado)}</h2>
           <ul class="dp-cg-res">
             ${h.nuevos.length ? `<li><strong>${h.nuevos.length} ${h.nuevos.length === 1 ? "deportista nuevo" : "deportistas nuevos"}</strong>: les llega un correo para completar su perfil.</li>` : ""}
             ${h.existentes.length ? `<li><strong>${h.existentes.length} ya ${h.existentes.length === 1 ? "estaba" : "estaban"} en el SUID</strong>: ${h.existentes.length === 1 ? "no se cre\xF3 de nuevo y conserva" : "no se crearon de nuevo y conservan"} sus datos y su correo.</li>` : ""}
@@ -3211,8 +3341,8 @@
             ${h.sinClub.length ? `<li><strong>${h.sinClub.length} sin club</strong>: ${h.sinClub.length === 1 ? "queda autodeclarado. Prop\xF3nle" : "quedan autodeclarados. Prop\xF3nles"} el club cuando est\xE9 en el SUID.</li>` : ""}
           </ul>
           <div class="cg-success__actions">
-            <a class="naowee-btn naowee-btn--loud" href="${esc2(urlCon({ vista: null }))}">Ver deportistas</a>
-            ${primerClub ? `<a class="naowee-btn naowee-btn--quiet" title="Solo demo: abre la bandeja de ese club" href="bandeja.html?role=CLUB&org=${encodeURIComponent(primerClub.id)}">Ver la bandeja de ${esc2(primerClub.nombre)}</a>` : ""}
+            <a class="naowee-btn naowee-btn--loud" href="${esc3(urlCon({ vista: null }))}">Ver deportistas</a>
+            ${primerClub ? `<a class="naowee-btn naowee-btn--quiet" title="Solo demo: abre la bandeja de ese club" href="bandeja.html?role=CLUB&org=${encodeURIComponent(primerClub.id)}">Ver la bandeja de ${esc3(primerClub.nombre)}</a>` : ""}
             <button type="button" class="naowee-btn naowee-btn--mute" id="cgOtro">Cargar otro archivo</button>
           </div>
         </div>
@@ -3248,7 +3378,7 @@
       ${filas ? `
         <div class="naowee-card cg-preview">
           <div class="cg-preview__head">
-            <div class="cg-preview__file"><span>${esc2(cg.parsed.archivo)}</span><span class="cg-preview__size">${fmtSize(cg.parsed.tamano)}</span></div>
+            <div class="cg-preview__file"><span>${esc3(cg.parsed.archivo)}</span><span class="cg-preview__size">${fmtSize(cg.parsed.tamano)}</span></div>
             <div class="cg-preview__counts">
               <span class="naowee-badge naowee-badge--positive naowee-badge--quiet">${n("nueva") + n("sinClub")} nuevas</span>
               <span class="naowee-badge naowee-badge--informative naowee-badge--quiet">${n("existente")} ya en el SUID</span>
@@ -3262,7 +3392,7 @@
                 ${filas.map((r) => `
                   <tr class="${r.tipo === "error" ? "is-error" : ""}">
                     <td class="cg-table__row" data-label="Fila">${r.fila}</td>
-                    <td data-label="Deportista"><div class="bj-org__name">${esc2(r.nombre)}</div><div class="bj-org__sub">${esc2(r.doc)}</div></td>
+                    <td data-label="Deportista"><div class="bj-org__name">${esc3(r.nombre)}</div><div class="bj-org__sub">${esc3(r.doc)}</div></td>
                     <td data-label="Resultado">${cgBadge(r.tipo)}</td>
                     <td data-label="Qu\xE9 pasa">${cgDetalle(r, actor)}</td>
                   </tr>`).join("")}
@@ -3310,10 +3440,10 @@
         <thead><tr><th>Radicado</th><th>Fecha</th><th>Responsable</th><th>Archivo</th><th>Resultado</th></tr></thead>
         <tbody>${lista.map((c) => `
           <tr>
-            <td class="cg-table__row" data-label="Radicado">${esc2(c.id)}</td>
-            <td data-label="Fecha">${esc2(c.fecha)}</td>
-            <td data-label="Responsable">${esc2(c.responsable)}</td>
-            <td class="cg-table__nit" data-label="Archivo">${esc2(c.archivo && c.archivo.nombre || "\u2014")}</td>
+            <td class="cg-table__row" data-label="Radicado">${esc3(c.id)}</td>
+            <td data-label="Fecha">${esc3(c.fecha)}</td>
+            <td data-label="Responsable">${esc3(c.responsable)}</td>
+            <td class="cg-table__nit" data-label="Archivo">${esc3(c.archivo && c.archivo.nombre || "\u2014")}</td>
             <td data-label="Resultado">
               ${c.totales.nuevos ? `<span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--small">${c.totales.nuevos} nuevos</span> ` : ""}
               ${c.totales.existentes ? `<span class="naowee-badge naowee-badge--informative naowee-badge--quiet naowee-badge--small">${c.totales.existentes} ya en el SUID</span> ` : ""}
@@ -3394,8 +3524,8 @@
         const puedeVer = can(roleCode2, "R", "deportistas");
         const esClub = roleCode2 === "CLUB";
         const puedeCrear = can(roleCode2, "C", "deportistas");
-        const esc2 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        const norm = (s) => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+        const esc3 = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const norm2 = (s) => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
         const PAGE_SIZE = 10;
         const I = {
           users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -3417,9 +3547,9 @@
         };
         const EST_VARIANT = { vinculado: "positive", autodeclarado: "neutral" };
         const EST_LABEL = { vinculado: "Vinculado", autodeclarado: "Autodeclarado" };
-        const estBadge = (e) => `<span class="naowee-badge naowee-badge--${EST_VARIANT[e] || "neutral"} naowee-badge--quiet naowee-badge--small">${esc2(EST_LABEL[e] || e)}</span>`;
-        const catBadge = (l) => `<span class="naowee-badge naowee-badge--neutral naowee-badge--quiet naowee-badge--small">${esc2(l)}</span>`;
-        const emptyState = (title, desc) => `<div class="naowee-empty-state"><span class="naowee-empty-state__icon">${I.users}</span><p class="naowee-empty-state__title">${esc2(title)}</p><p class="naowee-empty-state__description">${esc2(desc)}</p></div>`;
+        const estBadge = (e) => `<span class="naowee-badge naowee-badge--${EST_VARIANT[e] || "neutral"} naowee-badge--quiet naowee-badge--small">${esc3(EST_LABEL[e] || e)}</span>`;
+        const catBadge = (l) => `<span class="naowee-badge naowee-badge--neutral naowee-badge--quiet naowee-badge--small">${esc3(l)}</span>`;
+        const emptyState = (title, desc) => `<div class="naowee-empty-state"><span class="naowee-empty-state__icon">${I.users}</span><p class="naowee-empty-state__title">${esc3(title)}</p><p class="naowee-empty-state__description">${esc3(desc)}</p></div>`;
         const msg = (variant, icon, html, style) => `<div class="naowee-message naowee-message--${variant}"${style ? ` style="${style}"` : ""}><span class="naowee-message__icon">${icon}</span><div class="naowee-message__body"><p class="naowee-message__text">${html}</p></div></div>`;
         const club = scopeId ? getOrganismo(scopeId) : null;
         const puedeDesvincular = can(roleCode2, "X", "deportistas");

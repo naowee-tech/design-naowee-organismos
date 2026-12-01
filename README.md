@@ -9,7 +9,7 @@ cascada por el nivel inmediatamente superior.
 > System Naowee portado localmente. Todo el estado de la demo vive en
 > `sessionStorage` (efímero) — se reinicia desde el switcher de perfil.
 
-**Versión:** v1.10.0 · **Puerto local:** 4320
+**Versión:** v1.11.0 · **Puerto local:** 4320
 
 ---
 

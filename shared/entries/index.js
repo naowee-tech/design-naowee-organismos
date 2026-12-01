@@ -3,10 +3,10 @@
   try { Object.keys(sessionStorage).filter((k) => k === 'naowee-organismos-persona' || k === 'naowee-organismos-territorio' || k.startsWith('naowee-organismos-ctx-')).forEach((k) => sessionStorage.removeItem(k)); } catch (_) {}
 
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-  const order = ['MINDEPORTE', 'MINISTRO', 'TERRITORIAL', 'COMITE', 'FEDERACION', 'LIGA', 'CLUB', 'REVISOR_DOC', 'DEPORTISTA', ...(esLocal() ? ['PERSONA'] : [])];
+  const order = ['MINDEPORTE', 'MINISTRO', 'TERRITORIAL', 'MUNICIPAL', 'COMITE', 'FEDERACION', 'LIGA', 'CLUB', 'REVISOR_DOC', 'DEPORTISTA', ...(esLocal() ? ['PERSONA'] : [])];
   const CTA = {
     MINDEPORTE: 'Abrir jerarquía', MINISTRO: 'Abrir jerarquía', COMITE: 'Abrir jerarquía', FEDERACION: 'Abrir jerarquía',
-    LIGA: 'Abrir jerarquía', TERRITORIAL: 'Abrir jerarquía', CLUB: 'Abrir bandeja', REVISOR_DOC: 'Abrir revisión documental', DEPORTISTA: 'Abrir mi perfil', PERSONA: 'Abrir mi perfil'
+    LIGA: 'Abrir jerarquía', TERRITORIAL: 'Abrir jerarquía', MUNICIPAL: 'Abrir mi perfil', CLUB: 'Abrir bandeja', REVISOR_DOC: 'Abrir revisión documental', DEPORTISTA: 'Abrir mi perfil', PERSONA: 'Abrir mi perfil'
   };
 
   document.getElementById('grid').innerHTML = order.map((code) => {

@@ -121,7 +121,9 @@ const LIGAS = [
   { id: 'LIG-005', tipo: 'liga', nombre: 'Liga de Fútbol de Antioquia', nit: '805010005-5', sector: 'Olímpico', deporte: 'Fútbol', parentId: 'FED-026', estado: 'Preinscrito', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000305', nombre: 'Mariana', apellido: 'Ospina Cano', correo: 'direccion@ligafutbolant.demo.co' }, ubicacion: { depto: 'Antioquia', ciudad: 'Medellín', zona: 'Urbana', direccion: 'Cra. 74 # 48-10' }, contacto: { telefono: '6044050505', correo: 'contacto@ligafutbolant.demo.co' }, fechaRegistro: '2026-06-01' },
   { id: 'LIG-006', tipo: 'liga', nombre: 'Liga de Natación del Valle', nit: '805010006-6', sector: 'Olímpico', deporte: 'Natación', parentId: 'FED-038', estado: 'Activo', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000306', nombre: 'Diego', apellido: 'Ospina Marín', correo: 'direccion@liganatacionvalle.demo.co' }, ubicacion: { depto: 'Valle del Cauca', ciudad: 'Cali', zona: 'Urbana', direccion: 'Calle 5 # 42-40 Complejo Acuático' }, contacto: { telefono: '6024060606', correo: 'contacto@liganatacionvalle.demo.co' }, fechaRegistro: '2026-02-28' },
   { id: 'LIG-007', tipo: 'liga', nombre: 'Liga de Ciclismo de Antioquia', nit: '805010007-7', sector: 'Olímpico', deporte: 'Ciclismo', parentId: 'FED-016', estado: 'Rechazado', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000307', nombre: 'Julián', apellido: 'Cárdenas Vélez', correo: 'direccion@ligaciclismoant.demo.co' }, ubicacion: { depto: 'Antioquia', ciudad: 'Medellín', zona: 'Urbana', direccion: 'Velódromo Martín Emilio Cochise Rodríguez' }, contacto: { telefono: '6044070707', correo: 'contacto@ligaciclismoant.demo.co' }, fechaRegistro: '2026-04-11' },
-  { id: 'LIG-008', tipo: 'liga', nombre: 'Liga de Ciclismo de Bogotá', nit: '805010008-8', sector: 'Olímpico', deporte: 'Ciclismo', parentId: 'FED-016', estado: 'Suspendido', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000308', nombre: 'Natalia', apellido: 'Peña Rojas', correo: 'direccion@ligaciclismobogota.demo.co' }, ubicacion: { depto: 'Cundinamarca', ciudad: 'Bogotá', zona: 'Urbana', direccion: 'Cra. 60 # 57-00 Unidad Deportiva El Salitre' }, contacto: { telefono: '6014080808', correo: 'contacto@ligaciclismobogota.demo.co' }, fechaRegistro: '2026-01-30' }
+  { id: 'LIG-008', tipo: 'liga', nombre: 'Liga de Ciclismo de Bogotá', nit: '805010008-8', sector: 'Olímpico', deporte: 'Ciclismo', parentId: 'FED-016', estado: 'Suspendido', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000308', nombre: 'Natalia', apellido: 'Peña Rojas', correo: 'direccion@ligaciclismobogota.demo.co' }, ubicacion: { depto: 'Cundinamarca', ciudad: 'Bogotá', zona: 'Urbana', direccion: 'Cra. 60 # 57-00 Unidad Deportiva El Salitre' }, contacto: { telefono: '6014080808', correo: 'contacto@ligaciclismobogota.demo.co' }, fechaRegistro: '2026-01-30' },
+  /* v1.11.0 · encargado municipal (Arauca): su territorio tiene un club activo. */
+  { id: 'LIG-009', tipo: 'liga', nombre: 'Liga de Voleibol de Arauca', nit: '805010009-9', sector: 'Olímpico', deporte: 'Voleibol', parentId: 'FED-055', estado: 'Activo', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000309', nombre: 'Ximena', apellido: 'Rangel Duarte', correo: 'direccion@ligavoleiaraucana.demo.co' }, ubicacion: { depto: 'Arauca', ciudad: 'Arauca', zona: 'Urbana', direccion: 'Calle 20 # 21-30' }, contacto: { telefono: '6078851009', correo: 'contacto@ligavoleiaraucana.demo.co' }, fechaRegistro: '2026-02-10' }
 ];
 
 /* ─── 5) Clubes FICTICIOS (~10, estados variados). CLU-001 = cadena demo ─── */
@@ -139,7 +141,9 @@ const CLUBES = [
   /* Devuelto a corrección por la Liga del Valle (ciclo del organismo, Fase 1). */
   { id: 'CLU-012', tipo: 'club', nombre: 'Club Halcones de Tuluá', nit: '805020012-3', sector: 'Olímpico', deporte: 'Patinaje', tipoClub: 'promotor', parentId: 'LIG-001', estado: 'En corrección', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000412', nombre: 'Mauricio', apellido: 'Gil Restrepo', correo: 'admin@halconestulua.demo.co' }, ubicacion: { depto: 'Valle del Cauca', ciudad: 'Tuluá', zona: 'Urbana', direccion: 'Cra. 26 # 30-12' }, contacto: { telefono: '6022240012', correo: 'contacto@halconestulua.demo.co' }, fechaRegistro: '2026-09-20' },
   /* Bandeja de la segunda liga de Sandra Mejía (selector de contexto, P-15). */
-  { id: 'CLU-011', tipo: 'club', nombre: 'Club Delfines de Buga', nit: '805020011-1', sector: 'Olímpico', deporte: 'Natación', tipoClub: 'promotor', parentId: 'LIG-006', estado: 'En revisión', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000411', nombre: 'Lorena', apellido: 'Gil Ocampo', correo: 'admin@delfinesbuga.demo.co' }, ubicacion: { depto: 'Valle del Cauca', ciudad: 'Buga', zona: 'Urbana', direccion: 'Calle 4 # 14-30' }, contacto: { telefono: '6022360011', correo: 'contacto@delfinesbuga.demo.co' }, fechaRegistro: '2026-09-28' }
+  { id: 'CLU-011', tipo: 'club', nombre: 'Club Delfines de Buga', nit: '805020011-1', sector: 'Olímpico', deporte: 'Natación', tipoClub: 'promotor', parentId: 'LIG-006', estado: 'En revisión', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000411', nombre: 'Lorena', apellido: 'Gil Ocampo', correo: 'admin@delfinesbuga.demo.co' }, ubicacion: { depto: 'Valle del Cauca', ciudad: 'Buga', zona: 'Urbana', direccion: 'Calle 4 # 14-30' }, contacto: { telefono: '6022360011', correo: 'contacto@delfinesbuga.demo.co' }, fechaRegistro: '2026-09-28' },
+  /* v1.11.0 · el club del territorio del encargado municipal (Arauca). */
+  { id: 'CLU-013', tipo: 'club', nombre: 'Club Uno', nit: '805020013-4', sector: 'Olímpico', deporte: 'Voleibol', modalidad: 'Mini Voleibol', tipoClub: 'promotor', parentId: 'LIG-009', estado: 'Activo', ficticio: true, repLegal: { tipoDoc: 'CC', numDoc: '10000413', nombre: 'Heriberto', apellido: 'Sandoval Pérez', correo: 'admin@cluburno.demo.co' }, ubicacion: { depto: 'Arauca', ciudad: 'Arauca', zona: 'Urbana', direccion: 'Carrera 22 # 19-15' }, contacto: { telefono: '6078852013', correo: 'contacto@cluburno.demo.co' }, fechaRegistro: '2026-03-02' }
 ];
 
 /* ─── 6) Deportistas FICTICIOS (vinculados + autodeclarados) ───
@@ -187,6 +191,23 @@ const DEPORTISTAS = [
   /* v1.10.0 · menor cuyo documento de parentesco espera al club (lo siembra seedAfiliacionesDemo). */
   { id: 'DEP-025', nombre: 'Mateo Gómez', tipoDoc: 'TI', numDoc: '1098765003', deporte: 'Patinaje', modalidad: 'Carreras', correo: '', fechaNac: '2015-09-04', sexo: 'Hombre', tutorId: 'DEP-022', parentesco: 'Padre/Madre', clubId: null, estado: 'autodeclarado' }
 ];
+
+/* v1.11.0 · encargado municipal de Arauca: él (persona sin rol de deportista) y los deportistas autodeclarados que registró.
+   Se generan con nombres y documentos determinísticos para tener un listado realista (100). */
+DEPORTISTAS.push({ id: 'DEP-032', nombre: 'Jose María Suarez Arias', tipoDoc: 'CC', numDoc: '7541284', deporte: 'Voleibol', modalidad: '', correo: 'jsuarez@arauca.demo.gov.co', esDeportista: false, rolInterno: 'Encargado municipal', clubId: null, estado: 'autodeclarado' });
+(function sembrarArauca() {
+  const NOM = ['adrian', 'alvaro', 'anderson', 'andrea', 'angie', 'brayan', 'camila', 'daniela', 'david', 'diego', 'dilan', 'duvan', 'edison', 'erika', 'fabian', 'gisela', 'hector', 'ingrid', 'jhon', 'karen', 'laura', 'luis', 'maria', 'nicolas', 'paola'];
+  const NOM2 = ['ariel', 'francisco', 'rosbiro', 'santiago', 'nayaraxi', 'jose', 'camilo', 'andres', 'yuliana', 'stiven'];
+  const AP = ['farfan', 'martinez', 'gaviria', 'hidalgo', 'nieves', 'dajil', 'rodriguez', 'sanchez', 'torres', 'vargas', 'rincon', 'ochoa'];
+  const AP2 = ['filomena', 'medina', 'riaño', 'hernandez', 'villafañez', 'villegas', 'perez', 'castro', 'mejia', 'bonilla'];
+  const out = [{ id: 'DEP-R000', nombre: 'Laura Sofía Pérez', tipoDoc: 'TI', numDoc: '1116700001', fechaNac: '2010-03-12', sexo: 'Mujer' }];
+  for (let i = 1; i < 100; i++) {
+    const nombre = [NOM[(i * 7) % NOM.length], NOM2[(i * 3) % NOM2.length], AP[(i * 5) % AP.length], AP2[(i * 11) % AP2.length]].join(' ');
+    const menor = i % 9 === 0, anio = menor ? 2010 + (i % 2) : 2008 - (i % 3 === 0 ? 1 : 0);
+    out.push({ id: `DEP-R${String(i).padStart(3, '0')}`, nombre, tipoDoc: menor || i % 3 !== 0 ? 'TI' : 'CC', numDoc: String(1116786000 + i * 37), fechaNac: `${anio}-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 27) + 1).padStart(2, '0')}`, sexo: i % 2 ? 'Mujer' : 'Hombre' });
+  }
+  out.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).forEach((d, k) => DEPORTISTAS.push({ ...d, id: `DEP-R${String(k + 1).padStart(3, '0')}`, deporte: 'Voleibol', modalidad: 'Mini Voleibol', correo: '', clubId: null, estado: 'autodeclarado', registradoPor: 'TER:Arauca/Arauca', origen: 'organismo', ubicacion: { depto: 'ARAUCA', ciudad: 'ARAUCA' } }));
+})();
 
 /* ─── Seed combinado (orden jerárquico: comités → federaciones → ligas → clubes) ─── */
 const SEED_ORGANISMOS = [
@@ -307,7 +328,7 @@ function seedAfiliaciones() {
    ═══════════════════════════════════════════════════════════════ */
 const STORE_PREFIX = 'naowee-organismos-';
 const SEED_FLAG = STORE_PREFIX + 'demo-seeded';
-export const SEED_VERSION = '0.6.4';  // 0.6.0: documentos de parentesco de menores (revisión documental) y la persona Óscar con rol de revisor;   // 0.5.0: club de otra liga pidiendo entrar; personas sin rol de deportista;   // 0.4.0: usuarios del organismo; 0.3.0: Laura y sus menores, vínculos de personal;   // 0.3.0: Laura y sus menores en los datos, vínculos de personal;    // 0.2.0: afiliaciones como relación, deportes por organismo, sin cola de preinscritos
+export const SEED_VERSION = '0.7.0';  // 0.6.0: documentos de parentesco de menores (revisión documental) y la persona Óscar con rol de revisor;   // 0.5.0: club de otra liga pidiendo entrar; personas sin rol de deportista;   // 0.4.0: usuarios del organismo; 0.3.0: Laura y sus menores, vínculos de personal;   // 0.3.0: Laura y sus menores en los datos, vínculos de personal;    // 0.2.0: afiliaciones como relación, deportes por organismo, sin cola de preinscritos
 
 export function readStore(key, fallback = null) {
   try {
@@ -1271,6 +1292,7 @@ const USUARIOS_SEED = [
   { id: 'US-010', orgId: 'MIN', rol: 'ADMIN_MIN', nombre: 'Jorge Iván Peña', doc: 'CC 79.553.120', correo: 'jorge.pena@mindeporte.demo.co', estado: 'Activo', creadoPor: 'Naowee', fecha: '2025-10-20' },
   { id: 'US-011', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Ana Lucía Valencia', doc: 'CC 66.912.345', correo: 'avalencia@valledelcauca.demo.gov.co', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-08-01', ancla: { depto: 'Valle del Cauca' } },
   { id: 'US-012', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Carlos Mario Ríos', doc: 'CC 16.743.002', correo: 'cmrios@cali.demo.gov.co', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-08-04', ancla: { depto: 'Valle del Cauca', municipio: 'Cali' } },
+  { id: 'US-016', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Jose María Suarez Arias', doc: 'CC 7.541.284', correo: 'jsuarez@arauca.demo.gov.co', estado: 'Activo', creadoPor: 'María F. Rojas', fecha: '2026-10-22', ancla: { depto: 'Arauca', municipio: 'Arauca' } },
   { id: 'US-013', orgId: 'MIN', rol: 'TERRITORIAL', nombre: 'Diana Castaño Gil', doc: 'CC 43.210.889', correo: 'dcastano@antioquia.demo.gov.co', estado: 'Invitado', creadoPor: 'Jorge Iván Peña', fecha: '2026-10-10', ancla: { depto: 'Antioquia' } }
 ];
 export function usuariosDe(orgId) {

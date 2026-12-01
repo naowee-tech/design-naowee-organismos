@@ -104,16 +104,19 @@ const PERMS = {
 };
 
 /* ¿El rol tiene la acción sobre el recurso? (enforcement en UI). */
+/* El encargado municipal es el mismo rol territorial con su ancla en un municipio. */
+export const esTerritorial = (role) => role === 'TERRITORIAL' || role === 'MUNICIPAL';
+const permRol = (role) => (role === 'MUNICIPAL' ? 'TERRITORIAL' : role);
 export function can(role, accion, recurso) {
   const fila = PERMS[recurso];
   if (!fila) return false;
-  const concedidas = fila[role] || '';
+  const concedidas = fila[permRol(role)] || '';
   return concedidas.includes(accion);
 }
 
 /* Todas las acciones que el rol puede ejecutar sobre el recurso (array). */
 export function accionesDe(role, recurso) {
-  const concedidas = (PERMS[recurso] && PERMS[recurso][role]) || '';
+  const concedidas = (PERMS[recurso] && PERMS[recurso][permRol(role)]) || '';
   return concedidas.split('');
 }
 
@@ -161,7 +164,10 @@ export function scopeFor(role) {
 /* Territorial (Fase 3): su ancla no es un organismo sino un departamento o un municipio. Lo crea
    el Ministerio. Demo: Valle del Cauca; ?territorio=Cali (o cualquier municipio de la demo) lo vuelve municipal. */
 const TER_DEFAULT = { depto: 'Valle del Cauca' };
+/* Encargado municipal (rol propio): su municipio viene asignado; en la demo, Arauca (Arauca). */
+export const TER_MUNICIPAL = { depto: 'Arauca', municipio: 'Arauca' };
 export function territorioDe(role) {
+  if (role === 'MUNICIPAL') return { ...TER_MUNICIPAL };
   if (role !== 'TERRITORIAL') return null;
   let mun = null;
   try { mun = new URLSearchParams(window.location.search).get('territorio'); if (mun) sessionStorage.setItem('naowee-organismos-territorio', mun); else mun = sessionStorage.getItem('naowee-organismos-territorio'); } catch (_) {}

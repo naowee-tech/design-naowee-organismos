@@ -219,3 +219,7 @@
 
 /* Listas del formulario de territorio: flotan sobre el modal y limitan su alto al espacio disponible. */
 .naowee-dropdown__menu.dp-menu--open { max-height: var(--dd-max, 320px); overflow-y: auto; opacity: 1; pointer-events: auto; transform: translateY(0); overscroll-behavior: contain; }
+
+/* Campo bloqueado (p. ej. el departamento asignado al encargado municipal). */
+.dp-desv--wide .naowee-dropdown__trigger:disabled { background: var(--naowee-color-gray-100, #f3f4fa); border-color: var(--naowee-color-border-default, #dcdff0); color: var(--naowee-color-text-secondary, #6b6b8f); cursor: not-allowed; }
+.dp-desv--wide .naowee-dropdown__trigger:disabled .naowee-dropdown__value { color: var(--naowee-color-text-secondary, #6b6b8f); }
