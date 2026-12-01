@@ -184,3 +184,18 @@
 .dp-desv--wide .bj-filter__lbl > span[aria-hidden="true"] { margin-left: -3px; }
 .dp-desv--wide .naowee-datepicker-field__label--required::after { margin-left: 0; }
 .dp-desv--wide .naowee-helper { padding-top: 0; }
+
+/* Barra de progreso Datos → Club como en la plataforma publicada: círculos de 32 px, textos oscuros,
+   línea gruesa que se vuelve verde cuando el paso anterior queda completo. */
+.dp-desv--wide .dp-steps { gap: 12px; }
+.dp-desv--wide .dp-step { gap: 10px; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.dp-desv--wide .dp-step__n { width: 32px; height: 32px; font-size: 15px; font-weight: 700; background: #5f6082; border-color: #5f6082; color: #fff; }
+.dp-desv--wide .dp-step__n svg { width: 17px; height: 17px; }
+.dp-desv--wide .dp-step--on .dp-step__n { background: var(--accent); border-color: var(--accent); }
+.dp-desv--wide .dp-step--done .dp-step__n { background: var(--naowee-color-green-700, #438a2f); border-color: var(--naowee-color-green-700, #438a2f); }
+.dp-desv--wide .dp-step__sep { height: 5px; border-radius: 99px; background: #d4d7ec; transition: background .3s; }
+.dp-desv--wide .dp-step--done + .dp-step__sep { background: var(--naowee-color-green-700, #438a2f); }
+/* Campo con error: borde rojo + halo rosado. */
+.dp-desv--wide .naowee-textfield--error .naowee-textfield__input-wrap,
+.dp-desv--wide .naowee-dropdown--error .naowee-dropdown__trigger,
+.dp-desv--wide .naowee-datepicker-field.naowee-textfield--error .naowee-datepicker-field__input { border-color: #ed314a; box-shadow: 0 0 0 3px rgba(237, 49, 74, .15); }
