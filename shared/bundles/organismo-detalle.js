@@ -477,7 +477,9 @@
         { id: "LIG-005", tipo: "liga", nombre: "Liga de F\xFAtbol de Antioquia", nit: "805010005-5", sector: "Ol\xEDmpico", deporte: "F\xFAtbol", parentId: "FED-026", estado: "Preinscrito", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000305", nombre: "Mariana", apellido: "Ospina Cano", correo: "direccion@ligafutbolant.demo.co" }, ubicacion: { depto: "Antioquia", ciudad: "Medell\xEDn", zona: "Urbana", direccion: "Cra. 74 # 48-10" }, contacto: { telefono: "6044050505", correo: "contacto@ligafutbolant.demo.co" }, fechaRegistro: "2026-06-01" },
         { id: "LIG-006", tipo: "liga", nombre: "Liga de Nataci\xF3n del Valle", nit: "805010006-6", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", parentId: "FED-038", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000306", nombre: "Diego", apellido: "Ospina Mar\xEDn", correo: "direccion@liganatacionvalle.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Cali", zona: "Urbana", direccion: "Calle 5 # 42-40 Complejo Acu\xE1tico" }, contacto: { telefono: "6024060606", correo: "contacto@liganatacionvalle.demo.co" }, fechaRegistro: "2026-02-28" },
         { id: "LIG-007", tipo: "liga", nombre: "Liga de Ciclismo de Antioquia", nit: "805010007-7", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Rechazado", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000307", nombre: "Juli\xE1n", apellido: "C\xE1rdenas V\xE9lez", correo: "direccion@ligaciclismoant.demo.co" }, ubicacion: { depto: "Antioquia", ciudad: "Medell\xEDn", zona: "Urbana", direccion: "Vel\xF3dromo Mart\xEDn Emilio Cochise Rodr\xEDguez" }, contacto: { telefono: "6044070707", correo: "contacto@ligaciclismoant.demo.co" }, fechaRegistro: "2026-04-11" },
-        { id: "LIG-008", tipo: "liga", nombre: "Liga de Ciclismo de Bogot\xE1", nit: "805010008-8", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Suspendido", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000308", nombre: "Natalia", apellido: "Pe\xF1a Rojas", correo: "direccion@ligaciclismobogota.demo.co" }, ubicacion: { depto: "Cundinamarca", ciudad: "Bogot\xE1", zona: "Urbana", direccion: "Cra. 60 # 57-00 Unidad Deportiva El Salitre" }, contacto: { telefono: "6014080808", correo: "contacto@ligaciclismobogota.demo.co" }, fechaRegistro: "2026-01-30" }
+        { id: "LIG-008", tipo: "liga", nombre: "Liga de Ciclismo de Bogot\xE1", nit: "805010008-8", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Suspendido", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000308", nombre: "Natalia", apellido: "Pe\xF1a Rojas", correo: "direccion@ligaciclismobogota.demo.co" }, ubicacion: { depto: "Cundinamarca", ciudad: "Bogot\xE1", zona: "Urbana", direccion: "Cra. 60 # 57-00 Unidad Deportiva El Salitre" }, contacto: { telefono: "6014080808", correo: "contacto@ligaciclismobogota.demo.co" }, fechaRegistro: "2026-01-30" },
+        /* v1.11.0 · encargado municipal (Arauca): su territorio tiene un club activo. */
+        { id: "LIG-009", tipo: "liga", nombre: "Liga de Voleibol de Arauca", nit: "805010009-9", sector: "Ol\xEDmpico", deporte: "Voleibol", parentId: "FED-055", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000309", nombre: "Ximena", apellido: "Rangel Duarte", correo: "direccion@ligavoleiaraucana.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Calle 20 # 21-30" }, contacto: { telefono: "6078851009", correo: "contacto@ligavoleiaraucana.demo.co" }, fechaRegistro: "2026-02-10" }
       ];
       CLUBES = [
         { id: "CLU-001", tipo: "club", nombre: "Club Pat\xEDn Cali", nit: "805020001-1", sector: "Ol\xEDmpico", deporte: "Patinaje", tipoClub: "profesional", parentId: "LIG-001", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000401", nombre: "\xD3scar", apellido: "Cardona", correo: "admin@clubpatincali.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Cali", zona: "Urbana", direccion: "Cra. 39 # 5-20 Barrio San Fernando" }, contacto: { telefono: "6025010101", correo: "contacto@clubpatincali.demo.co" }, fechaRegistro: "2026-04-02" },
@@ -493,7 +495,9 @@
         /* Devuelto a corrección por la Liga del Valle (ciclo del organismo, Fase 1). */
         { id: "CLU-012", tipo: "club", nombre: "Club Halcones de Tulu\xE1", nit: "805020012-3", sector: "Ol\xEDmpico", deporte: "Patinaje", tipoClub: "promotor", parentId: "LIG-001", estado: "En correcci\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000412", nombre: "Mauricio", apellido: "Gil Restrepo", correo: "admin@halconestulua.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Tulu\xE1", zona: "Urbana", direccion: "Cra. 26 # 30-12" }, contacto: { telefono: "6022240012", correo: "contacto@halconestulua.demo.co" }, fechaRegistro: "2026-09-20" },
         /* Bandeja de la segunda liga de Sandra Mejía (selector de contexto, P-15). */
-        { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" }
+        { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" },
+        /* v1.11.0 · el club del territorio del encargado municipal (Arauca). */
+        { id: "CLU-013", tipo: "club", nombre: "Club Uno", nit: "437343434", sector: "Ol\xEDmpico", deporte: "Voleibol", modalidad: "Mini Voleibol", tipoClub: "promotor", parentId: "LIG-009", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000413", nombre: "Heriberto", apellido: "Sandoval P\xE9rez", correo: "admin@cluburno.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Carrera 22 # 19-15" }, contacto: { telefono: "6078852013", correo: "contacto@cluburno.demo.co" }, fechaRegistro: "2026-03-02" }
       ];
       DEPORTISTAS = [
         { id: "DEP-001", nombre: "Valentina Ortiz", tipoDoc: "CC", numDoc: "1144556778", deporte: "Patinaje", modalidad: "Carreras", correo: "valentina.ortiz@correo.demo.co", clubId: "CLU-001", estado: "vinculado" },
@@ -534,6 +538,20 @@
         /* v1.10.0 · menor cuyo documento de parentesco espera al club (lo siembra seedAfiliacionesDemo). */
         { id: "DEP-025", nombre: "Mateo G\xF3mez", tipoDoc: "TI", numDoc: "1098765003", deporte: "Patinaje", modalidad: "Carreras", correo: "", fechaNac: "2015-09-04", sexo: "Hombre", tutorId: "DEP-022", parentesco: "Padre/Madre", clubId: null, estado: "autodeclarado" }
       ];
+      DEPORTISTAS.push({ id: "DEP-032", nombre: "Jose Mar\xEDa Suarez Arias", tipoDoc: "CC", numDoc: "7541284", deporte: "Voleibol", modalidad: "", correo: "cpabuena+mun1@naowee.com", esDeportista: false, rolInterno: "Encargado municipal", clubId: null, estado: "autodeclarado" });
+      (function sembrarArauca() {
+        const NOM = ["adrian", "alvaro", "anderson", "andrea", "angie", "brayan", "camila", "daniela", "david", "diego", "dilan", "duvan", "edison", "erika", "fabian", "gisela", "hector", "ingrid", "jhon", "karen", "laura", "luis", "maria", "nicolas", "paola"];
+        const NOM2 = ["ariel", "francisco", "rosbiro", "santiago", "nayaraxi", "jose", "camilo", "andres", "yuliana", "stiven"];
+        const AP = ["farfan", "martinez", "gaviria", "hidalgo", "nieves", "dajil", "rodriguez", "sanchez", "torres", "vargas", "rincon", "ochoa"];
+        const AP2 = ["filomena", "medina", "ria\xF1o", "hernandez", "villafa\xF1ez", "villegas", "perez", "castro", "mejia", "bonilla"];
+        const out = [{ id: "DEP-R000", nombre: "aaas asas", tipoDoc: "TI", numDoc: "1116700001", fechaNac: "2010-03-12", sexo: "Mujer" }];
+        for (let i = 1; i < 100; i++) {
+          const nombre = [NOM[i * 7 % NOM.length], NOM2[i * 3 % NOM2.length], AP[i * 5 % AP.length], AP2[i * 11 % AP2.length]].join(" ");
+          const menor = i % 9 === 0, anio = menor ? 2010 + i % 2 : 2008 - (i % 3 === 0 ? 1 : 0);
+          out.push({ id: `DEP-R${String(i).padStart(3, "0")}`, nombre, tipoDoc: menor || i % 3 !== 0 ? "TI" : "CC", numDoc: String(1116786e3 + i * 37), fechaNac: `${anio}-${String(i % 12 + 1).padStart(2, "0")}-${String(i % 27 + 1).padStart(2, "0")}`, sexo: i % 2 ? "Mujer" : "Hombre" });
+        }
+        out.sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).forEach((d, k) => DEPORTISTAS.push({ ...d, id: `DEP-R${String(k + 1).padStart(3, "0")}`, deporte: "Voleibol", modalidad: "Mini Voleibol", correo: "", clubId: null, estado: "autodeclarado", registradoPor: "TER:Arauca/Arauca", origen: "organismo", ubicacion: { depto: "ARAUCA", ciudad: "ARAUCA" } }));
+      })();
       SEED_ORGANISMOS = [
         ...COMITES,
         ...FEDERACIONES_COC,
@@ -568,7 +586,7 @@
       ];
       STORE_PREFIX = "naowee-organismos-";
       SEED_FLAG = STORE_PREFIX + "demo-seeded";
-      SEED_VERSION = "0.6.4";
+      SEED_VERSION = "0.7.0";
       esDeportista = (d) => d && d.esDeportista !== false;
       MOTIVO_CANCELADO = { comite: "Comit\xE9 cancelado", federacion: "Federaci\xF3n cancelada", liga: "Liga cancelada", club: "Club cancelado" };
       _todayISO = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
@@ -589,7 +607,7 @@
   function can(role3, accion, recurso) {
     const fila = PERMS[recurso];
     if (!fila) return false;
-    const concedidas = fila[role3] || "";
+    const concedidas = fila[permRol(role3)] || "";
     return concedidas.includes(accion);
   }
   function contextoDe(role3) {
@@ -622,6 +640,7 @@
     return role3 in SCOPE ? SCOPE[role3] : null;
   }
   function territorioDe(role3) {
+    if (role3 === "MUNICIPAL") return { ...TER_MUNICIPAL };
     if (role3 !== "TERRITORIAL") return null;
     let mun = null;
     try {
@@ -646,7 +665,7 @@
   function isGlobalScope(role3) {
     return scopeFor(role3) === null && (role3 === "MINDEPORTE" || role3 === "MINISTRO");
   }
-  var ACCIONES, RECURSOS, PERMS, SCOPE, TIPO_DE_ROL, CTX_KEY, TER_DEFAULT;
+  var ACCIONES, RECURSOS, PERMS, permRol, SCOPE, TIPO_DE_ROL, CTX_KEY, TER_DEFAULT, TER_MUNICIPAL;
   var init_permissions = __esm({
     "shared/permissions.js"() {
       init_organismos_data();
@@ -784,6 +803,7 @@
           MINISTRO: "R"
         }
       };
+      permRol = (role3) => role3 === "MUNICIPAL" ? "TERRITORIAL" : role3;
       SCOPE = {
         MINDEPORTE: null,
         COMITE: "COC",
@@ -797,6 +817,7 @@
       TIPO_DE_ROL = { COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club" };
       CTX_KEY = "naowee-organismos-ctx-";
       TER_DEFAULT = { depto: "Valle del Cauca" };
+      TER_MUNICIPAL = { depto: "Arauca", municipio: "Arauca" };
     }
   });
 
@@ -805,6 +826,7 @@
     return ICONS[name] || "";
   }
   function nivelesForRole(code) {
+    if (code === "MUNICIPAL") return [{ id: "club", label: "Clubes" }];
     const nivel = code === "TERRITORIAL" && (territorioDe(code) || {}).municipio ? "liga" : NIVEL_PROPIO[code];
     const propio = NIVEL_JERARQUIA_IDX(nivel);
     return NIVELES_JERARQUIA.slice(propio + 1).map(([n, label]) => ({ id: n, label }));
@@ -841,6 +863,7 @@
     if (organismoNoActivo(code)) return "organismo-detalle.html";
     if (code === "CLUB") return "bandeja.html";
     if (code === "REVISOR_DOC") return "documentos.html";
+    if (code === "MUNICIPAL") return "perfil.html";
     if (code === "DEPORTISTA") return "perfil.html";
     if (code === "PERSONA") return "perfil.html";
     return "jerarquia.html";
@@ -1198,7 +1221,7 @@
     });
   }
   function perfilesDemoHtml(actual) {
-    const codes = ["MINDEPORTE", "MINISTRO", "TERRITORIAL", "COMITE", "FEDERACION", "LIGA", "CLUB", "DEPORTISTA", ...esLocal() ? ["PERSONA"] : []];
+    const codes = ["MINDEPORTE", "MINISTRO", "TERRITORIAL", "MUNICIPAL", "COMITE", "FEDERACION", "LIGA", "CLUB", "DEPORTISTA", ...esLocal() ? ["PERSONA"] : []];
     return `<div class="profile-dd__sep"></div>
     <div class="profile-dd__demo"><span class="naowee-badge naowee-badge--caution naowee-badge--quiet naowee-badge--small">Solo demo</span> Cambiar de perfil</div>
     ${codes.map((c) => {
@@ -1537,6 +1560,20 @@
           short: "Consulta los organismos y deportistas de su territorio y registra deportistas autodeclarados",
           group: "Territorio"
         },
+        /* v1.11.0 · encargado municipal: el mismo rol territorial anclado a un municipio (en la demo, Arauca).
+           Tiene «Mi perfil»; el departamento de su formulario de registro viene asignado y bloqueado. */
+        MUNICIPAL: {
+          code: "MUNICIPAL",
+          label: "Encargado municipal",
+          userName: "Jose Mar\xEDa Suarez Arias",
+          userEmail: "cpabuena+mun1@naowee.com",
+          userDoc: "CC 7.541.284",
+          org: "Arauca (Arauca)",
+          avatar: "JS",
+          color: "#b45309",
+          short: "Consulta los clubes y deportistas de su municipio y registra deportistas autodeclarados",
+          group: "Territorio"
+        },
         /* v1.6.0 · perfil multi-rol: una persona con varias facetas
            (deportista + tutora legal + personal de apoyo) en un solo perfil. */
         PERSONA: {
@@ -1554,10 +1591,10 @@
       };
       NIVELES_JERARQUIA = [["comite", "Comit\xE9s"], ["federacion", "Federaciones"], ["liga", "Ligas"], ["club", "Clubes"], ["deportista", "Deportistas"]];
       NIVEL_JERARQUIA_IDX = (n) => NIVELES_JERARQUIA.findIndex(([x]) => x === n);
-      NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club", DEPORTISTA: "deportista", TERRITORIAL: "federacion" };
+      NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club", DEPORTISTA: "deportista", TERRITORIAL: "federacion", MUNICIPAL: "liga" };
       jerarquiaItems = (code) => {
         const hijos = nivelesForRole(code);
-        if (hijos.length === 1) return [];
+        if (hijos.length === 1 && code !== "MUNICIPAL") return [];
         return [
           { id: "jerarquia", label: "Jerarqu\xEDa SND", icon: "sitemap", route: "jerarquia.html" },
           ...hijos.map(({ id: id2, label }) => ({ id: `jerarquia-${id2}`, label, icon: "level", route: `jerarquia.html?nivel=${id2}`, child: true }))
@@ -1638,6 +1675,12 @@
             { id: "deportistas", label: "Deportistas", icon: "users", route: "deportistas.html" }
           ] }
         ],
+        MUNICIPAL: [
+          { section: null, items: [{ id: "perfil", label: "Mi perfil", icon: "user", route: "perfil.html?persona=DEP-032" }, ...jerarquiaItems("MUNICIPAL")] },
+          { section: "MI TERRITORIO", items: [
+            { id: "deportistas", label: "Deportistas", icon: "users", route: "deportistas.html" }
+          ] }
+        ],
         TERRITORIAL: [
           { section: null, items: jerarquiaItems("TERRITORIAL") },
           { section: "MI TERRITORIO", items: [
@@ -1715,7 +1758,7 @@
       esLocal = () => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
       ROLE_GROUPS = [
         { label: "Rector\xEDa", codes: ["MINDEPORTE", "MINISTRO"] },
-        { label: "Territorio", codes: ["TERRITORIAL"] },
+        { label: "Territorio", codes: ["TERRITORIAL", "MUNICIPAL"] },
         { label: "Cabezas de sector", codes: ["COMITE"] },
         { label: "Organismos", codes: ["FEDERACION", "LIGA", "CLUB"] },
         { label: "Personas", codes: ["DEPORTISTA", "PERSONA"] }

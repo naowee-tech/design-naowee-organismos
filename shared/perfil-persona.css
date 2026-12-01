@@ -629,3 +629,7 @@
 .mp-empty-mini { padding: 40px 24px; text-align: center; display: flex; flex-direction: column; gap: 4px; color: var(--c-sub); }
 .mp-empty-mini strong { color: var(--c-text); font-size: 15px; }
 @media (max-width: 640px) { .mp-tl li { grid-template-columns: 28px minmax(0, 1fr); } .mp-tl__who { grid-column: 2; justify-content: flex-start; text-align: left; } .mp-tl { padding: 16px; } }
+
+/* Encargado municipal: los datos van en 3 columnas, como en la plataforma publicada. */
+.mp-layout--tres .mp-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .mp-layout--tres .mp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -20,7 +20,7 @@
    render(); las notas para devs se montan después de cada render.
    ═══════════════════════════════════════════════════════════════ */
 import { mountDevnotes } from './devnotes.js?v=1.7.0';
-import { scopeFor, territorioDe } from './permissions.js';
+import { scopeFor, territorioDe, TER_MUNICIPAL } from './permissions.js';
 import {
   getOrganismo, subtreeOf, getDeportista, afiliacionesDe, menoresDe, edadDe, ancestorsOf, allSolicitudes,
   crearSolicitud, retirarAfiliacion, crearSolicitudRetiro, retiroPendienteDe, cancelarRetiro, resolverAfiliacion,
@@ -71,6 +71,7 @@ export function resolveViewer() {
   if (q.get('modo') === 'consulta' || role === 'MINDEPORTE') { kind = 'admin'; shellRole = 'MINDEPORTE'; }
   else if (role === 'DEPORTISTA') { kind = 'own'; shellRole = 'DEPORTISTA'; }
   else if (role === 'REVISOR_DOC') { kind = 'own'; shellRole = 'REVISOR_DOC'; }
+  else if (role === 'MUNICIPAL') { kind = 'own'; shellRole = 'MUNICIPAL'; }   // v1.11.0: su propio perfil (datos personales)
   else if (role === 'TERRITORIAL') { kind = 'org'; shellRole = 'TERRITORIAL'; }
   else if (role === 'MINISTRO') { kind = 'org'; shellRole = 'MINISTRO'; }   // consulta de todo el SND, sin acciones (P-01)
   else if (ORG_ROLES.includes(role)) { kind = 'org'; shellRole = role; }
@@ -87,7 +88,7 @@ const LAURA = 'DEP-022';
 const PERSONA_ID = (() => {
   const q = qs(); const id = q.get('persona');
   if (id && id !== 'laura' && id !== 'ajena' && getDeportista(id)) return id;
-  return q.get('role') === 'DEPORTISTA' ? 'DEP-001' : LAURA;
+  return q.get('role') === 'DEPORTISTA' ? 'DEP-001' : q.get('role') === 'MUNICIPAL' ? 'DEP-032' : LAURA;
 })();
 const DEP = getDeportista(PERSONA_ID);
 const DET = (() => { try { return buildDeportistaDetalle(DEP); } catch (_) { return null; } })();
@@ -106,6 +107,8 @@ const P = PERSONA_ID === LAURA ? {
 };
 /* Usuario interno invitado al organismo (p. ej. Revisor de documentos): su perfil trae solo lo que pide el formulario de invitación. */
 const INTERNO = !!DEP.usuarioInterno;
+/* v1.11.0 · Encargado municipal: su propio perfil, sin menú lateral y con los datos que aún no completó en «—» (como en la plataforma). */
+const MUNI = qs().get('role') === 'MUNICIPAL' && DEP.rolInterno === 'Encargado municipal';
 const TUTOR = DEP.tutorId ? getDeportista(DEP.tutorId) : null;   // si la persona es un menor
 const ALL_ROLES = ['deportista', 'tutor', 'apoyo'];
 const ROLE = {
@@ -147,6 +150,14 @@ if (PERSONA_ID !== LAURA && DET) {
     'Teléfono de emergencia': DET.contacto.emergenciaTel, 'Relación con contacto de emergencia': TUTOR ? 'Tutor legal' : 'Familiar', 'Protección menores': TUTOR ? 'Tutor legal registrado' : 'No aplica'
   };
   TABS.forEach((t) => t.fields.forEach((f) => { if (f[0] in VAL) f[1] = VAL[f[0]]; else f[1] = '—'; }));
+}
+if (MUNI) {
+  Object.assign(P, { ini: 'JS', edad: '', depto: TER_MUNICIPAL.depto, muni: TER_MUNICIPAL.municipio });
+  const completo = ['Nombre', 'Segundo nombre', 'Apellido', 'Segundo apellido', 'Tipo de documento', 'Correo electrónico'];
+  TABS.forEach((t) => t.fields.forEach((f) => {
+    if (f[0] === 'Número de documento') f[1] = DEP.numDoc;
+    else if (!completo.includes(f[0])) f[1] = '—';
+  }));
 }
 const TRAY = [
   { yr: 2025, ev: 'Juegos Nacionales', prueba: '500 m', fase: 'Final', pos: '2.º', marca: '43,812 s', medal: 'silver', cyc: true },
@@ -333,9 +344,9 @@ function render() {
   root.innerHTML = `
     ${renderTop()}
     ${renderHeader()}
-    <div class="mp-layout${INTERNO ? ' mp-layout--solo' : ''}">
-      ${INTERNO ? '' : renderNav(secs)}
-      ${INTERNO ? '' : renderPicker(secs)}
+    <div class="mp-layout${INTERNO || MUNI ? ' mp-layout--solo' : ''}${MUNI ? ' mp-layout--tres' : ''}">
+      ${INTERNO || MUNI ? '' : renderNav(secs)}
+      ${INTERNO || MUNI ? '' : renderPicker(secs)}
       <div class="mp-content" id="mpContent">${state.section === 'perfil' ? renderPendientes() : ''}${renderSection(state.section)}</div>
     </div>`;
   bind();
@@ -395,7 +406,7 @@ function renderHeader() {
         <div class="mp-ava" aria-hidden="true">${P.ini}</div>
         <div class="mp-hid">
           <h1 id="mpName">${P.nombre}</h1>
-          <p class="mp-doc">${INTERNO ? esc(DEP.rolInterno || '') : `${P.doc} · ${P.edad}`}</p>
+          <p class="mp-doc">${INTERNO ? esc(DEP.rolInterno || '') : `${P.doc}${P.edad ? ' · ' + P.edad : ''}`}</p>
           ${own ? `<div class="mp-hid__note">${devnote('barOwn')}</div>` : ''}
           <ul class="mp-roles" aria-label="Roles de la persona">${chips}
             ${own && !TUTOR && !INTERNO ? `<li><button class="mp-addrole" type="button" data-addrole>${ic('plus', 'sm')}Agregar rol</button></li>` : ''}</ul>

@@ -117,6 +117,15 @@ export const ROLES = {
     color: '#b45309', short: 'Consulta los organismos y deportistas de su territorio y registra deportistas autodeclarados',
     group: 'Territorio'
   },
+  /* v1.11.0 · encargado municipal: el mismo rol territorial anclado a un municipio (en la demo, Arauca).
+     Tiene «Mi perfil»; el departamento de su formulario de registro viene asignado y bloqueado. */
+  MUNICIPAL: {
+    code: 'MUNICIPAL', label: 'Encargado municipal',
+    userName: 'Jose María Suarez Arias', userEmail: 'cpabuena+mun1@naowee.com',
+    userDoc: 'CC 7.541.284', org: 'Arauca (Arauca)', avatar: 'JS',
+    color: '#b45309', short: 'Consulta los clubes y deportistas de su municipio y registra deportistas autodeclarados',
+    group: 'Territorio'
+  },
   /* v1.6.0 · perfil multi-rol: una persona con varias facetas
      (deportista + tutora legal + personal de apoyo) en un solo perfil. */
   PERSONA: {
@@ -136,8 +145,9 @@ export const ROLES = {
 const NIVELES_JERARQUIA = [['comite', 'Comités'], ['federacion', 'Federaciones'], ['liga', 'Ligas'], ['club', 'Clubes'], ['deportista', 'Deportistas']];
 /* Cada rol ve los niveles que tiene debajo (Mindeporte, todos); nunca a sí mismo ni a sus ancestros. */
 const NIVEL_JERARQUIA_IDX = (n) => NIVELES_JERARQUIA.findIndex(([x]) => x === n);
-const NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: 'comite', FEDERACION: 'federacion', LIGA: 'liga', CLUB: 'club', DEPORTISTA: 'deportista', TERRITORIAL: 'federacion' };
+const NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: 'comite', FEDERACION: 'federacion', LIGA: 'liga', CLUB: 'club', DEPORTISTA: 'deportista', TERRITORIAL: 'federacion', MUNICIPAL: 'liga' };
 export function nivelesForRole(code) {
+  if (code === 'MUNICIPAL') return [{ id: 'club', label: 'Clubes' }];   // el municipio no tiene ligas: solo ve sus clubes
   /* El encargado municipal no tiene ligas en su territorio: sus niveles empiezan en clubes. */
   const nivel = code === 'TERRITORIAL' && (territorioDe(code) || {}).municipio ? 'liga' : NIVEL_PROPIO[code];
   const propio = NIVEL_JERARQUIA_IDX(nivel);
@@ -146,7 +156,7 @@ export function nivelesForRole(code) {
 const jerarquiaItems = (code) => {
   const hijos = nivelesForRole(code);
   // Con un solo nivel debajo (club → deportistas) no hay jerarquía que explorar: sin entrada (SUV DC-036/038)
-  if (hijos.length === 1) return [];
+  if (hijos.length === 1 && code !== 'MUNICIPAL') return [];
   return [
     { id: 'jerarquia', label: 'Jerarquía SND', icon: 'sitemap', route: 'jerarquia.html' },
     ...hijos.map(({ id, label }) => ({ id: `jerarquia-${id}`, label, icon: 'level', route: `jerarquia.html?nivel=${id}`, child: true }))
@@ -225,6 +235,12 @@ const MENU_BY_ROLE = {
   MINISTRO: [
     { section: null,          items: jerarquiaItems('MINISTRO') },
     { section: 'CONSULTA',    items: [
+        { id: 'deportistas', label: 'Deportistas', icon: 'users', route: 'deportistas.html' }
+    ] }
+  ],
+  MUNICIPAL: [
+    { section: null,          items: [{ id: 'perfil', label: 'Mi perfil', icon: 'user', route: 'perfil.html?persona=DEP-032' }, ...jerarquiaItems('MUNICIPAL')] },
+    { section: 'MI TERRITORIO', items: [
         { id: 'deportistas', label: 'Deportistas', icon: 'users', route: 'deportistas.html' }
     ] }
   ],
@@ -318,6 +334,7 @@ export function homeForRole(code) {
   if (organismoNoActivo(code)) return 'organismo-detalle.html';   // sin ?id = mi organismo
   if (code === 'CLUB') return 'bandeja.html';
   if (code === 'REVISOR_DOC') return 'documentos.html';
+  if (code === 'MUNICIPAL') return 'perfil.html';
   if (code === 'DEPORTISTA') return 'perfil.html';
   if (code === 'PERSONA') return 'perfil.html';
   return 'jerarquia.html';
@@ -687,7 +704,7 @@ function mountContexto(role) {
    panel «Recorrido por HU»). Mismas personas que el switcher; limpia persona y contexto. */
 const HOME_DEMO = { CLUB: 'bandeja.html', DEPORTISTA: 'perfil.html', PERSONA: 'perfil.html' };
 function perfilesDemoHtml(actual) {
-  const codes = ['MINDEPORTE', 'MINISTRO', 'TERRITORIAL', 'COMITE', 'FEDERACION', 'LIGA', 'CLUB', 'DEPORTISTA', ...(esLocal() ? ['PERSONA'] : [])];
+  const codes = ['MINDEPORTE', 'MINISTRO', 'TERRITORIAL', 'MUNICIPAL', 'COMITE', 'FEDERACION', 'LIGA', 'CLUB', 'DEPORTISTA', ...(esLocal() ? ['PERSONA'] : [])];
   return `<div class="profile-dd__sep"></div>
     <div class="profile-dd__demo"><span class="naowee-badge naowee-badge--caution naowee-badge--quiet naowee-badge--small">Solo demo</span> Cambiar de perfil</div>
     ${codes.map((c) => { const r = ROLES[c]; const def = ROLE_DEFAULT[c] || r;
@@ -749,7 +766,7 @@ export function getDemoMode() {
 export const esLocal = () => location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const ROLE_GROUPS = [
   { label: 'Rectoría',          codes: ['MINDEPORTE', 'MINISTRO'] },
-  { label: 'Territorio',        codes: ['TERRITORIAL'] },
+  { label: 'Territorio',        codes: ['TERRITORIAL', 'MUNICIPAL'] },
   { label: 'Cabezas de sector', codes: ['COMITE'] },
   { label: 'Organismos',        codes: ['FEDERACION', 'LIGA', 'CLUB'] },
   { label: 'Personas',          codes: ['DEPORTISTA', 'PERSONA'] }

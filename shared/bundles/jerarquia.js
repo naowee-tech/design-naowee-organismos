@@ -100,7 +100,9 @@
     { id: "LIG-005", tipo: "liga", nombre: "Liga de F\xFAtbol de Antioquia", nit: "805010005-5", sector: "Ol\xEDmpico", deporte: "F\xFAtbol", parentId: "FED-026", estado: "Preinscrito", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000305", nombre: "Mariana", apellido: "Ospina Cano", correo: "direccion@ligafutbolant.demo.co" }, ubicacion: { depto: "Antioquia", ciudad: "Medell\xEDn", zona: "Urbana", direccion: "Cra. 74 # 48-10" }, contacto: { telefono: "6044050505", correo: "contacto@ligafutbolant.demo.co" }, fechaRegistro: "2026-06-01" },
     { id: "LIG-006", tipo: "liga", nombre: "Liga de Nataci\xF3n del Valle", nit: "805010006-6", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", parentId: "FED-038", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000306", nombre: "Diego", apellido: "Ospina Mar\xEDn", correo: "direccion@liganatacionvalle.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Cali", zona: "Urbana", direccion: "Calle 5 # 42-40 Complejo Acu\xE1tico" }, contacto: { telefono: "6024060606", correo: "contacto@liganatacionvalle.demo.co" }, fechaRegistro: "2026-02-28" },
     { id: "LIG-007", tipo: "liga", nombre: "Liga de Ciclismo de Antioquia", nit: "805010007-7", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Rechazado", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000307", nombre: "Juli\xE1n", apellido: "C\xE1rdenas V\xE9lez", correo: "direccion@ligaciclismoant.demo.co" }, ubicacion: { depto: "Antioquia", ciudad: "Medell\xEDn", zona: "Urbana", direccion: "Vel\xF3dromo Mart\xEDn Emilio Cochise Rodr\xEDguez" }, contacto: { telefono: "6044070707", correo: "contacto@ligaciclismoant.demo.co" }, fechaRegistro: "2026-04-11" },
-    { id: "LIG-008", tipo: "liga", nombre: "Liga de Ciclismo de Bogot\xE1", nit: "805010008-8", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Suspendido", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000308", nombre: "Natalia", apellido: "Pe\xF1a Rojas", correo: "direccion@ligaciclismobogota.demo.co" }, ubicacion: { depto: "Cundinamarca", ciudad: "Bogot\xE1", zona: "Urbana", direccion: "Cra. 60 # 57-00 Unidad Deportiva El Salitre" }, contacto: { telefono: "6014080808", correo: "contacto@ligaciclismobogota.demo.co" }, fechaRegistro: "2026-01-30" }
+    { id: "LIG-008", tipo: "liga", nombre: "Liga de Ciclismo de Bogot\xE1", nit: "805010008-8", sector: "Ol\xEDmpico", deporte: "Ciclismo", parentId: "FED-016", estado: "Suspendido", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000308", nombre: "Natalia", apellido: "Pe\xF1a Rojas", correo: "direccion@ligaciclismobogota.demo.co" }, ubicacion: { depto: "Cundinamarca", ciudad: "Bogot\xE1", zona: "Urbana", direccion: "Cra. 60 # 57-00 Unidad Deportiva El Salitre" }, contacto: { telefono: "6014080808", correo: "contacto@ligaciclismobogota.demo.co" }, fechaRegistro: "2026-01-30" },
+    /* v1.11.0 · encargado municipal (Arauca): su territorio tiene un club activo. */
+    { id: "LIG-009", tipo: "liga", nombre: "Liga de Voleibol de Arauca", nit: "805010009-9", sector: "Ol\xEDmpico", deporte: "Voleibol", parentId: "FED-055", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000309", nombre: "Ximena", apellido: "Rangel Duarte", correo: "direccion@ligavoleiaraucana.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Calle 20 # 21-30" }, contacto: { telefono: "6078851009", correo: "contacto@ligavoleiaraucana.demo.co" }, fechaRegistro: "2026-02-10" }
   ];
   var CLUBES = [
     { id: "CLU-001", tipo: "club", nombre: "Club Pat\xEDn Cali", nit: "805020001-1", sector: "Ol\xEDmpico", deporte: "Patinaje", tipoClub: "profesional", parentId: "LIG-001", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000401", nombre: "\xD3scar", apellido: "Cardona", correo: "admin@clubpatincali.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Cali", zona: "Urbana", direccion: "Cra. 39 # 5-20 Barrio San Fernando" }, contacto: { telefono: "6025010101", correo: "contacto@clubpatincali.demo.co" }, fechaRegistro: "2026-04-02" },
@@ -116,7 +118,9 @@
     /* Devuelto a corrección por la Liga del Valle (ciclo del organismo, Fase 1). */
     { id: "CLU-012", tipo: "club", nombre: "Club Halcones de Tulu\xE1", nit: "805020012-3", sector: "Ol\xEDmpico", deporte: "Patinaje", tipoClub: "promotor", parentId: "LIG-001", estado: "En correcci\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000412", nombre: "Mauricio", apellido: "Gil Restrepo", correo: "admin@halconestulua.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Tulu\xE1", zona: "Urbana", direccion: "Cra. 26 # 30-12" }, contacto: { telefono: "6022240012", correo: "contacto@halconestulua.demo.co" }, fechaRegistro: "2026-09-20" },
     /* Bandeja de la segunda liga de Sandra Mejía (selector de contexto, P-15). */
-    { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" }
+    { id: "CLU-011", tipo: "club", nombre: "Club Delfines de Buga", nit: "805020011-1", sector: "Ol\xEDmpico", deporte: "Nataci\xF3n", tipoClub: "promotor", parentId: "LIG-006", estado: "En revisi\xF3n", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000411", nombre: "Lorena", apellido: "Gil Ocampo", correo: "admin@delfinesbuga.demo.co" }, ubicacion: { depto: "Valle del Cauca", ciudad: "Buga", zona: "Urbana", direccion: "Calle 4 # 14-30" }, contacto: { telefono: "6022360011", correo: "contacto@delfinesbuga.demo.co" }, fechaRegistro: "2026-09-28" },
+    /* v1.11.0 · el club del territorio del encargado municipal (Arauca). */
+    { id: "CLU-013", tipo: "club", nombre: "Club Uno", nit: "437343434", sector: "Ol\xEDmpico", deporte: "Voleibol", modalidad: "Mini Voleibol", tipoClub: "promotor", parentId: "LIG-009", estado: "Activo", ficticio: true, repLegal: { tipoDoc: "CC", numDoc: "10000413", nombre: "Heriberto", apellido: "Sandoval P\xE9rez", correo: "admin@cluburno.demo.co" }, ubicacion: { depto: "Arauca", ciudad: "Arauca", zona: "Urbana", direccion: "Carrera 22 # 19-15" }, contacto: { telefono: "6078852013", correo: "contacto@cluburno.demo.co" }, fechaRegistro: "2026-03-02" }
   ];
   var DEPORTISTAS = [
     { id: "DEP-001", nombre: "Valentina Ortiz", tipoDoc: "CC", numDoc: "1144556778", deporte: "Patinaje", modalidad: "Carreras", correo: "valentina.ortiz@correo.demo.co", clubId: "CLU-001", estado: "vinculado" },
@@ -157,6 +161,20 @@
     /* v1.10.0 · menor cuyo documento de parentesco espera al club (lo siembra seedAfiliacionesDemo). */
     { id: "DEP-025", nombre: "Mateo G\xF3mez", tipoDoc: "TI", numDoc: "1098765003", deporte: "Patinaje", modalidad: "Carreras", correo: "", fechaNac: "2015-09-04", sexo: "Hombre", tutorId: "DEP-022", parentesco: "Padre/Madre", clubId: null, estado: "autodeclarado" }
   ];
+  DEPORTISTAS.push({ id: "DEP-032", nombre: "Jose Mar\xEDa Suarez Arias", tipoDoc: "CC", numDoc: "7541284", deporte: "Voleibol", modalidad: "", correo: "cpabuena+mun1@naowee.com", esDeportista: false, rolInterno: "Encargado municipal", clubId: null, estado: "autodeclarado" });
+  (function sembrarArauca() {
+    const NOM = ["adrian", "alvaro", "anderson", "andrea", "angie", "brayan", "camila", "daniela", "david", "diego", "dilan", "duvan", "edison", "erika", "fabian", "gisela", "hector", "ingrid", "jhon", "karen", "laura", "luis", "maria", "nicolas", "paola"];
+    const NOM2 = ["ariel", "francisco", "rosbiro", "santiago", "nayaraxi", "jose", "camilo", "andres", "yuliana", "stiven"];
+    const AP = ["farfan", "martinez", "gaviria", "hidalgo", "nieves", "dajil", "rodriguez", "sanchez", "torres", "vargas", "rincon", "ochoa"];
+    const AP2 = ["filomena", "medina", "ria\xF1o", "hernandez", "villafa\xF1ez", "villegas", "perez", "castro", "mejia", "bonilla"];
+    const out = [{ id: "DEP-R000", nombre: "aaas asas", tipoDoc: "TI", numDoc: "1116700001", fechaNac: "2010-03-12", sexo: "Mujer" }];
+    for (let i = 1; i < 100; i++) {
+      const nombre = [NOM[i * 7 % NOM.length], NOM2[i * 3 % NOM2.length], AP[i * 5 % AP.length], AP2[i * 11 % AP2.length]].join(" ");
+      const menor = i % 9 === 0, anio = menor ? 2010 + i % 2 : 2008 - (i % 3 === 0 ? 1 : 0);
+      out.push({ id: `DEP-R${String(i).padStart(3, "0")}`, nombre, tipoDoc: menor || i % 3 !== 0 ? "TI" : "CC", numDoc: String(1116786e3 + i * 37), fechaNac: `${anio}-${String(i % 12 + 1).padStart(2, "0")}-${String(i % 27 + 1).padStart(2, "0")}`, sexo: i % 2 ? "Mujer" : "Hombre" });
+    }
+    out.sort((a, b) => a.nombre.localeCompare(b.nombre, "es")).forEach((d, k) => DEPORTISTAS.push({ ...d, id: `DEP-R${String(k + 1).padStart(3, "0")}`, deporte: "Voleibol", modalidad: "Mini Voleibol", correo: "", clubId: null, estado: "autodeclarado", registradoPor: "TER:Arauca/Arauca", origen: "organismo", ubicacion: { depto: "ARAUCA", ciudad: "ARAUCA" } }));
+  })();
   var SEED_ORGANISMOS = [
     ...COMITES,
     ...FEDERACIONES_COC,
@@ -222,7 +240,7 @@
   }
   var STORE_PREFIX = "naowee-organismos-";
   var SEED_FLAG = STORE_PREFIX + "demo-seeded";
-  var SEED_VERSION = "0.6.4";
+  var SEED_VERSION = "0.7.0";
   function readStore(key, fallback = null) {
     try {
       const raw = sessionStorage.getItem(STORE_PREFIX + key);
@@ -518,7 +536,9 @@
     return role2 in SCOPE ? SCOPE[role2] : null;
   }
   var TER_DEFAULT = { depto: "Valle del Cauca" };
+  var TER_MUNICIPAL = { depto: "Arauca", municipio: "Arauca" };
   function territorioDe(role2) {
+    if (role2 === "MUNICIPAL") return { ...TER_MUNICIPAL };
     if (role2 !== "TERRITORIAL") return null;
     let mun = null;
     try {
@@ -687,6 +707,20 @@
       short: "Consulta los organismos y deportistas de su territorio y registra deportistas autodeclarados",
       group: "Territorio"
     },
+    /* v1.11.0 · encargado municipal: el mismo rol territorial anclado a un municipio (en la demo, Arauca).
+       Tiene «Mi perfil»; el departamento de su formulario de registro viene asignado y bloqueado. */
+    MUNICIPAL: {
+      code: "MUNICIPAL",
+      label: "Encargado municipal",
+      userName: "Jose Mar\xEDa Suarez Arias",
+      userEmail: "cpabuena+mun1@naowee.com",
+      userDoc: "CC 7.541.284",
+      org: "Arauca (Arauca)",
+      avatar: "JS",
+      color: "#b45309",
+      short: "Consulta los clubes y deportistas de su municipio y registra deportistas autodeclarados",
+      group: "Territorio"
+    },
     /* v1.6.0 · perfil multi-rol: una persona con varias facetas
        (deportista + tutora legal + personal de apoyo) en un solo perfil. */
     PERSONA: {
@@ -704,15 +738,16 @@
   };
   var NIVELES_JERARQUIA = [["comite", "Comit\xE9s"], ["federacion", "Federaciones"], ["liga", "Ligas"], ["club", "Clubes"], ["deportista", "Deportistas"]];
   var NIVEL_JERARQUIA_IDX = (n) => NIVELES_JERARQUIA.findIndex(([x]) => x === n);
-  var NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club", DEPORTISTA: "deportista", TERRITORIAL: "federacion" };
+  var NIVEL_PROPIO = { MINDEPORTE: null, MINISTRO: null, COMITE: "comite", FEDERACION: "federacion", LIGA: "liga", CLUB: "club", DEPORTISTA: "deportista", TERRITORIAL: "federacion", MUNICIPAL: "liga" };
   function nivelesForRole(code) {
+    if (code === "MUNICIPAL") return [{ id: "club", label: "Clubes" }];
     const nivel2 = code === "TERRITORIAL" && (territorioDe(code) || {}).municipio ? "liga" : NIVEL_PROPIO[code];
     const propio = NIVEL_JERARQUIA_IDX(nivel2);
     return NIVELES_JERARQUIA.slice(propio + 1).map(([n, label]) => ({ id: n, label }));
   }
   var jerarquiaItems = (code) => {
     const hijos = nivelesForRole(code);
-    if (hijos.length === 1) return [];
+    if (hijos.length === 1 && code !== "MUNICIPAL") return [];
     return [
       { id: "jerarquia", label: "Jerarqu\xEDa SND", icon: "sitemap", route: "jerarquia.html" },
       ...hijos.map(({ id, label }) => ({ id: `jerarquia-${id}`, label, icon: "level", route: `jerarquia.html?nivel=${id}`, child: true }))
@@ -790,6 +825,12 @@
     MINISTRO: [
       { section: null, items: jerarquiaItems("MINISTRO") },
       { section: "CONSULTA", items: [
+        { id: "deportistas", label: "Deportistas", icon: "users", route: "deportistas.html" }
+      ] }
+    ],
+    MUNICIPAL: [
+      { section: null, items: [{ id: "perfil", label: "Mi perfil", icon: "user", route: "perfil.html?persona=DEP-032" }, ...jerarquiaItems("MUNICIPAL")] },
+      { section: "MI TERRITORIO", items: [
         { id: "deportistas", label: "Deportistas", icon: "users", route: "deportistas.html" }
       ] }
     ],
@@ -877,6 +918,7 @@
     if (organismoNoActivo(code)) return "organismo-detalle.html";
     if (code === "CLUB") return "bandeja.html";
     if (code === "REVISOR_DOC") return "documentos.html";
+    if (code === "MUNICIPAL") return "perfil.html";
     if (code === "DEPORTISTA") return "perfil.html";
     if (code === "PERSONA") return "perfil.html";
     return "jerarquia.html";
@@ -1254,7 +1296,7 @@
   }
   var HOME_DEMO = { CLUB: "bandeja.html", DEPORTISTA: "perfil.html", PERSONA: "perfil.html" };
   function perfilesDemoHtml(actual) {
-    const codes = ["MINDEPORTE", "MINISTRO", "TERRITORIAL", "COMITE", "FEDERACION", "LIGA", "CLUB", "DEPORTISTA", ...esLocal() ? ["PERSONA"] : []];
+    const codes = ["MINDEPORTE", "MINISTRO", "TERRITORIAL", "MUNICIPAL", "COMITE", "FEDERACION", "LIGA", "CLUB", "DEPORTISTA", ...esLocal() ? ["PERSONA"] : []];
     return `<div class="profile-dd__sep"></div>
     <div class="profile-dd__demo"><span class="naowee-badge naowee-badge--caution naowee-badge--quiet naowee-badge--small">Solo demo</span> Cambiar de perfil</div>
     ${codes.map((c) => {
@@ -1319,7 +1361,7 @@
   var esLocal = () => location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var ROLE_GROUPS = [
     { label: "Rector\xEDa", codes: ["MINDEPORTE", "MINISTRO"] },
-    { label: "Territorio", codes: ["TERRITORIAL"] },
+    { label: "Territorio", codes: ["TERRITORIAL", "MUNICIPAL"] },
     { label: "Cabezas de sector", codes: ["COMITE"] },
     { label: "Organismos", codes: ["FEDERACION", "LIGA", "CLUB"] },
     { label: "Personas", codes: ["DEPORTISTA", "PERSONA"] }
@@ -1476,12 +1518,85 @@
     });
   }
 
+  // shared/municipal.js
+  var esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var norm = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  var svg = (b, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  var IC = {
+    search: svg('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>'),
+    eye: svg('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),
+    flag: svg('<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>'),
+    shield: svg('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/>'),
+    chl: svg('<polyline points="15 18 9 12 15 6"/>', 2),
+    chr: svg('<polyline points="9 18 15 12 9 6"/>', 2)
+  };
+  var territorio = () => `${TER_MUNICIPAL.depto} \xB7 ${TER_MUNICIPAL.municipio}`.toUpperCase();
+  var ubic = (u) => u ? `${u.depto} \xB7 ${u.ciudad}`.toUpperCase() : "\u2014";
+  function pager(page, total) {
+    return `<div class="mn-pg">P\xE1gina <input value="${page}" aria-label="P\xE1gina actual" readonly> de <b>${total}</b>
+    <span class="mn-pg__b"><button type="button" data-pg="-1" aria-label="Anterior"${page <= 1 ? " disabled" : ""}>${IC.chl}</button><button type="button" data-pg="1" aria-label="Siguiente"${page >= total ? " disabled" : ""}>${IC.chr}</button></span></div>`;
+  }
+  function montarJerarquiaMunicipal({ detailUrl: detailUrl2 }) {
+    const inner = document.querySelector(".page-inner");
+    if (!inner) return;
+    [...inner.children].forEach((el) => {
+      el.style.display = "none";
+    });
+    const sec = document.createElement("div");
+    sec.className = "mn-view";
+    inner.appendChild(sec);
+    const clubes = organismosDeTerritorio(TER_MUNICIPAL).filter((o) => o.tipo === "club");
+    const ligas = 0;
+    const PAGE = 10;
+    let q = "", page = 1;
+    const nDep = (c) => deportistasDeTerritorio(TER_MUNICIPAL).filter((d) => d.clubIds.includes(c.id)).length;
+    function draw() {
+      const view = clubes.filter((c) => !q || norm(`${c.nombre} ${c.nit}`).includes(norm(q)));
+      const total = Math.max(1, Math.ceil(view.length / PAGE));
+      if (page > total) page = total;
+      const rows = view.slice((page - 1) * PAGE, page * PAGE);
+      sec.innerHTML = `
+      <div class="page-head"><h1 class="page-head__title">Jerarqu\xEDa del Sistema Nacional del Deporte</h1>
+        <p class="page-head__sub">Ves las ligas y los clubes ubicados en tu territorio. Tu rol es de consulta: no apruebas ni sancionas.</p></div>
+      <div class="naowee-card mn-terr">
+        <div class="mn-terr__h"><div><span class="mn-eyebrow">Tu territorio</span><div class="mn-terr__n">${esc(territorio())}</div></div><span class="mn-chip">Solo lectura</span></div>
+        <div class="mn-stats">
+          <div class="mn-stat"><div><span class="mn-eyebrow">Ligas</span><strong>${ligas}</strong></div><span class="mn-stat__i mn-stat__i--o">${IC.flag}</span></div>
+          <div class="mn-stat"><div><span class="mn-eyebrow">Clubes</span><strong>${clubes.length}</strong></div><span class="mn-stat__i mn-stat__i--b">${IC.shield}</span></div>
+        </div></div>
+      <div class="naowee-card mn-list">
+        <div class="mn-bar"><label class="mn-search">${IC.search}<input id="mnQ" placeholder="Buscar por nombre" aria-label="Buscar por nombre" value="${esc(q)}"></label><span class="mn-count">${view.length} ${view.length === 1 ? "club" : "clubes"}</span></div>
+        ${rows.length ? `<table class="mn-t"><thead><tr><th>Club</th><th>Estado</th><th>Ubicaci\xF3n</th><th class="mn-r">Acciones</th></tr></thead><tbody>${rows.map((c) => `<tr>
+          <td><div class="mn-who"><span class="mn-crest">${IC.shield}</span><div><strong>${esc(c.nombre)}</strong><span class="mn-sub">Club \xB7 ${esc(c.modalidad || c.deporte)} \xB7 NIT ${esc(c.nit)}</span></div></div></td>
+          <td><span class="naowee-badge naowee-badge--positive naowee-badge--quiet naowee-badge--small">${esc(c.estado)}</span><span class="mn-sub">${nDep(c)} deportistas</span></td>
+          <td>${esc(ubic(c.ubicacion && { depto: c.ubicacion.depto, ciudad: c.ubicacion.ciudad }))}</td>
+          <td class="mn-r"><a class="mn-ico" href="${esc(detailUrl2(c.id))}" aria-label="Ver detalles de ${esc(c.nombre)}" title="Ver detalles">${IC.eye}</a></td></tr>`).join("")}</tbody></table>` : '<div class="mn-empty"><strong>Sin clubes</strong>No hay clubes que coincidan con la b\xFAsqueda.</div>'}
+        ${pager(page, total)}
+      </div>`;
+      const i = sec.querySelector("#mnQ");
+      i.addEventListener("input", () => {
+        q = i.value;
+        page = 1;
+        const p = i.selectionStart;
+        draw();
+        const n = sec.querySelector("#mnQ");
+        n.focus();
+        n.setSelectionRange(p, p);
+      });
+      sec.querySelectorAll("[data-pg]").forEach((b) => b.addEventListener("click", () => {
+        page += Number(b.dataset.pg);
+        draw();
+      }));
+    }
+    draw();
+  }
+
   // shared/entries/jerarquia.js
   seedDemoData();
   var roleCode = getRoleFromQuery();
   var role = ROLES[roleCode];
   var VE_TODO = roleCode === "MINDEPORTE" || roleCode === "MINISTRO";
-  if (roleCode === "MINISTRO" || roleCode === "TERRITORIAL") {
+  if (roleCode === "MINISTRO" || roleCode === "TERRITORIAL" || roleCode === "MUNICIPAL") {
     const nota = document.getElementById("scopeNoteText");
     if (nota) nota.textContent = "Toca un organismo para ver lo que contiene, y \xABVer detalles\xBB para abrir su ficha. Tu rol es de consulta: no apruebas ni sancionas.";
   }
@@ -1494,10 +1609,10 @@
   mountDemoSwitcher({ roleCode });
   var EMOJI = { comite: "\u{1F3DB}\uFE0F", federacion: "\u{1F3C5}", liga: "\u{1F6A9}", club: "\u{1F6E1}\uFE0F", deportista: "\u{1F3C3}" };
   var TYPE_LABEL = { comite: "Comit\xE9", federacion: "Federaci\xF3n", liga: "Liga", club: "Club", deportista: "Deportista" };
-  var norm = (s) => [...String(s == null ? "" : s)].map((c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()).join("");
-  var esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
+  var norm2 = (s) => [...String(s == null ? "" : s)].map((c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()).join("");
+  var esc2 = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
   function badgeHtml(variant, text) {
-    return `<span class="naowee-badge naowee-badge--${variant} naowee-badge--quiet naowee-badge--small">${esc(text)}</span>`;
+    return `<span class="naowee-badge naowee-badge--${variant} naowee-badge--quiet naowee-badge--small">${esc2(text)}</span>`;
   }
   function depBadge(estado) {
     return estado === "vinculado" ? badgeHtml("positive", "Vinculado") : badgeHtml("informative", "Autodeclarado");
@@ -1567,12 +1682,12 @@
     const type = `<span class="jq-node__type">${TYPE_LABEL[node.tipo]}</span>`;
     if (node.kind === "dep") {
       const d = node.dep;
-      return `${type} \xB7 ${esc(d.deporte)}${d.modalidad ? " \u2014 " + esc(d.modalidad) : ""} \xB7 ${esc(d.tipoDoc)} ${esc(d.numDoc)}`;
+      return `${type} \xB7 ${esc2(d.deporte)}${d.modalidad ? " \u2014 " + esc2(d.modalidad) : ""} \xB7 ${esc2(d.tipoDoc)} ${esc2(d.numDoc)}`;
     }
     const o = node.org;
-    const extra = o.tipo === "club" && o.tipoClub ? ` ${esc(o.tipoClub)}` : "";
-    const deporte = o.deporte && o.deporte !== "\u2014" ? ` \xB7 ${esc(o.deporte)}` : o.sector ? ` \xB7 ${esc(o.sector)}` : "";
-    return `<span class="jq-node__type">${TYPE_LABEL[node.tipo]}${extra}</span>${deporte} \xB7 NIT ${esc(o.nit)}`;
+    const extra = o.tipo === "club" && o.tipoClub ? ` ${esc2(o.tipoClub)}` : "";
+    const deporte = o.deporte && o.deporte !== "\u2014" ? ` \xB7 ${esc2(o.deporte)}` : o.sector ? ` \xB7 ${esc2(o.sector)}` : "";
+    return `<span class="jq-node__type">${TYPE_LABEL[node.tipo]}${extra}</span>${deporte} \xB7 NIT ${esc2(o.nit)}`;
   }
   renderSummary();
   function renderSummary() {
@@ -1583,8 +1698,8 @@
       <div class="jq-summary__scope">
         <span class="jq-summary__scope-emoji">${info.emoji}</span>
         <div class="jq-summary__scope-text">
-          <p class="jq-summary__scope-label">${esc(info.label)}</p>
-          <p class="jq-summary__scope-name">${esc(info.name)}</p>
+          <p class="jq-summary__scope-label">${esc2(info.label)}</p>
+          <p class="jq-summary__scope-name">${esc2(info.name)}</p>
         </div>
         <span class="jq-summary__ro" title="Explorador de solo lectura (las acciones viven en la Bandeja)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -1592,7 +1707,7 @@
         </span>
       </div>
       <div class="jq-stats">
-        ${stats.map((s) => `<div class="jq-stat ${s.accent ? "jq-stat--accent" : ""}"><div class="jq-stat__val">${s.val}</div><div class="jq-stat__lbl">${esc(s.lbl)}</div></div>`).join("")}
+        ${stats.map((s) => `<div class="jq-stat ${s.accent ? "jq-stat--accent" : ""}"><div class="jq-stat__val">${s.val}</div><div class="jq-stat__lbl">${esc2(s.lbl)}</div></div>`).join("")}
       </div>`;
   }
   function scopeInfo() {
@@ -1733,6 +1848,7 @@
   };
   var fichaUrl = (id) => `perfil.html?role=${roleCode}&persona=${encodeURIComponent(id)}&from=${encodeURIComponent("jerarquia.html?role=" + roleCode)}`;
   var detailUrl = (id) => `organismo-detalle.html?id=${encodeURIComponent(id)}&role=${roleCode}`;
+  if (roleCode === "MUNICIPAL") montarJerarquiaMunicipal({ detailUrl });
   var CHILD_LABEL = { comite: "Federaciones", federacion: "Ligas", liga: "Clubes", club: "Deportistas" };
   function levelsFor(p) {
     const levels = [{ parent: null, nodes: roots }];
@@ -1754,26 +1870,26 @@
     const inner = `
       <span class="jq-node__emoji" aria-hidden="true">${EMOJI[node.tipo]}</span>
       <span class="jq-node__main">
-        <span class="jq-node__title"><span class="jq-node__name" title="${esc(node.name)}">${esc(node.name)}</span>${badge}</span>
+        <span class="jq-node__title"><span class="jq-node__name" title="${esc2(node.name)}">${esc2(node.name)}</span>${badge}</span>
         <span class="jq-node__sub">${subHtml(node)}</span>
         ${trail ? `<span class="jq-item__trail">${trail}</span>` : countsHtml(node)}
       </span>
       <span class="jq-item__end">${end}</span>`;
-    const open = hasKids || depth < 0 ? `<button type="button" class="jq-item__open" data-id="${esc(node.id)}" data-depth="${depth}"${hasKids ? ` aria-pressed="${selected}"` : ""}>${inner}</button>` : `<div class="jq-item__open jq-item__open--static">${inner}</div>`;
-    const foot = isOrg ? `<a class="jq-item__detail${hasKids ? "" : " jq-item__detail--leaf"}" href="${detailUrl(node.id)}" aria-label="Ver detalles de ${esc(node.name)}">Ver detalles</a>` : node.tipo === "deportista" ? `<a class="jq-item__detail jq-item__detail--leaf" href="${fichaUrl(node.id)}" aria-label="Ver ficha de ${esc(node.name)}">Ver ficha</a>` : "";
-    return `<li><div class="${cls}" data-id="${esc(node.id)}">${open}${foot}</div></li>`;
+    const open = hasKids || depth < 0 ? `<button type="button" class="jq-item__open" data-id="${esc2(node.id)}" data-depth="${depth}"${hasKids ? ` aria-pressed="${selected}"` : ""}>${inner}</button>` : `<div class="jq-item__open jq-item__open--static">${inner}</div>`;
+    const foot = isOrg ? `<a class="jq-item__detail${hasKids ? "" : " jq-item__detail--leaf"}" href="${detailUrl(node.id)}" aria-label="Ver detalles de ${esc2(node.name)}">Ver detalles</a>` : node.tipo === "deportista" ? `<a class="jq-item__detail jq-item__detail--leaf" href="${fichaUrl(node.id)}" aria-label="Ver ficha de ${esc2(node.name)}">Ver ficha</a>` : "";
+    return `<li><div class="${cls}" data-id="${esc2(node.id)}">${open}${foot}</div></li>`;
   }
   function columnHtml(level, depth) {
     const parent = level.parent;
     const kickerLabel = parent ? CHILD_LABEL[parent.tipo] : PLURAL[level.nodes[0] ? level.nodes[0].tipo : nivel];
     const kicker = `${kickerLabel}<span class="jq-col__count">${level.nodes.length}</span>`;
     const title = parent ? parent.name : VE_TODO ? "Sistema Nacional del Deporte" : fullRoots[0] ? fullRoots[0].name : "Inicio";
-    const btnClose = depth > 0 ? `<button type="button" class="jq-col__close" data-close="${depth}" aria-label="Cerrar ${esc(title)}" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>` : "";
+    const btnClose = depth > 0 ? `<button type="button" class="jq-col__close" data-close="${depth}" aria-label="Cerrar ${esc2(title)}" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>` : "";
     const actions = btnClose;
     return `
-      <section class="jq-col" data-depth="${depth}" aria-label="${esc(title)}">
+      <section class="jq-col" data-depth="${depth}" aria-label="${esc2(title)}">
         <header class="jq-col__head">
-          <span class="jq-col__headtext"><span class="jq-col__title">${esc(title)}</span><span class="jq-col__kicker">${kicker}</span></span>
+          <span class="jq-col__headtext"><span class="jq-col__title">${esc2(title)}</span><span class="jq-col__kicker">${kicker}</span></span>
           ${actions}
         </header>
         <ul class="jq-col__list">${level.nodes.map((n) => itemHtml(n, depth, path[depth] === n.id, "")).join("")}</ul>
@@ -1837,7 +1953,7 @@
   }
   function renderResults(q, est) {
     const matches = [...byId.values()].filter((n) => {
-      if (q && !norm([n.name, n.nit, n.deporte].filter(Boolean).join(" ")).includes(q)) return false;
+      if (q && !norm2([n.name, n.nit, n.deporte].filter(Boolean).join(" ")).includes(q)) return false;
       if (est !== "todos" && (n.kind !== "org" || n.estado !== est)) return false;
       return true;
     });
@@ -1845,12 +1961,12 @@
     tree.className = "jq-results";
     tree.style.display = matches.length === 0 ? "none" : "";
     tree.innerHTML = `<ul class="jq-col__list">${matches.map((n) => {
-      const trail = ancestorIds(n.id).map((id) => esc(byId.get(id).name)).join(" \u203A ");
+      const trail = ancestorIds(n.id).map((id) => esc2(byId.get(id).name)).join(" \u203A ");
       return itemHtml(n, -1, false, trail || "Ra\xEDz de tu jurisdicci\xF3n");
     }).join("")}</ul>`;
   }
   function applyView() {
-    const q = norm(searchInput.value.trim());
+    const q = norm2(searchInput.value.trim());
     const active = q !== "" || currentEstado !== "todos";
     if (active) {
       renderResults(q, currentEstado);

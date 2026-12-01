@@ -35,6 +35,7 @@ import {
   personaPorDocumento, cargarDeportistas, recordCargue, allCargues, deportesDe, subtreeOf, allOrganismos, allDeportistas, edadDe, esDeportista
 } from './organismos-data.js';
 import { can, scopeFor, territorioDe } from './permissions.js';
+import { montarDeportistasMunicipal } from './municipal.js';
 import { dateFieldHtml, openDatePicker, closeDatePicker } from './datepicker.js';
 import { MUNICIPIOS, DEPTOS } from './geo-co.js';
 import { buildDeportistaDetalle } from './deportista-detalle.js';
@@ -270,6 +271,13 @@ if (root) {
     if (!puedeVer) {
       root.innerHTML = msg('caution', I.info,
         'Tu perfil no tiene permiso de consulta sobre deportistas en la matriz de accesos del módulo.');
+      return;
+    }
+
+    /* Encargado municipal: lista de la plataforma publicada (deportista, edad, ubicación, estado y club). */
+    if (roleCode === 'MUNICIPAL') {
+      montarDeportistasMunicipal({ root, info: msg('informative', I.info, 'Puedes registrar deportistas y proponerles un club de tu territorio; el club lo confirma. No apruebas organismos ni afiliaciones.', 'margin-bottom:16px') });
+      pintarAcciones();
       return;
     }
 
@@ -537,11 +545,13 @@ if (root) {
     const delActor = terr ? [] : actor.tipo === 'comite'
       ? [...new Set(childrenOf(actor.id).filter((o) => o.tipo === 'federacion').flatMap((o) => deportesDe(o)))] : deportesDe(actor);
     const deportesActor = delActor.length ? delActor : DEPORTES;
+    /* Encargado municipal: su departamento viene asignado, así que el campo va precargado y bloqueado. */
+    const deptoAsignado = terr && terr.municipio ? terr.depto : null;
     const st = {
       step: depId ? 2 : 1, err: '', sinClub: false, soloProponer: !!depId,
       existente: depId ? getDeportista(depId) : null,
       /* Territorio: el formulario es el de la plataforma publicada (datos completos, sin deporte). */
-      d: { nombre: '', tipoDoc: 'CC', numDoc: '', deporte: terr ? '' : deportesActor[0], correo: '', pn: '', sn: '', pa: '', sa: '', fechaNac: '', sexo: '', depto: '', ciudad: '' },
+      d: { nombre: '', tipoDoc: 'CC', numDoc: '', deporte: terr ? '' : deportesActor[0], correo: '', pn: '', sn: '', pa: '', sa: '', fechaNac: '', sexo: '', depto: deptoAsignado || '', ciudad: '' },
       sel: {}, errs: {}
     };
     const ov = document.createElement('div');
@@ -626,7 +636,7 @@ if (root) {
               <div class="dp-span2">${campo('rdCorreo', 'Correo electrónico', st.d.correo, 'email', { ph: 'nombre@dominio.co' })}</div>
               ${dateFieldHtml({ id: 'rdNac', label: 'Fecha de nacimiento', value: st.d.fechaNac, required: true, error: st.errs.rdNac ? errHtml('rdNac') : '' })}
               ${ddG('sexo', 'Sexo', REG_SEXOS, st.d.sexo)}
-              ${ddG('depto', 'Departamento', DEPTOS.map((x) => [x, x]), st.d.depto)}
+              ${ddG('depto', 'Departamento', DEPTOS.map((x) => [x, x]), st.d.depto, { off: !!deptoAsignado })}
               ${ddG('ciudad', 'Municipio', (MUNICIPIOS[st.d.depto] || []).map((x) => [x, x]), st.d.ciudad, { off: !st.d.depto })}
             </div>` : `
             ${campo('rdDoc', 'Número de documento', st.d.numDoc)}

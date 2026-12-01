@@ -10,6 +10,7 @@
   import { ESTADOS } from '../estados.js';
   import { scopeFor, territorioDe } from '../permissions.js';
   import { mountDevnotes } from '../devnotes.js';
+  import { montarJerarquiaMunicipal } from '../municipal.js';
 
   seedDemoData();
   const roleCode = getRoleFromQuery();
@@ -17,7 +18,7 @@
   /* Ven todo el SND: el Administrador del Ministerio y el Ministro (consulta, P-01). */
   const VE_TODO = roleCode === 'MINDEPORTE' || roleCode === 'MINISTRO';
   /* Quien solo consulta no tiene bandeja: el aviso no lo manda allá. */
-  if (roleCode === 'MINISTRO' || roleCode === 'TERRITORIAL') {
+  if (roleCode === 'MINISTRO' || roleCode === 'TERRITORIAL' || roleCode === 'MUNICIPAL') {
     const nota = document.getElementById('scopeNoteText');
     if (nota) nota.textContent = 'Toca un organismo para ver lo que contiene, y «Ver detalles» para abrir su ficha. Tu rol es de consulta: no apruebas ni sancionas.';
   }
@@ -278,6 +279,8 @@
   const colsFor = () => { const w = treeCard.clientWidth; return w < 560 ? 1 : w < 900 ? 2 : 3; };
   const fichaUrl = (id) => `perfil.html?role=${roleCode}&persona=${encodeURIComponent(id)}&from=${encodeURIComponent('jerarquia.html?role=' + roleCode)}`;
   const detailUrl = (id) => `organismo-detalle.html?id=${encodeURIComponent(id)}&role=${roleCode}`;
+  /* v1.11.0 · el encargado municipal ve su territorio y sus clubes en la vista de la plataforma publicada. */
+  if (roleCode === 'MUNICIPAL') montarJerarquiaMunicipal({ detailUrl });
   const CHILD_LABEL = { comite: 'Federaciones', federacion: 'Ligas', liga: 'Clubes', club: 'Deportistas' };
 
   function levelsFor(p) {
