@@ -1,0 +1,39 @@
+/* SOLO DEMO · notas para devs (patrón wz-devnote de la demo de incentivos, con secciones como sorteo).
+   Uso: <span class="wz-devnote" tabindex="0" role="button" data-devnote="clave"></span> + mountDevnotes(registro). */
+/* SOLO DEMO · nota de validaciones para devs */
+.wz-devnote-row{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wz-devnote-row .wz-subtitle, .wz-devnote-row .wz-pane__title{ margin-bottom: 0; }
+.wz-devnote-row{ margin-bottom: 10px; }
+.wz-devnote{
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 4px; border-radius: 999px;
+  border: 1px dashed var(--naowee-color-orange-400, #FF9D47); background: var(--naowee-color-feedback-fill-caution-quiet, #FFEDC7);
+  font-size: 12px; font-weight: 600; color: var(--naowee-color-feedback-text-caution-quiet-on-fill, #942700); cursor: help;
+}
+.wz-devnote:focus-visible{ outline: 2px solid var(--naowee-color-text-accent, #d74009); outline-offset: 2px; }
+.wz-devnote__pop{
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 1200;
+  width: 420px; max-width: 80vw; max-height: 60vh; overflow: auto;
+  padding: 14px 16px; border-radius: 12px;
+  background: var(--naowee-color-gray-900, #282834); color: var(--naowee-color-white-alpha-100, #FFFFFF);
+  font-size: 12.5px; font-weight: 400; line-height: 1.45;
+  box-shadow: 0 12px 32px rgba(40,40,52,.28);
+  opacity: 0; visibility: hidden; transition: opacity .15s;
+}
+.wz-devnote:hover .wz-devnote__pop, .wz-devnote:focus .wz-devnote__pop, .wz-devnote:focus-within .wz-devnote__pop{ opacity: 1; visibility: visible; }
+.wz-devnote__head{ display: block; font-weight: 700; margin-bottom: 8px; }
+.wz-devnote__head em{ font-weight: 400; opacity: .7; }
+.wz-devnote__sec + .wz-devnote__sec{ margin-top: 10px; }
+.wz-devnote__sec-title{ font-weight: 700; color: var(--naowee-color-orange-300, #FFBF75); margin-bottom: 4px; }
+.wz-devnote__pop ul{ margin: 0; padding-left: 16px; }
+.wz-devnote__pop li + li{ margin-top: 3px; }
+.wz-devnote .naowee-badge{ font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: var(--naowee-color-orange-200, #FFDAA3); color: var(--naowee-color-feedback-text-caution-quiet-on-fill, #942700); font-weight: 700; }
+.wz-devnote__pop b{ color: var(--naowee-color-orange-300, #FFBF75); font-weight: 600; }
+.wz-devnote__pop code{ font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; background: rgba(255,255,255,.1); padding: 0 4px; border-radius: 4px; }
+
+/* Notas para devs: botón circular fijo en el margen derecho (igual en todas las pantallas); el popover se abre hacia la izquierda.
+   mountDevnotes saca la pastilla del encabezado de la página y le pone esta clase. */
+.wz-devnote.wz-devnote--fab { gap: 0; align-items: center; position: fixed; top: calc(var(--header-h, 88px) + 20px); right: 16px; z-index: 30; width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 0; cursor: help; box-shadow: 0 2px 8px rgba(40,40,52,.12); }
+.wz-devnote.wz-devnote--fab::before { content: '</>'; font-size: 12px; line-height: 1; font-weight: 700; letter-spacing: 0; }
+.wz-devnote.wz-devnote--fab .wz-devnote__pop { right: calc(100% + 8px); top: 0; font-size: 12.5px; z-index: 1200; }
+@media (max-width: 1100px) { .wz-devnote.wz-devnote--fab { top: auto; bottom: 150px; right: 12px; width: 36px; height: 36px; } }
