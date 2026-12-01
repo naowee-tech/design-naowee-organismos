@@ -673,13 +673,8 @@ if (root) {
       ov.querySelectorAll('.naowee-dropdown').forEach((d) => {
         const abre = trg && d.contains(trg) && !d.classList.contains('naowee-dropdown--open');
         d.classList.toggle('naowee-dropdown--open', !!abre);
-        /* Si abajo no cabe la lista dentro del cuerpo del modal (que tiene scroll), se abre hacia arriba. */
-        if (abre) {
-          const bd = ov.querySelector('.reg-modal__body').getBoundingClientRect(), tr = trg.getBoundingClientRect();
-          const need = Math.min(320, d.querySelectorAll('.naowee-dropdown__opt').length * 38 + 14);
-          d.classList.toggle('dp-dd--up', bd.bottom - tr.bottom < need && tr.top - bd.top > bd.bottom - tr.bottom);
-        }
       });
+      reservarEspacio(trg);
       if (e.target.closest('#rdOk')) avanzar();
     });
     ov.addEventListener('input', (e) => {
@@ -690,6 +685,20 @@ if (root) {
       f.querySelector('.naowee-textfield')?.classList.remove('naowee-textfield--error');
       f.querySelector('[data-err]')?.remove();
     });
+    /* La lista siempre abre hacia abajo: si no cabe, el cuerpo del modal gana espacio al final (y hace scroll si hace falta). */
+    function reservarEspacio(trg) {
+      const body = ov.querySelector('.reg-modal__body'); if (!body) return;
+      body.style.paddingBottom = '';
+      const d = trg && trg.closest('.naowee-dropdown');
+      if (!d || !d.classList.contains('naowee-dropdown--open')) return;
+      const need = Math.min(320, d.querySelectorAll('.naowee-dropdown__opt').length * 38 + 14) + 8;
+      const bd = body.getBoundingClientRect(), tr = trg.getBoundingClientRect();
+      const falta = need - (bd.bottom - tr.bottom - 6);
+      if (falta > 0) {
+        body.style.paddingBottom = `${22 + falta}px`;
+        setTimeout(() => d.querySelector('.naowee-dropdown__menu')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 240);
+      }
+    }
     const leer = () => {
       if (st.step !== 1) return;
       st.d.nombre = ov.querySelector('#rdNombre')?.value.trim() ?? st.d.nombre;

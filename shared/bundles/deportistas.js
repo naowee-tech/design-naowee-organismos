@@ -2791,12 +2791,8 @@
             ov.querySelectorAll(".naowee-dropdown").forEach((d) => {
               const abre = trg && d.contains(trg) && !d.classList.contains("naowee-dropdown--open");
               d.classList.toggle("naowee-dropdown--open", !!abre);
-              if (abre) {
-                const bd = ov.querySelector(".reg-modal__body").getBoundingClientRect(), tr = trg.getBoundingClientRect();
-                const need = Math.min(320, d.querySelectorAll(".naowee-dropdown__opt").length * 38 + 14);
-                d.classList.toggle("dp-dd--up", bd.bottom - tr.bottom < need && tr.top - bd.top > bd.bottom - tr.bottom);
-              }
             });
+            reservarEspacio(trg);
             if (e.target.closest("#rdOk")) avanzar();
           });
           ov.addEventListener("input", (e) => {
@@ -2809,6 +2805,23 @@
             (_a = f.querySelector(".naowee-textfield")) == null ? void 0 : _a.classList.remove("naowee-textfield--error");
             (_b = f.querySelector("[data-err]")) == null ? void 0 : _b.remove();
           });
+          function reservarEspacio(trg) {
+            const body = ov.querySelector(".reg-modal__body");
+            if (!body) return;
+            body.style.paddingBottom = "";
+            const d = trg && trg.closest(".naowee-dropdown");
+            if (!d || !d.classList.contains("naowee-dropdown--open")) return;
+            const need = Math.min(320, d.querySelectorAll(".naowee-dropdown__opt").length * 38 + 14) + 8;
+            const bd = body.getBoundingClientRect(), tr = trg.getBoundingClientRect();
+            const falta = need - (bd.bottom - tr.bottom - 6);
+            if (falta > 0) {
+              body.style.paddingBottom = `${22 + falta}px`;
+              setTimeout(() => {
+                var _a;
+                return (_a = d.querySelector(".naowee-dropdown__menu")) == null ? void 0 : _a.scrollIntoView({ block: "nearest", behavior: "smooth" });
+              }, 240);
+            }
+          }
           const leer = () => {
             var _a, _b, _c, _d, _e, _f;
             if (st.step !== 1) return;

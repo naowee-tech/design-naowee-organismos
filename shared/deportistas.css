@@ -217,5 +217,5 @@
 .dp-desv--wide.bj-modal--overflow { overflow: hidden; max-height: calc(100vh - 32px); }
 .dp-desv--wide.bj-modal--overflow .reg-modal__body { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-bottom: 20px; }
 
-.dp-desv__dd.dp-dd--up .naowee-dropdown__menu { top: auto; bottom: calc(100% + 6px); transform: translateY(6px); }
-.dp-desv__dd.dp-dd--up.naowee-dropdown--open .naowee-dropdown__menu { transform: none; }
+/* El espacio que se reserva para la lista abierta aparece con suavidad. */
+.dp-desv--wide .reg-modal__body { transition: padding-bottom .2s ease; }
